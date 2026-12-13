@@ -9,7 +9,7 @@ export default function WebReceiver() {
     useEffect(() => {
         // Connect to the Render backend
         const peer = new Peer({
-            host: 'camweb-backend.onrender.com',
+            host: 'camweb-multistream.onrender.com',
             port: 443,
             path: '/peerjs',
             secure: true
