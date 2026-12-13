@@ -5,7 +5,6 @@ import './Receiver.css';
 export default function WebReceiver() {
     const [streams, setStreams] = useState([]);
     const [isHubOnline, setIsHubOnline] = useState(false);
-    const [activeStreamId, setActiveStreamId] = useState(null); // Tracks the large video
 
     useEffect(() => {
         const peer = new Peer('web-receiver', {
@@ -23,6 +22,7 @@ export default function WebReceiver() {
         peer.on('call', (call) => {
             console.log('Incoming call from a sender:', call.peer);
 
+            // Create a dummy stream to satisfy WebRTC negotiation
             const canvas = document.createElement('canvas');
             canvas.width = 2;
             canvas.height = 2;
@@ -31,28 +31,17 @@ export default function WebReceiver() {
             call.answer(dummyStream);
 
             call.on('stream', (remoteStream) => {
-                setStreams((prev) => [
-                    ...prev,
-                    { id: call.peer, stream: remoteStream }
-                ]);
+                console.log('Received stream from:', call.peer);
+                setStreams((prev) => [...prev, { id: call.peer, stream: remoteStream }]);
             });
 
             call.on('close', () => {
                 setStreams((prev) => prev.filter(s => s.id !== call.peer));
-                // If the active video closes, reset the layout
-                if (activeStreamId === call.peer) setActiveStreamId(null);
             });
         });
 
         return () => peer.destroy();
-    }, [activeStreamId]); // Added activeStreamId to dependency array to fix stale closure
-
-    // Sort streams so the active one is first
-    const sortedStreams = [...streams].sort((a, b) => {
-        if (a.id === activeStreamId) return -1;
-        if (b.id === activeStreamId) return 1;
-        return 0;
-    });
+    }, []);
 
     return (
         <div className="receiver-page">
@@ -64,29 +53,14 @@ export default function WebReceiver() {
                 </div>
             </header>
 
-            {/* Apply dynamic class based on whether a video is active */}
-            <main className={`video-grid ${activeStreamId ? 'has-active' : ''}`}>
+            <main className="video-grid">
                 {streams.length === 0 && (
                     <p className="waiting-text">Waiting for senders to connect...</p>
                 )}
 
-                {sortedStreams.map((sender, index) => {
-                    // The first video in the sorted array gets the 'main-video' class
-                    const isMain = activeStreamId && index === 0;
-
-                    return (
-                        <div
-                            key={sender.id}
-                            className={`video-container ${isMain ? 'main-video' : ''} ${activeStreamId ? 'side-video' : ''}`}
-                            onClick={() => setActiveStreamId(sender.id === activeStreamId ? null : sender.id)}
-                        >
-                            <VideoPlayer stream={sender.stream} senderId={sender.id} />
-                            <div className="video-label">
-                                {isMain ? '🔴 Main Focus' : `Sender: ${sender.id.substring(0, 5)}`}
-                            </div>
-                        </div>
-                    );
-                })}
+                {streams.map((sender) => (
+                    <VideoPlayer key={sender.id} stream={sender.stream} senderId={sender.id} />
+                ))}
             </main>
         </div>
     );
@@ -101,5 +75,10 @@ function VideoPlayer({ stream, senderId }) {
         }
     }, [stream]);
 
-    return <video ref={videoRef} autoPlay playsInline muted />;
+    return (
+        <div className="video-container">
+            <video ref={videoRef} autoPlay playsInline muted />
+            <div className="video-label">Sender: {senderId.substring(0, 5)}</div>
+        </div>
+    );
 }
