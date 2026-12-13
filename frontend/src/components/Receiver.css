@@ -61,8 +61,10 @@
     padding: 20px;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    /* Auto adjust columns */
-    gap: 20px;
+
+    /* CHANGE THIS LINE to increase the space between videos */
+    gap: 24px;
+
     align-content: start;
     overflow-y: auto;
 }
@@ -80,7 +82,10 @@
     background-color: #000;
     border-radius: 12px;
     overflow: hidden;
-    border: 1px solid #334155;
+    border: 2px solid #334155;
+    /* A slightly thicker border */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    /* Subtle shadow for depth */
     aspect-ratio: 16 / 9;
 }
 
