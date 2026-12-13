@@ -24,9 +24,9 @@ export default function PhoneCamera() {
     // --- WEBRTC LOGIC ---
     useEffect(() => {
         let cancelled = false;
-        let isReady = false;
-        let pendingCall = null;
+        let currentStreamObj = null;
 
+        // No hardcoded ID, so multiple senders can connect
         const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
             port: 443,
@@ -35,31 +35,39 @@ export default function PhoneCamera() {
         });
 
         peer.on('open', (id) => {
-            console.log('My Peer ID is:', id);
+            console.log('My Sender Peer ID is:', id);
             setPeerId(id);
         });
 
-        const startCamera = async () => {
+        const startCameraAndCall = async () => {
             try {
                 const stream = await navigator.mediaDevices.getUserMedia({ video: true });
                 if (cancelled) { stream.getTracks().forEach(track => track.stop()); return; }
-                currentStream.current = stream;
+
+                currentStreamObj = stream;
                 if (videoRef.current) videoRef.current.srcObject = stream;
-                isReady = true;
-                if (pendingCall) { pendingCall.answer(stream); activeCall.current = pendingCall; pendingCall = null; }
-            } catch (err) { console.error('Camera error:', err); }
+
+                // 1. Wait 2 seconds to ensure the receiver Hub is online
+                setTimeout(() => {
+                    console.log('Calling Receiver Hub: web-receiver');
+                    // 2. Call the Receiver Hub and pass our camera stream
+                    const call = peer.call('web-receiver', stream);
+
+                    if (call) {
+                        call.on('error', (err) => console.error('Call error:', err));
+                    }
+                }, 2000);
+
+            } catch (err) {
+                console.error('Camera error:', err);
+            }
         };
 
-        startCamera();
-
-        peer.on('call', (call) => {
-            if (isReady && currentStream.current) { activeCall.current = call; call.answer(currentStream.current); }
-            else { pendingCall = call; }
-        });
+        startCameraAndCall();
 
         return () => {
             cancelled = true;
-            if (currentStream.current) currentStream.current.getTracks().forEach(track => track.stop());
+            if (currentStreamObj) currentStreamObj.getTracks().forEach(track => track.stop());
             peer.destroy();
         };
     }, []);

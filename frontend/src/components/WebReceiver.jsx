@@ -22,26 +22,20 @@ export default function WebReceiver() {
         peer.on('call', (call) => {
             console.log('Incoming call from a sender:', call.peer);
 
-            // 1. Create a dummy canvas stream to force WebRTC negotiation
+            // Create a dummy stream to satisfy WebRTC negotiation
             const canvas = document.createElement('canvas');
             canvas.width = 2;
             canvas.height = 2;
             const dummyStream = canvas.captureStream(1);
 
-            // 2. Answer the call WITH the dummy stream
             call.answer(dummyStream);
 
             call.on('stream', (remoteStream) => {
                 console.log('Received stream from:', call.peer);
-                // Add the new stream to our list
-                setStreams((prev) => [
-                    ...prev,
-                    { id: call.peer, stream: remoteStream }
-                ]);
+                setStreams((prev) => [...prev, { id: call.peer, stream: remoteStream }]);
             });
 
             call.on('close', () => {
-                console.log('Sender disconnected:', call.peer);
                 setStreams((prev) => prev.filter(s => s.id !== call.peer));
             });
         });
