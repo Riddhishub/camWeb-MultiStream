@@ -60,13 +60,30 @@
     flex: 1;
     padding: 20px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-
-    /* CHANGE THIS LINE to increase the space between videos */
+    /* This ensures exactly 2 columns on large screens, 1 on mobile */
+    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
     gap: 24px;
-
+    /* This creates the equal separation */
     align-content: start;
     overflow-y: auto;
+}
+
+.video-container {
+    position: relative;
+    background-color: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .waiting-text {
@@ -77,17 +94,7 @@
     margin-top: 50px;
 }
 
-.video-container {
-    position: relative;
-    background-color: #000;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 2px solid #334155;
-    /* A slightly thicker border */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    /* Subtle shadow for depth */
-    aspect-ratio: 16 / 9;
-}
+
 
 .video-container video {
     width: 100%;
@@ -105,11 +112,4 @@
     font-size: 12px;
     font-weight: 600;
     color: white;
-}
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-    .video-grid {
-        grid-template-columns: 1fr;
-    }
 }
