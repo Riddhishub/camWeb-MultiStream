@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import Peer from 'peerjs';
-import './Receiver.css'; // We will create this CSS next
+import './Receiver.css';
 
 export default function WebReceiver() {
-    const [isConnected, setIsConnected] = useState(false);
-    const videoRef = useRef(null);
+    // Array to hold all incoming streams
+    const [streams, setStreams] = useState([]);
+    const [isHubOnline, setIsHubOnline] = useState(false);
 
     useEffect(() => {
-        // Connect to the Render backend
-        const peer = new Peer({
+        // The Receiver gets a fixed ID so Senders know where to call
+        const peer = new Peer('web-receiver', {
             host: 'camweb-multistream.onrender.com',
             port: 443,
             path: '/peerjs',
@@ -16,29 +17,29 @@ export default function WebReceiver() {
         });
 
         peer.on('open', (id) => {
-            console.log('Receiver Peer ID:', id);
+            console.log('Receiver Hub is online with ID:', id);
+            setIsHubOnline(true);
+        });
 
-            // Wait 3 seconds to ensure the sender is online
-            setTimeout(() => {
-                console.log('Attempting to call web-sender...');
-                // Create a dummy stream to initiate the WebRTC connection
-                const canvas = document.createElement('canvas');
-                canvas.width = 2;
-                canvas.height = 2;
-                const dummyStream = canvas.captureStream(1);
+        // Listen for calls from multiple Senders
+        peer.on('call', (call) => {
+            console.log('Incoming call from a sender:', call.peer);
 
-                const call = peer.call('web-sender', dummyStream);
+            // Answer with no local stream (receive only)
+            call.answer();
 
-                if (call) {
-                    call.on('stream', (remoteStream) => {
-                        console.log('Received stream!');
-                        if (videoRef.current) {
-                            videoRef.current.srcObject = remoteStream;
-                        }
-                        setIsConnected(true);
-                    });
-                }
-            }, 3000);
+            call.on('stream', (remoteStream) => {
+                // Add the new stream to our list
+                setStreams((prev) => [
+                    ...prev,
+                    { id: call.peer, stream: remoteStream }
+                ]);
+            });
+
+            // Remove the stream if a sender disconnects
+            call.on('close', () => {
+                setStreams((prev) => prev.filter(s => s.id !== call.peer));
+            });
         });
 
         return () => peer.destroy();
@@ -47,24 +48,41 @@ export default function WebReceiver() {
     return (
         <div className="receiver-page">
             <header className="receiver-header">
-                <h1>Live Monitor</h1>
-                <div className={`status-badge ${isConnected ? 'online' : 'offline'}`}>
+                <h1>Live Monitor Hub</h1>
+                <div className={`status-badge ${isHubOnline ? 'online' : 'offline'}`}>
                     <span className="dot"></span>
-                    {isConnected ? 'Online' : 'Offline'}
+                    {isHubOnline ? 'Hub Online' : 'Hub Offline'}
                 </div>
             </header>
-            <main className="receiver-main">
-                <div className="video-wrapper">
-                    <video
-                        ref={videoRef}
-                        autoPlay
-                        playsInline
-                        muted
-                        style={{ display: isConnected ? 'block' : 'none' }}
-                    />
-                    {!isConnected && <p className="waiting-text">Waiting for sender...</p>}
-                </div>
+
+            <main className="video-grid">
+                {streams.length === 0 && (
+                    <p className="waiting-text">Waiting for senders to connect...</p>
+                )}
+
+                {/* Render a video player for each incoming stream */}
+                {streams.map((sender) => (
+                    <VideoPlayer key={sender.id} stream={sender.stream} senderId={sender.id} />
+                ))}
             </main>
+        </div>
+    );
+}
+
+// Helper component to attach the stream to a video element
+function VideoPlayer({ stream, senderId }) {
+    const videoRef = useRef(null);
+
+    useEffect(() => {
+        if (videoRef.current && stream) {
+            videoRef.current.srcObject = stream;
+        }
+    }, [stream]);
+
+    return (
+        <div className="video-container">
+            <video ref={videoRef} autoPlay playsInline muted />
+            <div className="video-label">Sender: {senderId.substring(0, 5)}</div>
         </div>
     );
 }

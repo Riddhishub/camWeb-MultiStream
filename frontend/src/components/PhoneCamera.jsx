@@ -27,7 +27,7 @@ export default function PhoneCamera() {
         let isReady = false;
         let pendingCall = null;
 
-        const peer = new Peer('web-sender', {
+        const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
             port: 443,
             path: '/peerjs',
