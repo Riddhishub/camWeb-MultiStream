@@ -3,12 +3,10 @@ import Peer from 'peerjs';
 import './Receiver.css';
 
 export default function WebReceiver() {
-    // Array to hold all incoming streams
     const [streams, setStreams] = useState([]);
     const [isHubOnline, setIsHubOnline] = useState(false);
 
     useEffect(() => {
-        // The Receiver gets a fixed ID so Senders know where to call
         const peer = new Peer('web-receiver', {
             host: 'camweb-multistream.onrender.com',
             port: 443,
@@ -21,14 +19,20 @@ export default function WebReceiver() {
             setIsHubOnline(true);
         });
 
-        // Listen for calls from multiple Senders
         peer.on('call', (call) => {
             console.log('Incoming call from a sender:', call.peer);
 
-            // Answer with no local stream (receive only)
-            call.answer();
+            // 1. Create a dummy canvas stream to force WebRTC negotiation
+            const canvas = document.createElement('canvas');
+            canvas.width = 2;
+            canvas.height = 2;
+            const dummyStream = canvas.captureStream(1);
+
+            // 2. Answer the call WITH the dummy stream
+            call.answer(dummyStream);
 
             call.on('stream', (remoteStream) => {
+                console.log('Received stream from:', call.peer);
                 // Add the new stream to our list
                 setStreams((prev) => [
                     ...prev,
@@ -36,8 +40,8 @@ export default function WebReceiver() {
                 ]);
             });
 
-            // Remove the stream if a sender disconnects
             call.on('close', () => {
+                console.log('Sender disconnected:', call.peer);
                 setStreams((prev) => prev.filter(s => s.id !== call.peer));
             });
         });
@@ -60,7 +64,6 @@ export default function WebReceiver() {
                     <p className="waiting-text">Waiting for senders to connect...</p>
                 )}
 
-                {/* Render a video player for each incoming stream */}
                 {streams.map((sender) => (
                     <VideoPlayer key={sender.id} stream={sender.stream} senderId={sender.id} />
                 ))}
@@ -69,7 +72,6 @@ export default function WebReceiver() {
     );
 }
 
-// Helper component to attach the stream to a video element
 function VideoPlayer({ stream, senderId }) {
     const videoRef = useRef(null);
 
