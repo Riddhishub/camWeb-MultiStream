@@ -1,10 +1,3 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-
 .receiver-page {
     display: flex;
     flex-direction: column;
@@ -62,17 +55,24 @@
     background-color: #22c55e;
 }
 
-/* THE FIX: Perfect Grid Layout */
+/* DEFAULT GRID (All videos equal size) */
 .video-grid {
     flex: 1;
     padding: 24px;
-    /* Outer spacing */
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
     gap: 24px;
-    /* INNER SPACING BETWEEN VIDEOS */
     align-content: start;
     overflow-y: auto;
+    transition: all 0.3s ease;
+}
+
+/* ACTIVE GRID (When one video is clicked) */
+.video-grid.has-active {
+    /* Large video on left, small videos stack on right */
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto;
+    align-items: start;
 }
 
 .waiting-text {
@@ -90,20 +90,50 @@
     overflow: hidden;
     border: 2px solid #334155;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-
-    /* Crucial for preventing overlap */
     width: 100%;
     aspect-ratio: 16 / 9;
     box-sizing: border-box;
-    /* Ensures padding/borders don't break the grid */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.video-container:hover {
+    border-color: #64748b;
+    transform: scale(1.01);
+}
+
+/* Specific styling for the large video */
+.video-container.main-video {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    /* Spans multiple rows to be tall */
+    border-color: #22c55e;
+    /* Green border to show it's active */
+    height: 100%;
+    max-height: calc(100vh - 120px);
+    /* Prevent it from going off screen */
+    aspect-ratio: auto;
+    /* Allow it to stretch */
+}
+
+/* Specific styling for the small videos */
+.video-container.side-video {
+    grid-column: 2;
+    aspect-ratio: 16 / 9;
+    height: auto;
 }
 
 .video-container video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    /* Changed to contain so the whole frame is visible in large mode */
     display: block;
-    /* Removes weird inline spacing at the bottom of video */
+}
+
+/* If the video is in small side mode, use cover to fill the space better */
+.video-container.side-video video {
+    object-fit: cover;
 }
 
 .video-label {
@@ -117,6 +147,8 @@
     font-weight: 600;
     color: white;
     backdrop-filter: blur(4px);
+    pointer-events: none;
+    /* Allows clicking through the label */
 }
 
 /* Mobile Responsiveness */
@@ -125,5 +157,20 @@
         grid-template-columns: 1fr;
         padding: 15px;
         gap: 15px;
+    }
+
+    .video-grid.has-active {
+        grid-template-columns: 1fr;
+    }
+
+    .video-container.main-video {
+        grid-column: 1;
+        grid-row: auto;
+        aspect-ratio: 16 / 9;
+        max-height: none;
+    }
+
+    .video-container.side-video {
+        grid-column: 1;
     }
 }
