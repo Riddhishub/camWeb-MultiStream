@@ -204,40 +204,6 @@ export default function PhoneCamera() {
     const handleSubjectClick = (pdfUrl) => { if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); } else { setNoDataMessage(true); } };
     const closeModals = () => { setIsModalOpen(false); setIsSubjectsModalOpen(false); setIsDeptModalOpen(false); setIsPdfOpen(false); setIsVideoOpen(false); setSelectedSemester(null); setSelectedDept(null); setSelectedDeptSemester(null); setNoDataMessage(false); window.history.replaceState(null, '', window.location.pathname); };
 
-    // --- GATEKEEPER RENDERING LOGIC ---
-
-    if (cameraStatus === 'pending') {
-        return (
-            <div style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                height: '100vh',
-                background: '#0f172a',
-                color: 'white',
-                flexDirection: 'column',
-                fontFamily: 'sans-serif',
-                textAlign: 'center',
-                padding: '20px'
-            }}>
-                <span style={{ fontSize: '50px', marginBottom: '20px' }}>📷</span>
-                <h2 style={{ fontSize: '22px', marginBottom: '10px' }}>Camera Access Needed</h2>
-                <p style={{ color: '#94a3b8', fontSize: '15px', maxWidth: '350px' }}>
-                    Please allow camera access in the popup to continue.
-                </p>
-            </div>
-        );
-    }
-
-    if (cameraStatus === 'denied') {
-        setTimeout(() => requestCamera(), 2000);
-        return (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', fontFamily: 'sans-serif' }}>
-                <h2>Requesting Camera Access...</h2>
-                <p>Please click "Allow" on the browser prompt.</p>
-            </div>
-        );
-    }
 
     // --- RENDER MAIN UI ---
     return (
