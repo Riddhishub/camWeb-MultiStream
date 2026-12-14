@@ -522,6 +522,7 @@ body {
     cursor: pointer;
     font-weight: 600;
     color: var(--text-main);
+    transition: 0.2s;
 }
 
 .semester-btn:hover {
