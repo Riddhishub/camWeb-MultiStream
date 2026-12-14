@@ -174,6 +174,7 @@ export default function PhoneCamera() {
     const handleSemesterClick = (semester) => {
         setSelectedSemester(semester);
         setNoDataMessage(false);
+        setIsModalOpen(true);
     };
 
     const handleSubjectClick = (pdfUrl) => {
