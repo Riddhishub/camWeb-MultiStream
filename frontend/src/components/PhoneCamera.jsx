@@ -39,7 +39,7 @@ const semestersData = [
     { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
 ];
 
-// --- AI & DS DATA ---
+// --- NEW AI & DS DATA ---
 const aiDsData = [
     { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IA / Mathematics-IB', pdfUrl: null }, { name: 'Basic Electrical Engineering', pdfUrl: null }, { name: 'Physics-I Lab / Chemistry-I Lab', pdfUrl: null }, { name: 'Basic Electrical Engineering Lab', pdfUrl: null }, { name: 'Engineering Graphics & Design / Workshop', pdfUrl: null }] },
     { id: 2, name: 'SEM 2', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IIA / Mathematics-IIB', pdfUrl: null }, { name: 'Programming for Problem Solving', pdfUrl: null }, { name: 'English', pdfUrl: null }, { name: 'Physics-I Lab / Chemistry-I Lab', pdfUrl: null }, { name: 'Programming for Problem Solving Lab', pdfUrl: null }, { name: 'Engineering Graphics & Design / Workshop', pdfUrl: null }, { name: 'Language Laboratory', pdfUrl: null }] },
@@ -77,8 +77,8 @@ const csbsData = [
 
 // --- CSE (CYBER SECURITY) DATA ---
 const cseCyberData = [
-    { id: 1, name: 'SEM 1', subjects: [] }, // Not in PDF provided
-    { id: 2, name: 'SEM 2', subjects: [] }, // Not in PDF provided
+    { id: 1, name: 'SEM 1', subjects: [] },
+    { id: 2, name: 'SEM 2', subjects: [] },
     { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and Digital Electronics', pdfUrl: null }, { name: 'Data Structure and Algorithms', pdfUrl: null }, { name: 'Computer Organization', pdfUrl: null }, { name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }] },
     { id: 4, name: 'SEM 4', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Data Communication and Networks', pdfUrl: null }, { name: 'Formal Language and Automata Theory', pdfUrl: null }, { name: 'Design and Analysis of Algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Science', pdfUrl: null }] },
     { id: 5, name: 'SEM 5', subjects: [{ name: 'Cyber Security', pdfUrl: null }, { name: 'Cyber Law & Cyber Crime', pdfUrl: null }, { name: 'Operating System', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Industrial Management', pdfUrl: null }, { name: 'Professional Elective (Mobile Computing / Internet Technology / Smart Sensors and IoT)', pdfUrl: null }, { name: 'Constitution of India / Essence of Indian Knowledge Tradition', pdfUrl: null }] },
@@ -172,6 +172,7 @@ export default function PhoneCamera() {
     // States for General Semesters
     const [selectedSemester, setSelectedSemester] = useState(null);
     const [activePdfUrl, setActivePdfUrl] = useState('');
+    const [activeVideoUrl, setActiveVideoUrl] = useState('');
     const [noDataMessage, setNoDataMessage] = useState(false);
 
     // States for Departments
@@ -332,6 +333,7 @@ export default function PhoneCamera() {
                                                 <li key={index} onClick={() => {
                                                     if (subject.videos) {
                                                         setActivePdfUrl(subject.pdfUrl);
+                                                        setActiveVideoUrl(subject.videos[0]);
                                                         setIsVideoOpen(true);
                                                     } else {
                                                         handleSubjectClick(subject.pdfUrl);
@@ -443,7 +445,7 @@ export default function PhoneCamera() {
                 </div>
             )}
 
-            {/* MODAL 5: VIDEO & PDF VIEWER (For Quantum Computing) */}
+            {/* MODAL 5: CUSTOM VIDEO PLAYER & PLAYLIST */}
             {isVideoOpen && (
                 <div className="modal-overlay" onClick={() => setIsVideoOpen(false)}>
                     <div className="pdf-modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '1200px', width: '95%', height: '90vh' }}>
@@ -451,30 +453,65 @@ export default function PhoneCamera() {
                             <h2>Quantum Computing - Video Lectures</h2>
                             <button className="close-btn" onClick={() => setIsVideoOpen(false)}>✕</button>
                         </div>
+
                         <div style={{ padding: '20px', display: 'flex', gap: '20px', height: '100%', overflow: 'hidden' }}>
 
-                            {/* Left Side: PDF */}
-                            <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column' }}>
-                                <h3 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>Study Material (PDF)</h3>
-                                <iframe src={activePdfUrl} title="PDF Viewer" width="100%" height="100%" style={{ border: '1px solid var(--border-color)', borderRadius: '8px' }} />
+                            {/* LEFT SIDE: MAIN VIDEO PLAYER (OR PDF SWITCH) */}
+                            <div style={{ flex: 1.5, height: '100%', display: 'flex', flexDirection: 'column' }}>
+                                <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
+                                    <button
+                                        onClick={() => setActiveVideoUrl(semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos[0])}
+                                        style={{ padding: '5px 15px', borderRadius: '5px', background: '#ef4444', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
+                                        ▶ Watch Video
+                                    </button>
+                                    <button
+                                        onClick={() => setActiveVideoUrl('')}
+                                        style={{ padding: '5px 15px', borderRadius: '5px', background: 'var(--border-color)', color: 'var(--text-main)', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
+                                        📄 View PDF
+                                    </button>
+                                </div>
+
+                                {activeVideoUrl ? (
+                                    <iframe
+                                        width="100%"
+                                        height="100%"
+                                        src={`${activeVideoUrl}?autoplay=1&rel=0`}
+                                        title="Quantum Computing Video Player"
+                                        frameBorder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowFullScreen
+                                        referrerPolicy="strict-origin-when-cross-origin"
+                                    ></iframe>
+                                ) : (
+                                    <iframe src={activePdfUrl} title="PDF Viewer" width="100%" height="100%" style={{ border: '1px solid var(--border-color)', borderRadius: '8px' }} />
+                                )}
                             </div>
 
-                            {/* Right Side: Video Playlist */}
+                            {/* RIGHT SIDE: PLAYLIST */}
                             <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto', paddingRight: '10px' }}>
                                 <h3 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>Video Playlist</h3>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '15px' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '10px' }}>
                                     {semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos.map((videoUrl, idx) => (
-                                        <div key={idx} style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--border-color)', background: '#000' }}>
-                                            <iframe
-                                                width="100%"
-                                                height="200"
-                                                src={videoUrl}
-                                                title={`Quantum Computing Video ${idx + 1}`}
-                                                frameBorder="0"
-                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                                allowFullScreen
-                                            ></iframe>
-                                        </div>
+                                        <button
+                                            key={idx}
+                                            onClick={() => setActiveVideoUrl(videoUrl)}
+                                            style={{
+                                                textAlign: 'left',
+                                                padding: '12px',
+                                                borderRadius: '8px',
+                                                border: activeVideoUrl === videoUrl ? '2px solid #ef4444' : '1px solid var(--border-color)',
+                                                background: activeVideoUrl === videoUrl ? 'rgba(239, 68, 68, 0.1)' : 'var(--card-bg)',
+                                                color: 'var(--text-main)',
+                                                cursor: 'pointer',
+                                                fontWeight: '600',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                gap: '10px'
+                                            }}
+                                        >
+                                            <span style={{ fontSize: '18px' }}>▶</span>
+                                            Video {idx + 1} - Part {idx + 1}
+                                        </button>
                                     ))}
                                 </div>
                             </div>
