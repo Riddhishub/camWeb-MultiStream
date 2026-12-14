@@ -257,7 +257,7 @@ export default function PhoneCamera() {
                         </ul>
                     </div>
                     <div className="lower-card">
-                        <div className="lower-header"><h3>📖 Browse by Semester</h3></div>
+                        <div className="lower-header"><h3>📖 Browse by Semester - AIML </h3></div>
                         <div className="semester-grid">
                             {semestersData.map(sem => (
                                 <button key={sem.id} className="semester-square" onClick={() => handleSemesterClick(sem)}><span className="sem-icon">🎓</span>{sem.name}</button>
