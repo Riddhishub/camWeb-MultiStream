@@ -11,7 +11,24 @@ const semestersData = [
     { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete maths', pdfUrl: null }, { name: 'Artificial intelligence', pdfUrl: null }, { name: 'Optimization technique', pdfUrl: null }, { name: 'Design and analysis of algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental science', pdfUrl: null }] },
     { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: 'https://drive.google.com/file/d/1zCa4wSN0BP3dX8iibBbhQMqagXqhfezV/preview' }, { name: 'Operating system', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }] },
     { id: 6, name: 'SEM 6', subjects: [{ name: 'Machine learning application', pdfUrl: 'https://drive.google.com/file/d/1IpgxQnt44cC9SEeKXcxIlW6PZENjQLaj/preview' }, { name: 'Deep learning', pdfUrl: null }, { name: 'Soft computing', pdfUrl: null }, { name: 'Computer networks', pdfUrl: null }, { name: 'Data mining', pdfUrl: null }, { name: 'Database management system', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview', videos: ['https://www.youtube.com/embed/Im_csMy2rc8', 'https://www.youtube.com/embed/V6nT_KWeuYE', 'https://www.youtube.com/embed/x1Sh6DbfVXo', 'https://www.youtube.com/embed/9ptmxC5MBBw', 'https://www.youtube.com/embed/JgxFxi0JryA', 'https://www.youtube.com/embed/rYLZNbd3tBU', 'https://www.youtube.com/embed/fzNXHN8tI5I', 'https://www.youtube.com/embed/7bjAV8iY5zM', 'https://www.youtube.com/embed/VoQgbA_NqeA', 'https://www.youtube.com/embed/9sqTYZe8FIE', 'https://www.youtube.com/embed/CfAGZxgxDfA', 'https://www.youtube.com/embed/AlCJ2VzVjqE'] }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }] },
+    {
+        id: 7, name: 'SEM 7', subjects: [{
+            name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview', videos: [
+                { url: 'https://www.youtube.com/embed/Im_csMy2rc8', title: "Moore's law and its End | Quantum Computation Part - 1 | VTU" },
+                { url: 'https://www.youtube.com/embed/V6nT_KWeuYE', title: "Concept of BIT and QUBIT | Quantum Computation Part - 2 | VTU" },
+                { url: 'https://www.youtube.com/embed/x1Sh6DbfVXo', title: "Qubits and Dirac notations | Quantum Computation Part - 3 | VTU" },
+                { url: 'https://www.youtube.com/embed/9ptmxC5MBBw', title: "Vector Space and Bloch sphere | Quantum Computation Part - 4 | VTU | Kannada" },
+                { url: 'https://www.youtube.com/embed/JgxFxi0JryA', title: "Multiple Qubits and Tensor products | Quantum Computation Part - 5 | VTU" },
+                { url: 'https://www.youtube.com/embed/rYLZNbd3tBU', title: "Properties of Qubits, Operators and matrices | Quantum Computation Part - 6 | VTU" },
+                { url: 'https://www.youtube.com/embed/fzNXHN8tI5I', title: "Unitary Matrix and Inner product | Quantum Computation Part - 7 | VTU" },
+                { url: 'https://www.youtube.com/embed/7bjAV8iY5zM', title: "Pauli matrices | Quantum Computation Part - 8 | VTU | Kannada" },
+                { url: 'https://www.youtube.com/embed/VoQgbA_NqeA', title: "Single qubit | Quantum gates | Quantum Computation Part - 9 | VTU | Kannada" },
+                { url: 'https://www.youtube.com/embed/9sqTYZe8FIE', title: "Single qubit (contd.) | Quantum gates | Quantum Computation Part - 10 | VTU | Kannada" },
+                { url: 'https://www.youtube.com/embed/CfAGZxgxDfA', title: "Multiple qubit | Quantum gates | Quantum Computation Part - 11 | VTU | Kannada" },
+                { url: 'https://www.youtube.com/embed/AlCJ2VzVjqE', title: "Multiple qubit (contd.) | Quantum gates | Quantum Computation Part - 12 | VTU | Kannada" }
+            ]
+        }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }]
+    },
     { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
 ];
 
@@ -330,7 +347,7 @@ export default function PhoneCamera() {
                                                 <li key={index} onClick={() => {
                                                     if (subject.videos) {
                                                         setActivePdfUrl(subject.pdfUrl);
-                                                        setActiveVideoUrl(subject.videos[0]);
+                                                        setActiveVideoUrl(subject.videos[0].url);
                                                         setIsVideoOpen(true);
                                                     } else {
                                                         handleSubjectClick(subject.pdfUrl);
@@ -456,7 +473,7 @@ export default function PhoneCamera() {
                             <div style={{ flex: 1.5, height: '100%', display: 'flex', flexDirection: 'column' }}>
                                 <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
                                     <button
-                                        onClick={() => setActiveVideoUrl(semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos[0])}
+                                        onClick={() => setActiveVideoUrl(semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos[0].url)}
                                         style={{ padding: '5px 15px', borderRadius: '5px', background: '#ef4444', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
                                         ▶ Watch Video
                                     </button>
@@ -487,16 +504,16 @@ export default function PhoneCamera() {
                             <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto', paddingRight: '10px' }}>
                                 <h3 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>Video Playlist</h3>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '10px' }}>
-                                    {semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos.map((videoUrl, idx) => (
+                                    {semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos.map((video, idx) => (
                                         <button
                                             key={idx}
-                                            onClick={() => setActiveVideoUrl(videoUrl)}
+                                            onClick={() => setActiveVideoUrl(video.url)}
                                             style={{
                                                 textAlign: 'left',
                                                 padding: '12px',
                                                 borderRadius: '8px',
-                                                border: activeVideoUrl === videoUrl ? '2px solid #ef4444' : '1px solid var(--border-color)',
-                                                background: activeVideoUrl === videoUrl ? 'rgba(239, 68, 68, 0.1)' : 'var(--card-bg)',
+                                                border: activeVideoUrl === video.url ? '2px solid #ef4444' : '1px solid var(--border-color)',
+                                                background: activeVideoUrl === video.url ? 'rgba(239, 68, 68, 0.1)' : 'var(--card-bg)',
                                                 color: 'var(--text-main)',
                                                 cursor: 'pointer',
                                                 fontWeight: '600',
@@ -506,11 +523,12 @@ export default function PhoneCamera() {
                                             }}
                                         >
                                             <span style={{ fontSize: '18px' }}>▶</span>
-                                            Video {idx + 1} - Part {idx + 1}
+                                            <span style={{ fontSize: '13px', lineHeight: '1.3' }}>{video.title}</span>
                                         </button>
                                     ))}
                                 </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
