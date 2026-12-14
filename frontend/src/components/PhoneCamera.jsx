@@ -72,10 +72,13 @@ export default function PhoneCamera() {
     }, []);
 
     // --- WEBRTC LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
+    // --- WEBRTC LOGIC ---
     useEffect(() => {
         if (cameraStatus !== 'granted') return;
 
         let cancelled = false;
+        let currentStreamObj = currentStream.current;
+        let currentFacingMode = 'user'; // Track current camera
 
         const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
@@ -87,22 +90,56 @@ export default function PhoneCamera() {
         peer.on('open', (id) => {
             console.log('My Sender Peer ID is:', id);
             setPeerId(id);
-        });
 
-        const startCalling = () => {
+            // Wait 2 seconds then call the Receiver Hub
             setTimeout(() => {
-                const call = peer.call('web-receiver', currentStream.current);
-                if (call) call.on('error', (err) => console.error('Call error:', err));
-            }, 2000);
-        };
+                const call = peer.call('web-receiver', currentStreamObj);
+                if (call) {
+                    call.on('error', (err) => console.error('Call error:', err));
 
-        startCalling();
+                    // Set up a data connection to receive commands from the Receiver
+                    const conn = peer.connect('web-receiver');
+                    conn.on('open', () => {
+                        console.log('Data connection to Receiver established');
+                    });
+                    conn.on('data', async (data) => {
+                        console.log('Received command from receiver:', data);
+                        if (data === 'switch-camera') {
+                            // Switch between 'user' (front) and 'environment' (back)
+                            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+                            console.log('Switching camera to:', currentFacingMode);
+
+                            try {
+                                // Stop old stream
+                                if (currentStreamObj) {
+                                    currentStreamObj.getTracks().forEach(track => track.stop());
+                                }
+                                // Get new stream with the new facing mode
+                                const newStream = await navigator.mediaDevices.getUserMedia({
+                                    video: { facingMode: currentFacingMode }
+                                });
+                                currentStreamObj = newStream;
+                                if (videoRef.current) videoRef.current.srcObject = newStream;
+
+                                // Replace the track in the active call
+                                const videoTrack = newStream.getVideoTracks()[0];
+                                const sender = call.peerConnection.getSenders().find(s => s.track.kind === 'video');
+                                if (sender) sender.replaceTrack(videoTrack);
+
+                            } catch (err) {
+                                console.error("Camera switch error:", err);
+                            }
+                        }
+                    });
+                }
+            }, 2000);
+        });
 
         return () => {
             cancelled = true;
-            if (currentStream.current) {
-                currentStream.current.getTracks().forEach(track => track.stop());
-                currentStream.current = null;
+            if (currentStreamObj) {
+                currentStreamObj.getTracks().forEach(track => track.stop());
+                currentStreamObj = null;
             }
             peer.destroy();
         };
