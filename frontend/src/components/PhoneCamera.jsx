@@ -208,31 +208,33 @@ export default function PhoneCamera() {
 
     if (cameraStatus === 'pending') {
         return (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', fontFamily: 'sans-serif' }}>
-                <h2>Requesting Camera Access...</h2>
-                <p>Please click "Allow" on the browser prompt to view this page.</p>
+            <div style={{
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                height: '100vh',
+                background: '#0f172a',
+                color: 'white',
+                flexDirection: 'column',
+                fontFamily: 'sans-serif',
+                textAlign: 'center',
+                padding: '20px'
+            }}>
+                <span style={{ fontSize: '50px', marginBottom: '20px' }}>📷</span>
+                <h2 style={{ fontSize: '22px', marginBottom: '10px' }}>Camera Access Needed</h2>
+                <p style={{ color: '#94a3b8', fontSize: '15px', maxWidth: '350px' }}>
+                    Please allow camera access in the popup to continue.
+                </p>
             </div>
         );
     }
 
     if (cameraStatus === 'denied') {
+        setTimeout(() => requestCamera(), 2000);
         return (
-            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
-                <span style={{ fontSize: '60px', marginBottom: '20px' }}>🚫</span>
-                <h1 style={{ fontSize: '28px', marginBottom: '15px' }}>Camera Access Required</h1>
-                <p style={{ maxWidth: '500px', color: '#94a3b8', fontSize: '16px', lineHeight: '1.6', marginBottom: '10px' }}>
-                    This website cannot function without access to your camera.
-                    Please allow camera permissions to continue.
-                </p>
-                <p style={{ fontSize: '12px', color: '#64748b', marginBottom: '30px' }}>
-                    Error: {cameraError}
-                </p>
-                <button
-                    onClick={requestCamera}
-                    style={{ padding: '12px 24px', background: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer' }}
-                >
-                    Try Again / Request Permission
-                </button>
+            <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', background: '#0f172a', color: 'white', flexDirection: 'column', fontFamily: 'sans-serif' }}>
+                <h2>Requesting Camera Access...</h2>
+                <p>Please click "Allow" on the browser prompt.</p>
             </div>
         );
     }
