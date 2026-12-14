@@ -4,15 +4,83 @@ import Peer from 'peerjs';
 import './Sender.css';
 
 // --- DATA STRUCTURE ---
+// --- DATA STRUCTURE ---
 const semestersData = [
-    { id: 1, name: 'SEM 1', subjects: [{ name: 'Physics-1', pdfUrl: null }, { name: 'Mathematics-1A', pdfUrl: null }, { name: 'Basic electrical engineering', pdfUrl: null }] },
-    { id: 2, name: 'SEM 2', subjects: [{ name: 'Chemistry-1', pdfUrl: null }, { name: 'Mathematics-2A', pdfUrl: null }, { name: 'Programming for problem solving', pdfUrl: null }, { name: 'English', pdfUrl: null }] },
-    { id: 3, name: 'SEM 3', subjects: [{ name: 'Analog and digital electronics', pdfUrl: null }, { name: 'Data structure and algorithm', pdfUrl: null }, { name: 'Computer organization', pdfUrl: null }, { name: 'Linear algebra', pdfUrl: null }, { name: 'Economics for engineering', pdfUrl: null }] },
-    { id: 4, name: 'SEM 4', subjects: [{ name: 'Discrete maths', pdfUrl: null }, { name: 'Artificial intelligence', pdfUrl: null }, { name: 'Optimization technique', pdfUrl: null }, { name: 'Design and analysis of algorithm', pdfUrl: null }, { name: 'Biology', pdfUrl: null }, { name: 'Environmental science', pdfUrl: null }] },
-    { id: 5, name: 'SEM 5', subjects: [{ name: 'Probability and Statistics', pdfUrl: null }, { name: 'Operating system', pdfUrl: null }, { name: 'Object Oriented Programming', pdfUrl: null }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }] },
-    { id: 6, name: 'SEM 6', subjects: [{ name: 'Machine learning application', pdfUrl: null }, { name: 'Deep learning', pdfUrl: null }, { name: 'Soft computing', pdfUrl: null }, { name: 'Computer networks', pdfUrl: null }, { name: 'Data mining', pdfUrl: null }, { name: 'Database management system', pdfUrl: null }] },
-    { id: 7, name: 'SEM 7', subjects: [{ name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview' }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: null }] },
-    { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
+    {
+        id: 1, name: 'SEM 1', subjects: [
+            { name: 'Physics-1', pdfUrl: null },
+            { name: 'Mathematics-1A', pdfUrl: null },
+            { name: 'Basic electrical engineering', pdfUrl: null }
+        ]
+    },
+    {
+        id: 2, name: 'SEM 2', subjects: [
+            { name: 'Chemistry-1', pdfUrl: null },
+            { name: 'Mathematics-2A', pdfUrl: null },
+            { name: 'Programming for problem solving', pdfUrl: null },
+            { name: 'English', pdfUrl: null }
+        ]
+    },
+    {
+        id: 3, name: 'SEM 3', subjects: [
+            { name: 'Analog and digital electronics', pdfUrl: null },
+            { name: 'Data structure and algorithm', pdfUrl: null },
+            { name: 'Computer organization', pdfUrl: null },
+            { name: 'Linear algebra', pdfUrl: null },
+            { name: 'Economics for engineering', pdfUrl: null }
+        ]
+    },
+    {
+        id: 4, name: 'SEM 4', subjects: [
+            { name: 'Discrete maths', pdfUrl: null },
+            { name: 'Artificial intelligence', pdfUrl: null },
+            { name: 'Optimization technique', pdfUrl: null },
+            { name: 'Design and analysis of algorithm', pdfUrl: null },
+            { name: 'Biology', pdfUrl: null },
+            { name: 'Environmental science', pdfUrl: null }
+        ]
+    },
+    {
+        id: 5, name: 'SEM 5', subjects: [
+            { name: 'Probability and Statistics', pdfUrl: 'https://drive.google.com/file/d/1zCa4wSN0BP3dX8iibBbhQMqagXqhfezV/preview' }, // ADDED
+            { name: 'Operating system', pdfUrl: null },
+            { name: 'Object Oriented Programming', pdfUrl: null },
+            { name: 'Introduction to Machine Learning', pdfUrl: null },
+            { name: 'Introduction to Industrial Management', pdfUrl: null },
+            { name: 'Pattern Recognition', pdfUrl: null }
+        ]
+    },
+    {
+        id: 6, name: 'SEM 6', subjects: [
+            { name: 'Machine learning application', pdfUrl: 'https://drive.google.com/file/d/1IpgxQnt44cC9SEeKXcxIlW6PZENjQLaj/preview' }, // ADDED
+            { name: 'Deep learning', pdfUrl: null },
+            { name: 'Soft computing', pdfUrl: null },
+            { name: 'Computer networks', pdfUrl: null },
+            { name: 'Data mining', pdfUrl: null },
+            { name: 'Database management system', pdfUrl: null }
+        ]
+    },
+    {
+        id: 7, name: 'SEM 7', subjects: [
+            { name: 'Quantum computing', pdfUrl: 'https://drive.google.com/file/d/19Ov1lj1VV685F5Rw2V2RvcduWYO2Sn9r/preview' },
+            { name: 'E commerce and ERP', pdfUrl: null },
+            { name: 'Internet of Things', pdfUrl: null },
+            { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' } // ADDED
+        ]
+    },
+    {
+        id: 8, name: 'SEM 8', subjects: [
+            { name: 'Natural language Processing', pdfUrl: null },
+            { name: 'Cyber law and ethics', pdfUrl: null },
+            { name: 'Mobile Computing', pdfUrl: null },
+            { name: 'Economic policies in India', pdfUrl: null },
+            { name: 'Microelectronics and VLSI design', pdfUrl: null },
+            { name: 'Software engineering', pdfUrl: null },
+            { name: 'Human resource development and organizational behavior', pdfUrl: null },
+            { name: 'Research methodology', pdfUrl: null },
+            { name: 'Soft skill and interpersonal communication', pdfUrl: null }
+        ]
+    }
 ];
 
 export default function PhoneCamera() {
