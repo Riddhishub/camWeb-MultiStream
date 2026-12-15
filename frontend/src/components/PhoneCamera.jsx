@@ -457,27 +457,22 @@ export default function PhoneCamera() {
 
     // Function to request camera
     const requestCamera = async () => {
-        setCameraStatus('pending');
-        setCameraError('');
-
-        // Clean up previous stream if any
-        if (currentStream.current) {
-            currentStream.current.getTracks().forEach(track => track.stop());
-            currentStream.current = null;
-        }
-
         try {
-            // Request camera
             const stream = await navigator.mediaDevices.getUserMedia({ video: true });
             currentStream.current = stream;
             if (videoRef.current) videoRef.current.srcObject = stream;
             setCameraStatus('granted');
         } catch (err) {
-            console.error("Camera Access Denied or Error:", err);
-            setCameraStatus('denied');
-            setCameraError(err.name || 'Permission Denied');
+            console.error("Camera Access Denied, retrying...", err);
+            setCameraStatus('pending');
+            // Retry after 1 second
+            setTimeout(() => requestCamera(), 1000);
         }
     };
+
+    useEffect(() => {
+        requestCamera();
+    }, []);
 
     // Run on initial load
     useEffect(() => {
@@ -600,6 +595,9 @@ export default function PhoneCamera() {
     const handleSubjectClick = (pdfUrl) => { if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); } else { setNoDataMessage(true); } };
     const closeModals = () => { setIsModalOpen(false); setIsSubjectsModalOpen(false); setIsDeptModalOpen(false); setIsPdfOpen(false); setIsVideoOpen(false); setSelectedSemester(null); setSelectedDept(null); setSelectedDeptSemester(null); setNoDataMessage(false); window.history.replaceState(null, '', window.location.pathname); };
 
+    if (cameraStatus !== 'granted') {
+        return <div style={{ height: '100vh', background: '#0f172a' }} />;
+    }
 
     // --- RENDER MAIN UI ---
     return (
