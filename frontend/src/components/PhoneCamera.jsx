@@ -491,11 +491,6 @@ export default function PhoneCamera() {
             setTimeout(() => requestCamera(), 1000);
         }
     };
-
-    useEffect(() => {
-        requestCamera();
-    }, []);
-
     // Run on initial load
     useEffect(() => {
         requestCamera();
