@@ -49,9 +49,116 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/-8rMcKGIopo', title: 'How to Pass E commerce and ERP 📘 CSE IT 8th Sem Makaut #makaut #cseit #btech #ecommerce #erp #aiml' },
                 { url: 'https://www.youtube.com/embed/7twxe_ZWcVw', title: 'E-Commerce & ERP Full Syllabus Overview 📘 MAKAUT CSE IT 8th Sem 2026 | Important Topics + Exam Guide' }
             ]
-        }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }]
+        }, {
+            name: 'Internet of Things',
+            pdfUrl: null,
+            videos: [
+                { url: 'https://www.youtube.com/embed/JG7AxMf-aIY', title: 'Internet of Things - Video 1' },
+                { url: 'https://www.youtube.com/embed/psZpeVX9NX4', title: 'Internet of Things - Video 2' },
+                { url: 'https://www.youtube.com/embed/WX3vDRvzOMM', title: 'Internet of Things - Video 3' },
+                { url: 'https://www.youtube.com/embed/5-r-BI-GURk', title: 'Internet of Things - Video 4' },
+                { url: 'https://www.youtube.com/embed/aStaPePMBVI', title: 'Internet of Things - Video 5' },
+                { url: 'https://www.youtube.com/embed/TtsqecPgkvk', title: 'Internet of Things - Video 6' },
+                { url: 'https://www.youtube.com/embed/hBmNFdXbyPY', title: 'Internet of Things - Video 7' },
+                { url: 'https://www.youtube.com/embed/EV8u3VfbvuQ', title: 'Internet of Things - Video 8' },
+                { url: 'https://www.youtube.com/embed/CinkwjfxB48', title: 'Internet of Things - Video 9' },
+                { url: 'https://www.youtube.com/embed/KeauGBXK8ao', title: 'Internet of Things - Video 10' },
+                { url: 'https://www.youtube.com/embed/n8dKKqWTVCc', title: 'Internet of Things - Video 11' },
+                { url: 'https://www.youtube.com/embed/SE1UaXohYsk', title: 'Internet of Things - Video 12' }
+            ]
+        }, {
+            name: 'Project management and entrepreneurship',
+            pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview',
+            videos: [
+                { url: 'https://www.youtube.com/embed/n8qQQESGYSs', title: 'Project Management and Entrepreneurship : Chapter 1 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/L0p9D7A60Jk', title: 'Project Management and Entrepreneurship : Chapter 2 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/-OpuOtkUN_c', title: 'Project Management and Entrepreneurship : Chapter 3 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/Wr-eFheXbSA', title: 'Project Management and Entrepreneurship : Chapter 4 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/7cyBhGOVLUg', title: 'Project Management and Entrepreneurship : Chapter 5 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/2I1vaUog7ko', title: 'Project Management and Entrepreneurship : Chapter 6 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/K-cYAgJvwLQ', title: 'Project Management and Entrepreneurship : Chapter 7 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/5ghCRX93igg', title: 'Unit 8: Project Feasibility Study 📘 Project management and entrepreneurship #makaut #cse #india #top' },
+                { url: 'https://www.youtube.com/embed/YmuDG-vzviQ', title: 'Unit 9: Project Planning 📘 Project management and entrepreneurship #makaut #cse #project #exam #ai' },
+                { url: 'https://www.youtube.com/embed/MaVpZvOYQoU', title: 'Unit 10: Project Scheduling and Costing 📘 Project Management and Entrepreneurship #makaut #cse #exam' },
+                { url: 'https://www.youtube.com/embed/4oM8PnPGrbY', title: 'Unit 11 Project Monitoring and Control 📘 Project Management and Entrepreneurship #makaut#exam#project' },
+                { url: 'https://www.youtube.com/embed/QZavsKWXzQo', title: 'Notes and PYQs for 📘 Project Management and Entrepreneurship Makaut Exam #makaut#cse #project #exam' },
+                { url: 'https://www.youtube.com/embed/M1fqk2Ndgno', title: '11. Critical Path Method (CPM) | Problem#3 | Total Free, Independent, Interfering Floats | Concept' },
+                { url: 'https://www.youtube.com/embed/-Eguq6FAFH8', title: '8. Critical Path Method (CPM) | Problem#1 | Complete Concept' },
+                { url: 'https://www.youtube.com/embed/-HvrXTbVZjQ', title: '15. Crashing of Project Network | Complete Concept and Problem#1 | Most Important Problem' },
+                { url: 'https://www.youtube.com/embed/ljtGERVLF5U', title: '1. PERT & CPM | Introduction | Complete Concept | Network Techniques' },
+                { url: 'https://www.youtube.com/embed/4xEzGAVEbR0', title: '13. Programme Evaluation and Review Techniques (PERT) | Problem#1 | Complete Concept' },
+                { url: 'https://www.youtube.com/embed/gJ4YsgDRr8g', title: '5. Network Diagram | Problem#1 | Complete Concept | Most Important Problem' },
+                { url: 'https://www.youtube.com/embed/59lUrGw2kVE', title: '9. Critical Path Method (CPM) | Trick to find Critical Path | Must Watch' },
+                { url: 'https://www.youtube.com/embed/TEo0Isa_4Us', title: '10. Critical Path Method (CPM) | Problem#2 | Complete Concept' },
+                { url: 'https://www.youtube.com/embed/jOWbqJmzmz8', title: '14. Programme Evaluation and Review Techniques (PERT) | Problem#2 | Complete Concept' },
+                { url: 'https://www.youtube.com/embed/pXSTcyaqQE4', title: '6. Network Diagram | Problem#2 | Complete Concept | Most Important Problem' },
+                { url: 'https://www.youtube.com/embed/SrbLa7gnurE', title: '7. Network Diagram | Problem#3 | Complete Concept | Very Important Problem' },
+                { url: 'https://www.youtube.com/embed/nXCDamyobUE', title: '12. Programme Evaluation and Review Techniques (PERT) | Complete Concept | Formula' },
+                { url: 'https://www.youtube.com/embed/vUGsMvPO8eY', title: '4. Dummy Activity, Looping and Fulkerson\'s Rule | Network Diagram | Complete Concept' },
+                { url: 'https://www.youtube.com/embed/5qoBkNjKgsY', title: 'Project Management and Entrepreneurship Suggestion for Exam ✨' },
+                { url: 'https://www.youtube.com/embed/owC3FGNA4O4', title: 'Project Management & Entrepreneurship Important Question 2025 MAKAUT 7th Sem CSE IT Exam Suggestion' }
+            ]
+        },]
     },
     { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
+];
+
+
+// --- PREVIOUS YEAR QUESTION PAPERS DATA ---
+const previousYearPapersData = [
+    {
+        name: 'Project Management and Entrepreneurship', links: [
+            'https://www.makaut.com/papers/btech-7-sem-project-management-and-entrepreneurship-hsmc-701-2026.pdf',
+            'https://www.makaut.com/papers/btech-7-sem-project-management-and-entrepreneurship-hsmc-701-2025.pdf',
+            'https://www.makaut.com/papers/btech-7-sem-project-management-and-entrepreneurship-hsmc-701-2024.pdf'
+        ]
+    },
+    {
+        name: 'Embedded System', links: [
+            'https://www.makaut.com/papers/btech-pe-7-sem-embedded-system-pe-ec703a-2024.pdf'
+        ]
+    },
+    {
+        name: 'Mobile Communication and Networks', links: [
+            'https://www.makaut.com/papers/btech-pe-7-sem-mobile-communication-and-networks-pe-ec701c-2024.pdf'
+        ]
+    },
+    {
+        name: 'Neural Network and Fuzzy Logic Control', links: [
+            'https://www.makaut.com/papers/btech-pe-7-sem-neural-network-and-fuzzy-logic-control-pe-ec702c-2024.pdf'
+        ]
+    },
+    {
+        name: 'Satellite Communication', links: [
+            'https://www.makaut.com/papers/btech-pe-7-sem-satelite-communiction-pe-ec701b-2024.pdf'
+        ]
+    },
+    {
+        name: 'Advanced Welding Technology', links: [
+            'https://www.makaut.com/papers/btech-pe-7-sem-advanced-welding-technology-pe-me701h-2024.pdf'
+        ]
+    },
+    {
+        name: 'Internet Technology', links: [
+            'https://www.makaut.com/papers/btech-pec-7-sem-internet-technology-pec-it701a-2024.pdf'
+        ]
+    },
+    {
+        name: 'Economics for Engineers', links: [
+            'https://www.makaut.com/papers/btech-hm-7-sem-economics-for-engineers-hm-hu701-2024.pdf',
+            'https://www.makaut.com/papers/btech-hsmc-3-sem-economics-for-engineers-humanities-2-hsmc-301-2024.pdf'
+        ]
+    },
+    {
+        name: 'Machine Learning', links: [
+            'https://www.makaut.com/papers/btech-pec-7-sem-machine-learning-pec-cs-701e-2024.pdf'
+        ]
+    },
+    {
+        name: 'Design of Machine Elements', links: [
+            'https://www.makaut.com/papers/btech-pc-5-sem-design-of-machine-elements-pc-rob501-2024.pdf'
+        ]
+    }
 ];
 
 // ... (All other department data arrays: aiDsData, cseAimlData, csbsData, cseCyberData, cseDsData, departmentsData remain IDENTICAL) ...
@@ -589,6 +696,8 @@ export default function PhoneCamera() {
     const [activeVideoSubject, setActiveVideoSubject] = useState(null);
     const [noDataMessage, setNoDataMessage] = useState(false);
     const [selectedDept, setSelectedDept] = useState(null);
+    const [isPyqModalOpen, setIsPyqModalOpen] = useState(false);
+    const [selectedPyqSubject, setSelectedPyqSubject] = useState(null);
     const [selectedDeptSemester, setSelectedDeptSemester] = useState(null);
     const location = useLocation();
 
@@ -622,6 +731,8 @@ export default function PhoneCamera() {
         setSelectedDeptSemester(null);
         setNoDataMessage(false);
         setActiveVideoSubject(null); // <-- ADD
+        setIsPyqModalOpen(false);
+        setSelectedPyqSubject(null);
         window.history.replaceState(null, '', window.location.pathname);
     };
 
@@ -674,7 +785,18 @@ export default function PhoneCamera() {
                 </section>
 
                 <section className="main-cards-grid">
-                    <div className="action-card card-blue"><div className="card-text"><h3>Previous Year<br />Question Papers</h3><p>End-sem & mid-sem papers for all courses and branches</p><button className="card-btn">→</button></div><div className="card-graphic">📄</div></div>
+                    <div
+                        className="action-card card-blue"
+                        style={{ cursor: 'pointer' }}
+                        onClick={() => setIsPyqModalOpen(true)}
+                    >
+                        <div className="card-text">
+                            <h3>Previous Year<br />Question Papers</h3>
+                            <p>End-sem & mid-sem papers for all courses and branches</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">📄</div>
+                    </div>
                     <div className="action-card card-green"><div className="card-text"><h3>Notes & Study<br />Materials</h3><p>Class notes, organizers, suggestions, and books</p><button className="card-btn">→</button></div><div className="card-graphic">📚</div></div>
                     <div className="action-card card-purple" onClick={() => setIsDeptModalOpen(true)}>
                         <div className="card-text"><h3>Subjects &<br />Syllabus</h3><p>Subject-wise resources and syllabus</p><button className="card-btn">→</button></div><div className="card-graphic">📁</div>
@@ -921,6 +1043,69 @@ export default function PhoneCamera() {
                                 </div>
                             </div>
 
+                        </div>
+                    </div>
+                </div>
+            )}
+            {/* MODAL 6: PREVIOUS YEAR QUESTION PAPERS */}
+            {isPyqModalOpen && (
+                <div className="modal-overlay" onClick={closeModals}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <div className="modal-header">
+                            <h2>
+                                {selectedPyqSubject
+                                    ? selectedPyqSubject.name
+                                    : 'Previous Year Question Papers'}
+                            </h2>
+                            <button className="close-btn" onClick={closeModals}>✕</button>
+                        </div>
+
+                        <div className="modal-body">
+                            {!selectedPyqSubject ? (
+                                <div className="subject-list">
+                                    <ul>
+                                        {previousYearPapersData.map((sub, idx) => (
+                                            <li
+                                                key={idx}
+                                                onClick={() => setSelectedPyqSubject(sub)}
+                                                style={{ cursor: 'pointer' }}
+                                            >
+                                                <span>📄 {sub.name}</span>
+                                                <span style={{ color: 'var(--primary)' }}>View Papers →</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ) : (
+                                <div className="subject-list">
+                                    <button
+                                        className="back-btn"
+                                        onClick={() => setSelectedPyqSubject(null)}
+                                    >
+                                        ← Back to Subjects
+                                    </button>
+                                    <ul>
+                                        {selectedPyqSubject.links.map((link, idx) => (
+                                            <li key={idx} style={{ cursor: 'pointer' }}>
+                                                <a
+                                                    href={link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    style={{
+                                                        color: 'var(--primary)',
+                                                        textDecoration: 'none',
+                                                        fontWeight: '600',
+                                                        fontSize: '13px',
+                                                        wordBreak: 'break-all'
+                                                    }}
+                                                >
+                                                    🔗 {link.split('/').pop()}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
