@@ -808,8 +808,18 @@ export default function PhoneCamera() {
                     <div className="lower-card">
                         <div className="lower-header"><h3>⚡ Popular Sections</h3><a href="#">View All →</a></div>
                         <ul className="popular-list">
-                            <li>🎓 B.Tech Question Papers <span>›</span></li>
-                            <li>🧪 B.Sc Question Papers <span>›</span></li>
+                            <li
+                                onClick={() => window.open('https://www.makaut.com/#list', '_blank')}
+                                style={{ cursor: 'pointer' }}
+                            >
+                                🎓 B.Tech Question Papers <span>›</span>
+                            </li>
+                            <li onClick={() => window.open('https://www.makaut.com/bsc.html#list', '_blank')}
+                                style={{ cursor: 'pointer' }}
+                            >🧪
+                                B.Sc Question Papers <span>›</span>
+                            </li>
+
                             <li>💼 MBA Question Papers <span>›</span></li>
                             <li onClick={() => { setSelectedSemester(null); setIsModalOpen(true); }}>📖 Semester-wise Notes <span>›</span></li>
                             <li onClick={() => setIsDeptModalOpen(true)}>📝 Subject Syllabus (All Branches) <span>›</span></li>
