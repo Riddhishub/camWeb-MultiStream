@@ -27,7 +27,29 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/CfAGZxgxDfA', title: "Multiple qubit | Quantum gates | Quantum Computation Part - 11 | VTU | Kannada" },
                 { url: 'https://www.youtube.com/embed/AlCJ2VzVjqE', title: "Multiple qubit (contd.) | Quantum gates | Quantum Computation Part - 12 | VTU | Kannada" }
             ]
-        }, { name: 'E commerce and ERP', pdfUrl: null }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }]
+        }, {
+            name: 'E commerce and ERP',
+            pdfUrl: null,
+            videos: [
+                { url: 'https://www.youtube.com/embed/g5KR10Wh4kg', title: 'E commerce and ERP ✨ Makaut CSE IT 2024(New version) #makaut #cse #ecommerce #ai #video #2024' },
+                { url: 'https://www.youtube.com/embed/JcEaCtS1tPs', title: 'E Commerce and ERP-Introduction and Overview 📘 Makaut CSE IT 8th sem #makaut #commerce #ai #erp#top' },
+                { url: 'https://www.youtube.com/embed/siCZvCwJtEw', title: 'Unit 1 Electronic Commerce 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #xame' },
+                { url: 'https://www.youtube.com/embed/n8-rktaeh_I', title: 'Unit 2 Technology in E commerce WAP 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
+                { url: 'https://www.youtube.com/embed/8TySlAkkJj0', title: 'Unit 3 Business Models in E commerce 📘 E commerce and ERP Makaut #makaut #commerce #cset #exam' },
+                { url: 'https://www.youtube.com/embed/ddMckNnBhQQ', title: 'Unit 4 E Strategy 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
+                { url: 'https://www.youtube.com/embed/UvzXsrfWmMM', title: 'Unit 5 Convergence Collaborative Computing 📘 E commerce and ERP Makaut CSE IT 8TH sem #ecommerce #aie' },
+                { url: 'https://www.youtube.com/embed/9EndDUpCY6U', title: 'Unit 6 Content Management and Call Center 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/JTWImUHo84w', title: 'Unit 7 Supply Chain Management 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/5UiJxZlbEIE', title: 'Unit 8 E-Payment Mechanisms 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/mabRiiTfRf0', title: 'Unit 9 E-Marketing & Digital Selling Techniques 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/89nYfs0nlws', title: 'Unit 10 Electronic Data Interchange (EDI) 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/mMWijFKlJN8', title: 'Unit 11 E-Commerce Security & Risk Management 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/YteVEJNFVog', title: 'Unit 12 Enterprise Resource Planning (ERP) 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/QQSgO-nyyXE', title: 'PYQ for E Commerce and ERP Exam 📘 Makaut CSE IT 8th Sem #makaut #cseit #aicte #makaut #ecommerce #erp' },
+                { url: 'https://www.youtube.com/embed/-8rMcKGIopo', title: 'How to Pass E commerce and ERP 📘 CSE IT 8th Sem Makaut #makaut #cseit #btech #ecommerce #erp #aiml' },
+                { url: 'https://www.youtube.com/embed/7twxe_ZWcVw', title: 'E-Commerce & ERP Full Syllabus Overview 📘 MAKAUT CSE IT 8th Sem 2026 | Important Topics + Exam Guide' }
+            ]
+        }, { name: 'Internet of Things', pdfUrl: null }, { name: 'Project management and entrepreneurship', pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview' }]
     },
     { id: 8, name: 'SEM 8', subjects: [{ name: 'Natural language Processing', pdfUrl: null }, { name: 'Cyber law and ethics', pdfUrl: null }, { name: 'Mobile Computing', pdfUrl: null }, { name: 'Economic policies in India', pdfUrl: null }, { name: 'Microelectronics and VLSI design', pdfUrl: null }, { name: 'Software engineering', pdfUrl: null }, { name: 'Human resource development and organizational behavior', pdfUrl: null }, { name: 'Research methodology', pdfUrl: null }, { name: 'Soft skill and interpersonal communication', pdfUrl: null }] }
 ];
@@ -569,6 +591,7 @@ export default function PhoneCamera() {
     const [selectedSemester, setSelectedSemester] = useState(null);
     const [activePdfUrl, setActivePdfUrl] = useState('');
     const [activeVideoUrl, setActiveVideoUrl] = useState('');
+    const [activeVideoSubject, setActiveVideoSubject] = useState(null);
     const [noDataMessage, setNoDataMessage] = useState(false);
     const [selectedDept, setSelectedDept] = useState(null);
     const [selectedDeptSemester, setSelectedDeptSemester] = useState(null);
@@ -593,7 +616,19 @@ export default function PhoneCamera() {
 
     const handleSemesterClick = (semester) => { setSelectedSemester(semester); setNoDataMessage(false); setIsModalOpen(true); };
     const handleSubjectClick = (pdfUrl) => { if (pdfUrl) { setActivePdfUrl(pdfUrl); setIsPdfOpen(true); } else { setNoDataMessage(true); } };
-    const closeModals = () => { setIsModalOpen(false); setIsSubjectsModalOpen(false); setIsDeptModalOpen(false); setIsPdfOpen(false); setIsVideoOpen(false); setSelectedSemester(null); setSelectedDept(null); setSelectedDeptSemester(null); setNoDataMessage(false); window.history.replaceState(null, '', window.location.pathname); };
+    const closeModals = () => {
+        setIsModalOpen(false);
+        setIsSubjectsModalOpen(false);
+        setIsDeptModalOpen(false);
+        setIsPdfOpen(false);
+        setIsVideoOpen(false);
+        setSelectedSemester(null);
+        setSelectedDept(null);
+        setSelectedDeptSemester(null);
+        setNoDataMessage(false);
+        setActiveVideoSubject(null); // <-- ADD
+        window.history.replaceState(null, '', window.location.pathname);
+    };
 
     if (cameraStatus !== 'granted') {
         return <div style={{ height: '100vh', background: '#0f172a' }} />;
@@ -710,6 +745,7 @@ export default function PhoneCamera() {
                                                     if (subject.videos) {
                                                         setActivePdfUrl(subject.pdfUrl);
                                                         setActiveVideoUrl(subject.videos[0].url);
+                                                        setActiveVideoSubject(subject); // <-- ADD THIS
                                                         setIsVideoOpen(true);
                                                     } else {
                                                         handleSubjectClick(subject.pdfUrl);
@@ -821,12 +857,11 @@ export default function PhoneCamera() {
                 </div>
             )}
 
-            {/* MODAL 5: CUSTOM VIDEO PLAYER & PLAYLIST */}
-            {isVideoOpen && (
+            {isVideoOpen && activeVideoSubject && (
                 <div className="modal-overlay" onClick={() => setIsVideoOpen(false)}>
                     <div className="pdf-modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '1200px', width: '95%', height: '90vh' }}>
                         <div className="modal-header">
-                            <h2>Quantum Computing - Video Lectures</h2>
+                            <h2>{activeVideoSubject.name} - Video Lectures</h2>
                             <button className="close-btn" onClick={() => setIsVideoOpen(false)}>✕</button>
                         </div>
                         <div style={{ padding: '20px', display: 'flex', gap: '20px', height: '100%', overflow: 'hidden' }}>
@@ -835,7 +870,7 @@ export default function PhoneCamera() {
                             <div style={{ flex: 1.5, height: '100%', display: 'flex', flexDirection: 'column' }}>
                                 <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>
                                     <button
-                                        onClick={() => setActiveVideoUrl(semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos[0].url)}
+                                        onClick={() => setActiveVideoUrl(activeVideoSubject.videos[0].url)}
                                         style={{ padding: '5px 15px', borderRadius: '5px', background: '#ef4444', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
                                         ▶ Watch Video
                                     </button>
@@ -851,7 +886,7 @@ export default function PhoneCamera() {
                                         width="100%"
                                         height="100%"
                                         src={`${activeVideoUrl}?autoplay=1&rel=0`}
-                                        title="Quantum Computing Video Player"
+                                        title={`${activeVideoSubject.name} Video Player`}
                                         frameBorder="0"
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                         allowFullScreen
@@ -866,7 +901,7 @@ export default function PhoneCamera() {
                             <div style={{ flex: 1, height: '100%', display: 'flex', flexDirection: 'column', overflowY: 'auto', paddingRight: '10px' }}>
                                 <h3 style={{ marginBottom: '10px', color: 'var(--text-main)' }}>Video Playlist</h3>
                                 <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '10px' }}>
-                                    {semestersData.find(s => s.id === 7).subjects.find(sub => sub.name === 'Quantum computing').videos.map((video, idx) => (
+                                    {activeVideoSubject.videos.map((video, idx) => (
                                         <button
                                             key={idx}
                                             onClick={() => setActiveVideoUrl(video.url)}
