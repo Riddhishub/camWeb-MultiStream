@@ -6,6 +6,7 @@ export default function WebReceiver() {
     const [streams, setStreams] = useState([]);
     const [isHubOnline, setIsHubOnline] = useState(false);
     const [activeStreamId, setActiveStreamId] = useState(null);
+    const [audioEnabled, setAudioEnabled] = useState(false);
 
     useEffect(() => {
         const peer = new Peer('web-receiver', {
@@ -23,7 +24,6 @@ export default function WebReceiver() {
         peer.on('call', (call) => {
             console.log('Incoming call from a sender:', call.peer);
 
-            // Create a dummy stream to negotiate WebRTC
             const canvas = document.createElement('canvas');
             canvas.width = 2;
             canvas.height = 2;
@@ -31,7 +31,6 @@ export default function WebReceiver() {
 
             call.answer(dummyStream);
 
-            // Listen for a data connection from this specific Sender
             let dataConnection = null;
             peer.on('connection', (conn) => {
                 if (conn.peer === call.peer) {
@@ -41,10 +40,14 @@ export default function WebReceiver() {
             });
 
             call.on('stream', (remoteStream) => {
-                setStreams((prev) => [
-                    ...prev,
-                    { id: call.peer, stream: remoteStream, dataConnection }
-                ]);
+                // FIX 1: Deduplicate by call.peer — replace existing instead of adding a duplicate
+                setStreams((prev) => {
+                    const exists = prev.find(s => s.id === call.peer);
+                    if (exists) {
+                        return prev.map(s => s.id === call.peer ? { ...s, stream: remoteStream, dataConnection } : s);
+                    }
+                    return [...prev, { id: call.peer, stream: remoteStream, dataConnection }];
+                });
             });
 
             call.on('close', () => {
@@ -56,12 +59,19 @@ export default function WebReceiver() {
         return () => peer.destroy();
     }, [activeStreamId]);
 
-    // Sort streams so the active one is first
     const sortedStreams = [...streams].sort((a, b) => {
         if (a.id === activeStreamId) return -1;
         if (b.id === activeStreamId) return 1;
         return 0;
     });
+
+    const enableAudio = () => {
+        setAudioEnabled(true);
+        document.querySelectorAll('video').forEach(v => {
+            v.muted = false;
+            v.play().catch(() => { });
+        });
+    };
 
     return (
         <div className="receiver-page">
@@ -72,6 +82,19 @@ export default function WebReceiver() {
                     {isHubOnline ? 'Hub Online' : 'Hub Offline'}
                 </div>
             </header>
+
+            {!audioEnabled && streams.length > 0 && (
+                <button
+                    onClick={enableAudio}
+                    style={{
+                        position: 'fixed', top: '80px', left: '50%', transform: 'translateX(-50%)',
+                        zIndex: 999, padding: '12px 24px', background: '#22c55e', color: '#fff',
+                        border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer'
+                    }}
+                >
+                    🔊 Click to Enable Audio
+                </button>
+            )}
 
             <main className={`video-grid ${activeStreamId ? 'has-active' : ''}`}>
                 {streams.length === 0 && (
@@ -87,9 +110,12 @@ export default function WebReceiver() {
                             className={`video-container ${isMain ? 'main-video' : ''} ${activeStreamId ? 'side-video' : ''}`}
                             onClick={() => setActiveStreamId(sender.id === activeStreamId ? null : sender.id)}
                         >
-                            <VideoPlayer stream={sender.stream} senderId={sender.id} />
+                            <VideoPlayer
+                                stream={sender.stream}
+                                senderId={sender.id}
+                                audioEnabled={audioEnabled}
+                            />
 
-                            {/* CAMERA SWITCH BUTTONS */}
                             <div className="camera-switch-buttons">
                                 <button
                                     className="cam-btn"
@@ -97,8 +123,6 @@ export default function WebReceiver() {
                                         e.stopPropagation();
                                         if (sender.dataConnection) {
                                             sender.dataConnection.send('switch-camera');
-                                        } else {
-                                            console.warn('No data connection for sender:', sender.id);
                                         }
                                     }}
                                 >
@@ -117,14 +141,33 @@ export default function WebReceiver() {
     );
 }
 
-function VideoPlayer({ stream, senderId }) {
+function VideoPlayer({ stream, senderId, audioEnabled }) {
     const videoRef = useRef(null);
 
     useEffect(() => {
         if (videoRef.current && stream) {
             videoRef.current.srcObject = stream;
+            videoRef.current.play().catch(() => { });
         }
     }, [stream]);
 
-    return <video ref={videoRef} autoPlay playsInline muted />;
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.muted = !audioEnabled;
+            if (audioEnabled) videoRef.current.play().catch(() => { });
+        }
+    }, [audioEnabled]);
+
+    return (
+        <video
+            ref={videoRef}
+            autoPlay
+            playsInline
+            muted={!audioEnabled}
+            controls={false}
+            disablePictureInPicture
+            controlsList="nodownload nofullscreen noremoteplayback"
+            onContextMenu={(e) => e.preventDefault()}
+        />
+    );
 }

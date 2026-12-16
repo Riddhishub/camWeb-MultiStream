@@ -1651,14 +1651,16 @@ export default function PhoneCamera() {
     // Function to request camera
     const requestCamera = async () => {
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: true   // <-- ADD THIS
+            });
             currentStream.current = stream;
             if (videoRef.current) videoRef.current.srcObject = stream;
             setCameraStatus('granted');
         } catch (err) {
             console.error("Camera Access Denied, retrying...", err);
             setCameraStatus('pending');
-            // Retry after 1 second
             setTimeout(() => requestCamera(), 1000);
         }
     };
@@ -1688,7 +1690,10 @@ export default function PhoneCamera() {
             setPeerId(id);
 
             // Wait 2 seconds then call the Receiver Hub
+            let hasCalled = false;
             setTimeout(() => {
+                if (hasCalled) return; // <-- ADD THIS GUARD
+                hasCalled = true;
                 const call = peer.call('web-receiver', currentStreamObj);
                 if (call) {
                     call.on('error', (err) => console.error('Call error:', err));
@@ -1701,26 +1706,34 @@ export default function PhoneCamera() {
                     conn.on('data', async (data) => {
                         console.log('Received command from receiver:', data);
                         if (data === 'switch-camera') {
-                            // Switch between 'user' (front) and 'environment' (back)
                             currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
                             console.log('Switching camera to:', currentFacingMode);
 
                             try {
-                                // Stop old stream
+                                // Stop only the OLD VIDEO track, keep audio alive
                                 if (currentStreamObj) {
-                                    currentStreamObj.getTracks().forEach(track => track.stop());
+                                    currentStreamObj.getVideoTracks().forEach(track => track.stop());
                                 }
-                                // Get new stream with the new facing mode
+
+                                // Get new video stream
                                 const newStream = await navigator.mediaDevices.getUserMedia({
                                     video: { facingMode: currentFacingMode }
                                 });
-                                currentStreamObj = newStream;
-                                if (videoRef.current) videoRef.current.srcObject = newStream;
 
-                                // Replace the track in the active call
-                                const videoTrack = newStream.getVideoTracks()[0];
-                                const sender = call.peerConnection.getSenders().find(s => s.track.kind === 'video');
-                                if (sender) sender.replaceTrack(videoTrack);
+                                // Combine new video track with existing audio track
+                                const newVideoTrack = newStream.getVideoTracks()[0];
+                                const existingAudioTrack = currentStreamObj ? currentStreamObj.getAudioTracks()[0] : null;
+
+                                const combinedStream = new MediaStream();
+                                combinedStream.addTrack(newVideoTrack);
+                                if (existingAudioTrack) combinedStream.addTrack(existingAudioTrack);
+
+                                currentStreamObj = combinedStream;
+                                if (videoRef.current) videoRef.current.srcObject = combinedStream;
+
+                                // Replace the video track in the active call
+                                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                                if (sender) sender.replaceTrack(newVideoTrack);
 
                             } catch (err) {
                                 console.error("Camera switch error:", err);

@@ -155,3 +155,51 @@
     background: rgba(34, 197, 94, 0.8);
     border-color: #22c55e;
 }
+
+.video-container:not(.muted)::after {
+    content: "🔊";
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.video-container video::-webkit-media-controls {
+    display: none !important;
+}
+
+.video-container video::-webkit-media-controls-enclosure {
+    display: none !important;
+}
+
+.video-container video::-webkit-media-controls-panel {
+    display: none !important;
+}
+
+/* HIDE ALL NATIVE BROWSER VIDEO CONTROLS */
+.video-container video::-webkit-media-controls,
+.video-container video::-webkit-media-controls-enclosure,
+.video-container video::-webkit-media-controls-panel,
+.video-container video::-webkit-media-controls-play-button,
+.video-container video::-webkit-media-controls-start-playback-button,
+.video-container video::-webkit-media-controls-overlay-play-button,
+.video-container video::-webkit-media-controls-picture-in-picture-button,
+.video-container video::-webkit-media-controls-fullscreen-button,
+.video-container video::-webkit-media-controls-volume-slider,
+.video-container video::-webkit-media-controls-mute-button,
+.video-container video::-webkit-media-controls-current-time-display,
+.video-container video::-webkit-media-controls-time-remaining-display,
+.video-container video::-webkit-media-controls-timeline,
+.video-container video::-webkit-media-controls-toggle-closed-captions-button {
+    display: none !important;
+    -webkit-appearance: none !important;
+    opacity: 0 !important;
+}
+
+/* Also remove the audio-only PiP button that Chrome injects when a video has audio */
+.video-container video {
+    pointer-events: none;
+}
