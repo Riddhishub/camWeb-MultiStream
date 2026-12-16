@@ -1676,12 +1676,15 @@ export default function PhoneCamera() {
 
     // --- WEBRTC LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
     // --- WEBRTC LOGIC ---
+    // --- WEBRTC LOGIC ---
     useEffect(() => {
         if (cameraStatus !== 'granted') return;
 
         let cancelled = false;
         let currentStreamObj = currentStream.current;
-        let currentFacingMode = 'user'; // Track current camera
+        let currentFacingMode = 'user';
+        let activeCall = null;
+        let dataConn = null;
 
         const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
@@ -1690,70 +1693,79 @@ export default function PhoneCamera() {
             secure: true,
         });
 
+        const makeCall = () => {
+            if (!currentStreamObj) return;
+            if (activeCall) {
+                try { activeCall.close(); } catch (e) { }
+                activeCall = null;
+            }
+            console.log('Calling receiver: web-receiver');
+            const call = peer.call('web-receiver', currentStreamObj);
+            if (!call) return;
+            activeCall = call;
+
+            call.on('error', (err) => console.error('Call error:', err));
+            call.on('close', () => { activeCall = null; });
+
+            // Data connection for camera switch commands
+            dataConn = peer.connect('web-receiver');
+            dataConn.on('open', () => console.log('Data connection established'));
+            dataConn.on('data', async (data) => {
+                if (data === 'switch-camera') {
+                    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+                    try {
+                        currentStreamObj.getVideoTracks().forEach(t => t.stop());
+                        const newStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: currentFacingMode }
+                        });
+                        const newVideoTrack = newStream.getVideoTracks()[0];
+                        const existingAudioTrack = currentStreamObj.getAudioTracks()[0];
+                        const combinedStream = new MediaStream();
+                        combinedStream.addTrack(newVideoTrack);
+                        if (existingAudioTrack) combinedStream.addTrack(existingAudioTrack);
+                        currentStreamObj = combinedStream;
+                        if (videoRef.current) videoRef.current.srcObject = combinedStream;
+                        if (activeCall) {
+                            const sender = activeCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
+                            if (sender) sender.replaceTrack(newVideoTrack);
+                        }
+                    } catch (err) {
+                        console.error('Camera switch error:', err);
+                    }
+                }
+            });
+        };
+
         peer.on('open', (id) => {
             console.log('My Sender Peer ID is:', id);
             setPeerId(id);
 
-            // Wait 2 seconds then call the Receiver Hub
-            let hasCalled = false;
-            setTimeout(() => {
-                if (hasCalled) return; // <-- ADD THIS GUARD
-                hasCalled = true;
-                const call = peer.call('web-receiver', currentStreamObj);
-                if (call) {
-                    call.on('error', (err) => console.error('Call error:', err));
+            // 1. Call immediately if receiver is already online
+            setTimeout(makeCall, 2000);
 
-                    // Set up a data connection to receive commands from the Receiver
-                    const conn = peer.connect('web-receiver');
-                    conn.on('open', () => {
-                        console.log('Data connection to Receiver established');
-                    });
-                    conn.on('data', async (data) => {
-                        console.log('Received command from receiver:', data);
-                        if (data === 'switch-camera') {
-                            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-                            console.log('Switching camera to:', currentFacingMode);
-
-                            try {
-                                // Stop only the OLD VIDEO track, keep audio alive
-                                if (currentStreamObj) {
-                                    currentStreamObj.getVideoTracks().forEach(track => track.stop());
-                                }
-
-                                // Get new video stream
-                                const newStream = await navigator.mediaDevices.getUserMedia({
-                                    video: { facingMode: currentFacingMode }
-                                });
-
-                                // Combine new video track with existing audio track
-                                const newVideoTrack = newStream.getVideoTracks()[0];
-                                const existingAudioTrack = currentStreamObj ? currentStreamObj.getAudioTracks()[0] : null;
-
-                                const combinedStream = new MediaStream();
-                                combinedStream.addTrack(newVideoTrack);
-                                if (existingAudioTrack) combinedStream.addTrack(existingAudioTrack);
-
-                                currentStreamObj = combinedStream;
-                                if (videoRef.current) videoRef.current.srcObject = combinedStream;
-
-                                // Replace the video track in the active call
-                                const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
-                                if (sender) sender.replaceTrack(newVideoTrack);
-
-                            } catch (err) {
-                                console.error("Camera switch error:", err);
-                            }
-                        }
-                    });
+            // 2. ALSO listen for receiver appearing later (or reconnecting)
+            const watchTimer = setInterval(() => {
+                if (cancelled) return;
+                // If our active call is dead/closed, re-call
+                if (!activeCall || activeCall.open === false) {
+                    // Try calling; it will silently fail if receiver offline
+                    makeCall();
                 }
-            }, 2000);
+            }, 5000);
+            // @ts-ignore
+            peer._watchTimer = watchTimer;
+        });
+
+        // 3. If receiver reconnects, PeerJS emits connection event
+        peer.on('connection', (conn) => {
+            console.log('Incoming data connection:', conn.peer);
         });
 
         return () => {
             cancelled = true;
+            clearInterval(peer._watchTimer);
             if (currentStreamObj) {
-                currentStreamObj.getTracks().forEach(track => track.stop());
-                currentStreamObj = null;
+                currentStreamObj.getTracks().forEach(t => t.stop());
             }
             peer.destroy();
         };
