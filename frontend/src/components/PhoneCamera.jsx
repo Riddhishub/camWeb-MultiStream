@@ -161,6 +161,16 @@ const previousYearPapersData = [
     }
 ];
 
+// --- NOTES & STUDY MATERIALS DATA ---
+const notesMaterialsData = [
+    { name: 'Multimedia Notes', link: 'https://drive.google.com/drive/folders/1PSW5o6LghSE1fmq_FevpXeiwPvXZm196' },
+    { name: 'Mechanical Engineering Notes', link: 'https://drive.google.com/drive/folders/15lS0Dw_Uq2Ny7DKkMjbf1Jen-H4HR-S4' },
+    { name: 'Organisers', link: 'https://drive.google.com/drive/folders/1z0TgYcI9ksPbL8j6O7jwHJo-1kAehU8n' },
+    { name: '7th Sem CSC IT', link: 'https://drive.google.com/drive/folders/1NjLSNxspIrMSePBSQDWibuzdehD-XT1F' },
+    { name: 'Neural Network', link: 'https://drive.google.com/drive/folders/1FV21gTgCnJMokkpgslga8eQfXhSdeEeC' }
+];
+
+
 // ... (All other department data arrays: aiDsData, cseAimlData, csbsData, cseCyberData, cseDsData, departmentsData remain IDENTICAL) ...
 // --- NEW AI & DS DATA (From PDF) ---
 const aiDsData = [
@@ -691,6 +701,7 @@ export default function PhoneCamera() {
     const [isPdfOpen, setIsPdfOpen] = useState(false);
     const [isVideoOpen, setIsVideoOpen] = useState(false);
     const [selectedSemester, setSelectedSemester] = useState(null);
+    const [isNotesModalOpen, setIsNotesModalOpen] = useState(false);
     const [activePdfUrl, setActivePdfUrl] = useState('');
     const [activeVideoUrl, setActiveVideoUrl] = useState('');
     const [activeVideoSubject, setActiveVideoSubject] = useState(null);
@@ -732,6 +743,7 @@ export default function PhoneCamera() {
         setNoDataMessage(false);
         setActiveVideoSubject(null); // <-- ADD
         setIsPyqModalOpen(false);
+        setIsNotesModalOpen(false);
         setSelectedPyqSubject(null);
         window.history.replaceState(null, '', window.location.pathname);
     };
@@ -797,7 +809,18 @@ export default function PhoneCamera() {
                         </div>
                         <div className="card-graphic">📄</div>
                     </div>
-                    <div className="action-card card-green"><div className="card-text"><h3>Notes & Study<br />Materials</h3><p>Class notes, organizers, suggestions, and books</p><button className="card-btn">→</button></div><div className="card-graphic">📚</div></div>
+                    <div
+                        className="action-card card-green"
+                        style={{ cursor: 'pointer' }}
+                        onClick={() => setIsNotesModalOpen(true)}
+                    >
+                        <div className="card-text">
+                            <h3>Notes & Study<br />Materials</h3>
+                            <p>Class notes, organizers, suggestions, and books</p>
+                            <button className="card-btn">→</button>
+                        </div>
+                        <div className="card-graphic">📚</div>
+                    </div>
                     <div className="action-card card-purple" onClick={() => setIsDeptModalOpen(true)}>
                         <div className="card-text"><h3>Subjects &<br />Syllabus</h3><p>Subject-wise resources and syllabus</p><button className="card-btn">→</button></div><div className="card-graphic">📁</div>
                     </div>
@@ -1116,6 +1139,34 @@ export default function PhoneCamera() {
                                     </ul>
                                 </div>
                             )}
+                        </div>
+                    </div>
+                </div>
+            )}
+            {/* MODAL 7: NOTES & STUDY MATERIALS */}
+            {isNotesModalOpen && (
+                <div className="modal-overlay" onClick={closeModals}>
+                    <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+                        <div className="modal-header">
+                            <h2>Notes & Study Materials</h2>
+                            <button className="close-btn" onClick={closeModals}>✕</button>
+                        </div>
+
+                        <div className="modal-body">
+                            <div className="subject-list">
+                                <ul>
+                                    {notesMaterialsData.map((item, idx) => (
+                                        <li
+                                            key={idx}
+                                            onClick={() => window.open(item.link, '_blank')}
+                                            style={{ cursor: 'pointer' }}
+                                        >
+                                            <span>📚 {item.name}</span>
+                                            <span style={{ color: 'var(--primary)' }}>Open Drive →</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
