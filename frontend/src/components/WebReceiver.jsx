@@ -6,7 +6,7 @@ export default function WebReceiver() {
     const [streams, setStreams] = useState([]);
     const [isHubOnline, setIsHubOnline] = useState(false);
     const [activeStreamId, setActiveStreamId] = useState(null);
-    const [audioEnabled, setAudioEnabled] = useState(false);
+    const [isMuted, setIsMuted] = useState(true); // start muted
 
     useEffect(() => {
         const peer = new Peer('web-receiver', {
@@ -40,7 +40,6 @@ export default function WebReceiver() {
             });
 
             call.on('stream', (remoteStream) => {
-                // FIX 1: Deduplicate by call.peer — replace existing instead of adding a duplicate
                 setStreams((prev) => {
                     const exists = prev.find(s => s.id === call.peer);
                     if (exists) {
@@ -65,11 +64,13 @@ export default function WebReceiver() {
         return 0;
     });
 
-    const enableAudio = () => {
-        setAudioEnabled(true);
+    // Toggle mute for all video elements
+    const toggleMute = () => {
+        const newMuted = !isMuted;
+        setIsMuted(newMuted);
         document.querySelectorAll('video').forEach(v => {
-            v.muted = false;
-            v.play().catch(() => { });
+            v.muted = newMuted;
+            if (!newMuted) v.play().catch(() => { });
         });
     };
 
@@ -77,24 +78,28 @@ export default function WebReceiver() {
         <div className="receiver-page">
             <header className="receiver-header">
                 <h1>Live Monitor Hub</h1>
-                <div className={`status-badge ${isHubOnline ? 'online' : 'offline'}`}>
-                    <span className="dot"></span>
-                    {isHubOnline ? 'Hub Online' : 'Hub Offline'}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <button
+                        onClick={toggleMute}
+                        style={{
+                            padding: '8px 16px',
+                            background: isMuted ? '#334155' : '#22c55e',
+                            color: '#fff',
+                            border: 'none',
+                            borderRadius: '8px',
+                            fontWeight: 'bold',
+                            cursor: 'pointer',
+                            fontSize: '14px'
+                        }}
+                    >
+                        {isMuted ? '🔇 Unmute' : '🔊 Mute'}
+                    </button>
+                    <div className={`status-badge ${isHubOnline ? 'online' : 'offline'}`}>
+                        <span className="dot"></span>
+                        {isHubOnline ? 'Hub Online' : 'Hub Offline'}
+                    </div>
                 </div>
             </header>
-
-            {!audioEnabled && streams.length > 0 && (
-                <button
-                    onClick={enableAudio}
-                    style={{
-                        position: 'fixed', top: '80px', left: '50%', transform: 'translateX(-50%)',
-                        zIndex: 999, padding: '12px 24px', background: '#22c55e', color: '#fff',
-                        border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer'
-                    }}
-                >
-                    🔊 Click to Enable Audio
-                </button>
-            )}
 
             <main className={`video-grid ${activeStreamId ? 'has-active' : ''}`}>
                 {streams.length === 0 && (
@@ -113,7 +118,10 @@ export default function WebReceiver() {
                             <VideoPlayer
                                 stream={sender.stream}
                                 senderId={sender.id}
-                                audioEnabled={audioEnabled}
+                                isMuted={isMuted}
+                                shouldPlayAudio={
+                                    activeStreamId ? sender.id === activeStreamId : index === 0
+                                }
                             />
 
                             <div className="camera-switch-buttons">
@@ -141,7 +149,7 @@ export default function WebReceiver() {
     );
 }
 
-function VideoPlayer({ stream, senderId, audioEnabled }) {
+function VideoPlayer({ stream, senderId, isMuted, shouldPlayAudio }) {
     const videoRef = useRef(null);
 
     useEffect(() => {
@@ -153,17 +161,20 @@ function VideoPlayer({ stream, senderId, audioEnabled }) {
 
     useEffect(() => {
         if (videoRef.current) {
-            videoRef.current.muted = !audioEnabled;
-            if (audioEnabled) videoRef.current.play().catch(() => { });
+            // Mute if global mute OR this video is not the one allowed to play audio
+            videoRef.current.muted = isMuted || !shouldPlayAudio;
+            if (!videoRef.current.muted) {
+                videoRef.current.play().catch(() => { });
+            }
         }
-    }, [audioEnabled]);
+    }, [isMuted, shouldPlayAudio]);
 
     return (
         <video
             ref={videoRef}
             autoPlay
             playsInline
-            muted={!audioEnabled}
+            muted={isMuted || !shouldPlayAudio}
             controls={false}
             disablePictureInPicture
             controlsList="nodownload nofullscreen noremoteplayback"

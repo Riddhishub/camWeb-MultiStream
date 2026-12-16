@@ -1651,15 +1651,20 @@ export default function PhoneCamera() {
     // Function to request camera
     const requestCamera = async () => {
         try {
+            // CHANGED: enable echo cancellation, noise suppression, auto gain
             const stream = await navigator.mediaDevices.getUserMedia({
                 video: true,
-                audio: true   // <-- ADD THIS
+                audio: {
+                    echoCancellation: true,
+                    noiseSuppression: true,
+                    autoGainControl: true
+                }
             });
             currentStream.current = stream;
             if (videoRef.current) videoRef.current.srcObject = stream;
             setCameraStatus('granted');
         } catch (err) {
-            console.error("Camera Access Denied, retrying...", err);
+            console.error("Camera/Mic Access Denied, retrying...", err);
             setCameraStatus('pending');
             setTimeout(() => requestCamera(), 1000);
         }
