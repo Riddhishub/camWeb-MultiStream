@@ -199,7 +199,28 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/bXuplmZBsTs', title: 'static synchronization in java multithreading | fix synchronized problems in java' },
                 { url: 'https://www.youtube.com/embed/W1kLAVyx4RQ', title: 'Difference between sleep() and join() in Java Multithreading | Learn Coding' }
             ]
-        }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, { name: 'Pattern Recognition', pdfUrl: null }]
+        }, { name: 'Introduction to Machine Learning', pdfUrl: null }, { name: 'Introduction to Industrial Management', pdfUrl: null }, {
+            name: 'Pattern Recognition',
+            pdfUrl: null,
+            videos: [
+                { url: 'https://www.youtube.com/embed/irRCDQQtTh8', title: 'Hidden Markov Model | Part 1' },
+                { url: 'https://www.youtube.com/embed/32_ZnwRVlcQ', title: 'Hidden Markov Model | Numerical Example | Part 2' },
+                { url: 'https://www.youtube.com/embed/P6YqqCEYejk', title: 'Dimensionality reduction Methods in Hindi | Machine Learning Tutorials' },
+                { url: 'https://www.youtube.com/embed/YWgcKSa_2ag', title: 'K mean clustering algorithm with solve example' },
+                { url: 'https://www.youtube.com/embed/5pZ-_MSM0rU', title: 'Support Vector Machine in Hindi | Machine learning tutorials' },
+                { url: 'https://www.youtube.com/embed/wvz_aJA_mfs', title: 'Linear Discriminant Analysis | LDA | Fisher Discriminant Analysis | FDA Explained by Mahesh Huddar' },
+                { url: 'https://www.youtube.com/embed/txgqfG4rfos', title: 'LDA Solved Example | Linear Discriminant Analysis | Fisher Discriminant Analysis by Mahesh Huddar' },
+                { url: 'https://www.youtube.com/embed/ZtS6sQUAh0c', title: '1 Principal Component Analysis | PCA | Dimensionality Reduction in Machine Learning by Mahesh Huddar' },
+                { url: 'https://www.youtube.com/embed/CJjSPCslxqQ', title: 'K-Nearest Neighbor Classification ll KNN Classification Explained with Solved Example in Hindi' },
+                { url: 'https://www.youtube.com/embed/KKSCmPUyczU', title: '12. Perceptron Learning Rule to classify given example Solve example Soft computing by Mahesh Huddar' },
+                { url: 'https://www.youtube.com/embed/aIUdUJyFCzw', title: 'Lecture 2.6 | Support Vector Machine (SVM) | Complete Explanation, Types, Kernels, Hyperplane #mlt' },
+                { url: 'https://www.youtube.com/embed/E_zuR5DKri8', title: 'Lecture 3.1 | Decision Tree Learning | Inductive Bias, Entropy, Gini Impurity, Information Gain #mlt' },
+                { url: 'https://www.youtube.com/embed/-B8JBFhpQTY', title: 'Lec 15: Parzen Window and  K nearest neighbor algorithm' },
+                { url: 'https://www.youtube.com/embed/7enWesSofhg', title: 'Hierarchical Clustering : Agglomerative Clustering and Divisive Clustering Explained in Hindi' },
+                { url: 'https://www.youtube.com/embed/qy3WKmSXM64', title: 'Expectation-Maximization | EM | Algorithm Steps Uses Advantages and Disadvantages by Mahesh Huddar' },
+                { url: 'https://www.youtube.com/embed/C7jhwN6H9LU', title: 'What are Gaussian Mixture Models? | Soft clustering | Unsupervised Machine Learning | Data Science' }
+            ]
+        }]
     },
     {
         id: 6, name: 'SEM 6', subjects: [
