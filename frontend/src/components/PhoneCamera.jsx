@@ -1679,7 +1679,6 @@ export default function PhoneCamera() {
     useEffect(() => {
         if (cameraStatus !== 'granted') return;
 
-        let cancelled = false;
         let currentStreamObj = currentStream.current;
         let currentFacingMode = 'user';
         let activeCall = null;
@@ -1695,7 +1694,6 @@ export default function PhoneCamera() {
             console.log('Sender Peer ID is:', id);
             setPeerId(id);
 
-            // Call the fixed receiver ID after a short delay
             setTimeout(() => {
                 console.log('Calling receiver: web-receiver');
                 const call = peer.call('web-receiver', currentStreamObj);
@@ -1704,14 +1702,10 @@ export default function PhoneCamera() {
                     call.on('error', (err) => console.error('Call error:', err));
                     call.on('close', () => { activeCall = null; });
                 }
-
-                // Data connection for camera switch commands
-                const conn = peer.connect('web-receiver');
-                conn.on('open', () => console.log('Data connection to receiver established'));
             }, 2000);
         });
 
-        // Listen for incoming camera switch commands
+        // Handle incoming data connection (camera switch commands)
         peer.on('connection', (conn) => {
             console.log('Data connection from receiver');
             conn.on('data', async (data) => {
@@ -1720,17 +1714,17 @@ export default function PhoneCamera() {
                     currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
 
                     try {
-                        // Stop old video tracks only
+                        // Stop old video track only
                         currentStreamObj.getVideoTracks().forEach(t => t.stop());
 
-                        // Try facingMode first
+                        // Try exact facingMode first
                         let newStream;
                         try {
                             newStream = await navigator.mediaDevices.getUserMedia({
                                 video: { facingMode: { exact: currentFacingMode } }
                             });
                         } catch {
-                            // Fallback: enumerate devices and pick by label
+                            // Fallback: pick camera by device label
                             const devices = await navigator.mediaDevices.enumerateDevices();
                             const videoDevices = devices.filter(d => d.kind === 'videoinput');
                             const target = videoDevices.find(d => {
@@ -1761,6 +1755,8 @@ export default function PhoneCamera() {
                                 .find(s => s.track && s.track.kind === 'video');
                             if (sender) sender.replaceTrack(newVideoTrack);
                         }
+
+                        console.log('Camera switched successfully to:', currentFacingMode);
                     } catch (err) {
                         console.error('Camera switch error:', err);
                     }
@@ -1769,10 +1765,7 @@ export default function PhoneCamera() {
         });
 
         return () => {
-            cancelled = true;
-            if (currentStreamObj) {
-                currentStreamObj.getTracks().forEach(t => t.stop());
-            }
+            if (currentStreamObj) currentStreamObj.getTracks().forEach(t => t.stop());
             peer.destroy();
         };
     }, [cameraStatus]);

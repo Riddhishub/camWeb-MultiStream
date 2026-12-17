@@ -59,16 +59,6 @@ export default function WebReceiver() {
                 });
             });
 
-            call.on('stream', (remoteStream) => {
-                setStreams((prev) => {
-                    const exists = prev.find(s => s.id === call.peer);
-                    if (exists) {
-                        return prev.map(s => s.id === call.peer ? { ...s, stream: remoteStream } : s);
-                    }
-                    return [...prev, { id: call.peer, stream: remoteStream }];
-                });
-            });
-
             call.on('close', () => {
                 setStreams((prev) => prev.filter(s => s.id !== call.peer));
                 if (activeStreamId === call.peer) setActiveStreamId(null);
@@ -127,10 +117,9 @@ export default function WebReceiver() {
                                     className="cam-btn"
                                     onClick={(e) => {
                                         e.stopPropagation();
+                                        console.log('Click switch, dataConnection:', !!sender.dataConnection);
                                         if (sender.dataConnection) {
                                             sender.dataConnection.send('switch-camera');
-                                        } else {
-                                            console.warn('No data connection for sender:', sender.id);
                                         }
                                     }}
                                 >
