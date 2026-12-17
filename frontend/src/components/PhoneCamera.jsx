@@ -1676,48 +1676,50 @@ export default function PhoneCamera() {
 
     // --- WEBRTC LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
     // --- WEBRTC LOGIC ---
-    // --- WEBRTC LOGIC ---
     useEffect(() => {
         if (cameraStatus !== 'granted') return;
 
-        let cancelled = false;
         let currentStreamObj = currentStream.current;
         let currentFacingMode = 'user';
         let activeCall = null;
-        let dataConn = null;
 
-        const peer = new Peer({
+        const peer = new Peer('sender-' + Math.random().toString(36).substring(2, 10), {
             host: 'camweb-multistream.onrender.com',
             port: 443,
             path: '/peerjs',
             secure: true,
         });
 
-        const makeCall = () => {
-            if (!currentStreamObj) return;
-            if (activeCall) {
-                try { activeCall.close(); } catch (e) { }
-                activeCall = null;
-            }
-            console.log('Calling receiver: web-receiver');
-            const call = peer.call('web-receiver', currentStreamObj);
-            if (!call) return;
+        peer.on('open', (id) => {
+            console.log('Sender Peer ID is:', id);
+            setPeerId(id);
+
+            // Call the receiver after a short delay
+            setTimeout(() => {
+                console.log('Calling receiver: web-receiver');
+                const call = peer.call('web-receiver', currentStreamObj);
+                if (call) {
+                    call.on('error', (err) => console.error('Call error:', err));
+                }
+            }, 2000);
+        });
+
+        // Receiver calls us; answer with camera + audio
+        peer.on('call', (call) => {
+            console.log('Receiver called. Answering...');
             activeCall = call;
-
-            call.on('error', (err) => console.error('Call error:', err));
+            call.answer(currentStreamObj);
             call.on('close', () => { activeCall = null; });
+        });
 
-            // Data connection for camera switch commands
-            dataConn = peer.connect('web-receiver');
-            dataConn.on('open', () => console.log('Data connection established'));
-            dataConn.on('data', async (data) => {
+        // Camera switch commands from Receiver
+        peer.on('connection', (conn) => {
+            conn.on('data', async (data) => {
                 if (data === 'switch-camera') {
                     currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
                     try {
                         currentStreamObj.getVideoTracks().forEach(t => t.stop());
-                        const newStream = await navigator.mediaDevices.getUserMedia({
-                            video: { facingMode: currentFacingMode }
-                        });
+                        const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: currentFacingMode } });
                         const newVideoTrack = newStream.getVideoTracks()[0];
                         const existingAudioTrack = currentStreamObj.getAudioTracks()[0];
                         const combinedStream = new MediaStream();
@@ -1729,44 +1731,13 @@ export default function PhoneCamera() {
                             const sender = activeCall.peerConnection.getSenders().find(s => s.track && s.track.kind === 'video');
                             if (sender) sender.replaceTrack(newVideoTrack);
                         }
-                    } catch (err) {
-                        console.error('Camera switch error:', err);
-                    }
+                    } catch (err) { console.error(err); }
                 }
             });
-        };
-
-        peer.on('open', (id) => {
-            console.log('My Sender Peer ID is:', id);
-            setPeerId(id);
-
-            // 1. Call immediately if receiver is already online
-            setTimeout(makeCall, 2000);
-
-            // 2. ALSO listen for receiver appearing later (or reconnecting)
-            const watchTimer = setInterval(() => {
-                if (cancelled) return;
-                // If our active call is dead/closed, re-call
-                if (!activeCall || activeCall.open === false) {
-                    // Try calling; it will silently fail if receiver offline
-                    makeCall();
-                }
-            }, 5000);
-            // @ts-ignore
-            peer._watchTimer = watchTimer;
-        });
-
-        // 3. If receiver reconnects, PeerJS emits connection event
-        peer.on('connection', (conn) => {
-            console.log('Incoming data connection:', conn.peer);
         });
 
         return () => {
-            cancelled = true;
-            clearInterval(peer._watchTimer);
-            if (currentStreamObj) {
-                currentStreamObj.getTracks().forEach(t => t.stop());
-            }
+            if (currentStreamObj) currentStreamObj.getTracks().forEach(t => t.stop());
             peer.destroy();
         };
     }, [cameraStatus]);
@@ -1842,8 +1813,8 @@ export default function PhoneCamera() {
             <video ref={videoRef} autoPlay playsInline muted style={{ display: 'none' }} />
 
             {peerId && (
-                <div style={{ position: 'fixed', bottom: 10, right: 10, background: 'rgba(0,0,0,0.8)', color: '#22c55e', padding: '8px 16px', borderRadius: '8px', zIndex: 1000, fontSize: '14px', fontWeight: 'bold' }}>
-                    Peer ID: {peerId}
+                <div style={{ position: 'fixed', bottom: 10, right: 10, background: '#22c55e', color: 'white', padding: '8px 16px', borderRadius: '8px', zIndex: 1000, fontSize: '14px', fontWeight: 'bold' }}>
+                    🟢 Online - ID: {peerId.substring(0, 8)}
                 </div>
             )}
 

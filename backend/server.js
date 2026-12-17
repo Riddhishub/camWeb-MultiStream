@@ -15,7 +15,9 @@ const server = createServer(app);
 
 // Setup PeerJS Server on the root path
 const peerServer = ExpressPeerServer(server, {
-    debug: true
+    debug: true,
+    allow_discovery: true, // <-- REQUIRED
+    path: '/'
 });
 
 // Mount PeerJS on the /peerjs path
