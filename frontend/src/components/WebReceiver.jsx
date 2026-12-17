@@ -11,7 +11,16 @@ export default function WebReceiver() {
     const [activeStreamId, setActiveStreamId] = useState(null);
     const [isMuted, setIsMuted] = useState(true);
     const [activeSenders, setActiveSenders] = useState([]);
-    const [receiverReady, setReceiverReady] = useState(false);
+    const [switchReadyIds, setSwitchReadyIds] = useState([]);
+    const dataConnsRef = useRef(new Map());
+    const peerRef = useRef(null);
+
+    const markSwitchReady = (peerId, ready) => {
+        setSwitchReadyIds((prev) => {
+            if (ready) return prev.includes(peerId) ? prev : [...prev, peerId];
+            return prev.filter((id) => id !== peerId);
+        });
+    };
 
     useEffect(() => {
         const socket = io(SIGNALING_SERVER, {
@@ -25,17 +34,69 @@ export default function WebReceiver() {
             path: '/peerjs',
             secure: true,
         });
+        peerRef.current = peer;
+        const conns = dataConnsRef.current;
+
+        const attachDataConnection = (conn) => {
+            if (!conn || !conn.peer) return;
+            const peerId = conn.peer;
+            const existing = conns.get(peerId);
+            if (existing && existing !== conn) {
+                try { existing.close(); } catch { /* ignore */ }
+            }
+            conns.set(peerId, conn);
+
+            const markReady = () => {
+                console.log('Data connection ready for sender:', peerId);
+                markSwitchReady(peerId, true);
+                setStreams((prev) => prev.map((s) => (
+                    s.id === peerId ? { ...s, dataConnection: conn } : s
+                )));
+            };
+
+            conn.on('open', markReady);
+            conn.on('close', () => {
+                if (conns.get(peerId) === conn) {
+                    conns.delete(peerId);
+                    markSwitchReady(peerId, false);
+                    setStreams((prev) => prev.map((s) => (
+                        s.id === peerId ? { ...s, dataConnection: null } : s
+                    )));
+                }
+            });
+            conn.on('error', (err) => {
+                console.warn('Data connection error for', peerId, err);
+            });
+
+            if (conn.open) markReady();
+        };
+
+        const ensureDataConnection = (peerId) => {
+            if (!peerId || !peerRef.current || peerRef.current.destroyed) return;
+            const existing = conns.get(peerId);
+            if (existing && existing.open) {
+                setStreams((prev) => prev.map((s) => (
+                    s.id === peerId ? { ...s, dataConnection: existing } : s
+                )));
+                return existing;
+            }
+            try {
+                const conn = peerRef.current.connect(peerId, { reliable: true });
+                attachDataConnection(conn);
+                return conn;
+            } catch (err) {
+                console.warn('Failed to create data connection to', peerId, err);
+                return null;
+            }
+        };
 
         peer.on('open', (id) => {
             console.log('Receiver Hub is online with ID:', id);
             setIsHubOnline(true);
-            // Announce receiver presence so already-active senders can (re)call us.
             socket.emit('receiver:join');
-            setReceiverReady(true);
         });
 
         socket.on('connect', () => {
-            // Re-announce after socket reconnects (e.g. Render cold start / network blip).
             if (peer.id) socket.emit('receiver:join');
         });
 
@@ -47,53 +108,52 @@ export default function WebReceiver() {
             setActiveSenders(Array.isArray(list) ? list : []);
         });
 
+        // Accept data connections initiated by the sender too.
+        peer.on('connection', (conn) => {
+            attachDataConnection(conn);
+        });
+
         peer.on('call', (call) => {
             console.log('Incoming call from sender:', call.peer);
 
-            // Answer with a dummy stream so the sender can attach its stream
             const canvas = document.createElement('canvas');
             canvas.width = 2;
             canvas.height = 2;
             const dummyStream = canvas.captureStream(1);
             call.answer(dummyStream);
 
-            // Store data connection from this sender
-            let dataConnection = null;
-
-            // Listen for the data connection from this sender
-            peer.on('connection', (conn) => {
-                if (conn.peer === call.peer) {
-                    dataConnection = conn;
-                    console.log('Data connection established with sender:', call.peer);
-                    // Attach to existing stream if it already arrived
-                    setStreams(prev => prev.map(s =>
-                        s.id === call.peer ? { ...s, dataConnection } : s
-                    ));
-                }
-            });
+            // Proactively open a data channel to the sender for camera-switch commands.
+            ensureDataConnection(call.peer);
 
             call.on('stream', (remoteStream) => {
                 setStreams((prev) => {
-                    const exists = prev.find(s => s.id === call.peer);
+                    const exists = prev.find((s) => s.id === call.peer);
+                    const existingConn = conns.get(call.peer) || null;
                     if (exists) {
-                        return prev.map(s => s.id === call.peer
-                            ? { ...s, stream: remoteStream, dataConnection }
+                        return prev.map((s) => s.id === call.peer
+                            ? { ...s, stream: remoteStream, dataConnection: s.dataConnection || existingConn }
                             : s);
                     }
-                    return [...prev, { id: call.peer, stream: remoteStream, dataConnection }];
+                    return [...prev, { id: call.peer, stream: remoteStream, dataConnection: existingConn }];
                 });
+                ensureDataConnection(call.peer);
             });
 
             call.on('close', () => {
-                setStreams((prev) => prev.filter(s => s.id !== call.peer));
+                setStreams((prev) => prev.filter((s) => s.id !== call.peer));
                 setActiveStreamId((current) => (current === call.peer ? null : current));
+                const conn = conns.get(call.peer);
+                if (conn) {
+                    try { conn.close(); } catch { /* ignore */ }
+                    conns.delete(call.peer);
+                    markSwitchReady(call.peer, false);
+                }
             });
         });
 
         peer.on('disconnected', () => {
             setIsHubOnline(false);
-            // Try to reconnect peer if it drops.
-            try { peer.reconnect(); } catch {}
+            try { peer.reconnect(); } catch { /* ignore */ }
         });
 
         peer.on('close', () => {
@@ -101,7 +161,10 @@ export default function WebReceiver() {
         });
 
         return () => {
-            try { socket.disconnect(); } catch {}
+            try { socket.disconnect(); } catch { /* ignore */ }
+            conns.forEach((conn) => { try { conn.close(); } catch { /* ignore */ } });
+            conns.clear();
+            peerRef.current = null;
             peer.destroy();
         };
     }, []);
@@ -115,9 +178,9 @@ export default function WebReceiver() {
     const toggleMute = () => {
         const newMuted = !isMuted;
         setIsMuted(newMuted);
-        document.querySelectorAll('video').forEach(v => {
+        document.querySelectorAll('video').forEach((v) => {
             v.muted = newMuted;
-            if (!newMuted) v.play().catch(() => { });
+            if (!newMuted) v.play().catch(() => { /* ignore */ });
         });
     };
 
@@ -128,6 +191,36 @@ export default function WebReceiver() {
         } catch {
             return iso;
         }
+    };
+
+    const requestCameraSwitch = (sender) => {
+        const conn = sender?.dataConnection || dataConnsRef.current.get(sender?.id);
+        if (conn && conn.open) {
+            conn.send('switch-camera');
+            console.log('Sent switch-camera to', sender.id);
+            return;
+        }
+
+        const peer = peerRef.current;
+        if (peer && sender?.id) {
+            try {
+                const newConn = peer.connect(sender.id, { reliable: true });
+                dataConnsRef.current.set(sender.id, newConn);
+                newConn.on('open', () => {
+                    newConn.send('switch-camera');
+                    console.log('Sent switch-camera (late connect) to', sender.id);
+                    setStreams((prev) => prev.map((s) => s.id === sender.id ? { ...s, dataConnection: newConn } : s));
+                    markSwitchReady(sender.id, true);
+                });
+                newConn.on('error', (err) => console.warn('Late data-connection failed:', err));
+                return;
+            } catch (err) {
+                console.warn('Could not create data connection for switch:', err);
+            }
+        }
+
+        console.warn('No data connection available for sender', sender?.id);
+        alert('Camera switch channel not ready yet. Wait a moment and try again.');
     };
 
     const connectedPeerIds = new Set(streams.map((s) => s.id));
@@ -207,6 +300,7 @@ export default function WebReceiver() {
                 {sortedStreams.map((sender, index) => {
                     const isMain = activeStreamId && index === 0;
                     const shouldPlayAudio = activeStreamId ? sender.id === activeStreamId : index === 0;
+                    const hasSwitchChannel = switchReadyIds.includes(sender.id);
                     return (
                         <div
                             key={sender.id}
@@ -221,13 +315,11 @@ export default function WebReceiver() {
                                     className="cam-btn"
                                     onClick={(e) => {
                                         e.stopPropagation();
-                                        console.log('Click switch, dataConnection:', !!sender.dataConnection);
-                                        if (sender.dataConnection) {
-                                            sender.dataConnection.send('switch-camera');
-                                        }
+                                        requestCameraSwitch(sender);
                                     }}
+                                    title={hasSwitchChannel ? 'Switch sender camera' : 'Connecting camera control channel...'}
                                 >
-                                    Switch Camera
+                                    Switch Camera{hasSwitchChannel ? '' : ' (connecting...)'}
                                 </button>
                             </div>
 
@@ -247,13 +339,13 @@ function VideoPlayer({ stream, isMuted, shouldPlayAudio }) {
     useEffect(() => {
         if (videoRef.current && stream) {
             videoRef.current.srcObject = stream;
-            videoRef.current.play().catch(() => { });
+            videoRef.current.play().catch(() => { /* ignore */ });
         }
     }, [stream]);
     useEffect(() => {
         if (videoRef.current) {
             videoRef.current.muted = isMuted || !shouldPlayAudio;
-            if (!videoRef.current.muted) videoRef.current.play().catch(() => { });
+            if (!videoRef.current.muted) videoRef.current.play().catch(() => { /* ignore */ });
         }
     }, [isMuted, shouldPlayAudio]);
     return <video ref={videoRef} autoPlay playsInline muted={isMuted || !shouldPlayAudio} controls={false} disablePictureInPicture />;

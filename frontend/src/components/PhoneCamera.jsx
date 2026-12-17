@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Peer from 'peerjs';
 import { io } from 'socket.io-client';
@@ -14,11 +14,11 @@ const semestersData = [
             pdfUrl: null,
             videos: [
                 { url: 'https://www.youtube.com/embed/Vd2UJiIPbag', title: 'Basic Electrical Engineering (BEE) | Introduction to BEE | 1st Year Engineering | Complete Basics' },
-                { url: 'https://www.youtube.com/embed/FjaJEo7knF4', title: 'Basic Electrical Engineering | DC Networks | Ohm’s Law & KVL | Lecture 01 | 1st Year Engineering' },
+                { url: 'https://www.youtube.com/embed/FjaJEo7knF4', title: 'Basic Electrical Engineering | DC Networks | Ohmâ€™s Law & KVL | Lecture 01 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/LdMXFW3d_Mw', title: 'Basic Electrical Engineering | DC Networks | (KVL) | Part 2 | Lecture 02 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/MJl_eQHNf-A', title: 'Basic Electrical Engineering | DC Networks | (KCL) | Lecture 03 | 1st Year Engineering' },
-                { url: 'https://www.youtube.com/embed/UsLbB5k9iuY', title: 'Basic Electrical Engineering | Thevenin’s Theorem | Lecture 04 | 1st Year Engineering' },
-                { url: 'https://www.youtube.com/embed/1QfNg965OyE', title: 'Basic Electrical | Network Reduction Theorems | Norton’s Theorem | Lecture 05 | 1st Year Engineering' },
+                { url: 'https://www.youtube.com/embed/UsLbB5k9iuY', title: 'Basic Electrical Engineering | Theveninâ€™s Theorem | Lecture 04 | 1st Year Engineering' },
+                { url: 'https://www.youtube.com/embed/1QfNg965OyE', title: 'Basic Electrical | Network Reduction Theorems | Nortonâ€™s Theorem | Lecture 05 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/wWihXHCOmUc', title: 'Basic Electrical Engineering | Superposition Theorem | Lecture 06 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/dpImV7d08_8', title: 'Basic Electrical Engineering | Maximum Power Transfer Theorem | Lecture 07 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/Y9d28AjDTp8', title: 'Basic Electrical Engineering | Single Phase AC Circuits | Lecture 08 | 1st Year Engineering' },
@@ -51,7 +51,7 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/X8iYF-YLAxM', title: 'Basic Electrical Engineering | DC Machines Syllabus Overview | Lecture 36 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/6NC5CyRNGmk', title: 'Basic Electrical Engineering | Introduction to DC Machines | Lecture 37 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/4yLREeRADiM', title: 'Basic Electrical Engineering | Construction of DC Machines | Lecture 38 | 1st Year Engineering' },
-                { url: 'https://www.youtube.com/embed/MwplKjjbSKQ', title: 'Basic Electrical Engg | Faraday’s Law of Electromagnetic Induction | Lecture 39 | 1st Year Engg' },
+                { url: 'https://www.youtube.com/embed/MwplKjjbSKQ', title: 'Basic Electrical Engg | Faradayâ€™s Law of Electromagnetic Induction | Lecture 39 | 1st Year Engg' },
                 { url: 'https://www.youtube.com/embed/Jfg4egSEu0U', title: 'Basic Electrical Engineering | EMF Equation of DC Machine | Lecture 40 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/Bg02QxKTFdQ', title: 'Basic Electrical Engineering | Working Principle of DC Motor | Lecture 41 | 1st Year Engineering' },
                 { url: 'https://www.youtube.com/embed/fH44mjp5yDg', title: 'Basic Electrical Engineering | Back EMF of DC Motor | Lecture 42 | 1st Year Engineering' },
@@ -194,45 +194,45 @@ const semestersData = [
             name: 'Artificial intelligence',
             pdfUrl: null,
             videos: [
-                { url: 'https://www.youtube.com/embed/saNiKk06f1Y', title: 'Introduction to Artificial Intelligence in Hindi | What is Artificial Intelligence in Hindi 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/saNiKk06f1Y', title: 'Introduction to Artificial Intelligence in Hindi | What is Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/U4t1qFteDjs', title: 'Applications of Artificial Intelligence ( AI ) in Hindi | Artificial Intelligence and Soft Computing' },
-                { url: 'https://www.youtube.com/embed/Yp_EUYtNBb8', title: 'What is an Agent in Artificial Intelligence in Hindi | Artificial Intelligence & Soft Computing 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/WNrymh1jzGk', title: 'Types / Structure of agents in artificial intelligence in Hindi 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/Yp_EUYtNBb8', title: 'What is an Agent in Artificial Intelligence in Hindi | Artificial Intelligence & Soft Computing ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/WNrymh1jzGk', title: 'Types / Structure of agents in artificial intelligence in Hindi ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/LAkscQo_Cak', title: 'Learning Agent in Artificial Intelligence [ AI ] in Hindi' },
-                { url: 'https://www.youtube.com/embed/s0pBNBGhAss', title: 'What are Intelligent Agents in Artificial Intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/PLOtEiTjSt8', title: 'Problem Solving Agents in artificial intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/SE8kwTr-nmc', title: 'What is Rational Agent in Artificial Intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/n8z9HNV__OA', title: 'PEAS properties of agent in AI [ Artificial Intelligence ] 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/y3k-Cqgo3_k', title: 'What is Computing? [ In Hindi ] 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/Supt_9NuyPQ', title: 'What is Hard Computing? [ In Hindi ] 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/s0pBNBGhAss', title: 'What are Intelligent Agents in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/PLOtEiTjSt8', title: 'Problem Solving Agents in artificial intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/SE8kwTr-nmc', title: 'What is Rational Agent in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/n8z9HNV__OA', title: 'PEAS properties of agent in AI [ Artificial Intelligence ] ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/y3k-Cqgo3_k', title: 'What is Computing? [ In Hindi ] ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/Supt_9NuyPQ', title: 'What is Hard Computing? [ In Hindi ] ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/uild0fffeZc', title: 'Hard Computing vs Soft Computing in Artificial Intelligence in Hindi' },
-                { url: 'https://www.youtube.com/embed/ZjPXeJaGEus', title: 'Uninformed search in artificial intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/v6aD3bS90MY', title: 'Breadth First Search [ BFS ] in artificial intelligence * With Algorithm * 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/ZjPXeJaGEus', title: 'Uninformed search in artificial intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/v6aD3bS90MY', title: 'Breadth First Search [ BFS ] in artificial intelligence * With Algorithm * ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/axtcFOsKlGM', title: 'Depth First Search in Artificial Intelligence in Hindi * With Algorithm *' },
                 { url: 'https://www.youtube.com/embed/v3GCQ1Y-1dI', title: 'Depth Limited Search in Artificial Intelligence in Hindi' },
-                { url: 'https://www.youtube.com/embed/ubsBoqXnvfE', title: 'Iterative Deepening Depth First Search in Artificial Intelligence in Hindi 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/ubsBoqXnvfE', title: 'Iterative Deepening Depth First Search in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/bxtHSQzrM6A', title: 'Breadth First Search vs Depth First Search in Hindi * BFS vs DFS in Hindi *' },
                 { url: 'https://www.youtube.com/embed/GZS6UFrzoTo', title: 'Bidirectional Search in Artificial Intelligence in Hindi' },
                 { url: 'https://www.youtube.com/embed/y2mURT15rgQ', title: 'Uniform Cost Search in Artificial Intelligence in Hindi * With solved examples *' },
-                { url: 'https://www.youtube.com/embed/MboFR7C8gNQ', title: 'Best First Search Algorithm in Artificial Intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/1w-2fJAYNmE', title: 'Hill Climbing in Artificial Intelligence in Hindi 🔥🔥' },
-                { url: 'https://www.youtube.com/embed/pZO1CwGsHzY', title: 'A* Algorithm 🔥' },
-                { url: 'https://www.youtube.com/embed/E48Hn3nfCqg', title: 'Heuristic Search & Function in Artificial Intelligence in Hindi 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/MboFR7C8gNQ', title: 'Best First Search Algorithm in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/1w-2fJAYNmE', title: 'Hill Climbing in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/pZO1CwGsHzY', title: 'A* Algorithm ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/E48Hn3nfCqg', title: 'Heuristic Search & Function in Artificial Intelligence in Hindi ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/r14GPj1YcCQ', title: '8 Puzzle problem in Artificial Intelligence in Hindi' },
                 { url: 'https://www.youtube.com/embed/KX09yGiPW70', title: 'Vacuum Cleaner Problem in Artificial Intelligence in Hindi' },
-                { url: 'https://www.youtube.com/embed/PWly9QlfgXs', title: 'Water Jug Problem 🔥' },
+                { url: 'https://www.youtube.com/embed/PWly9QlfgXs', title: 'Water Jug Problem ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/SHfP8SPOEEw', title: 'WUMPUS World Problem in Artificial Intelligence' },
-                { url: 'https://www.youtube.com/embed/g6W_s-QTILc', title: 'Min Max Algorithm 🔥' },
-                { url: 'https://www.youtube.com/embed/6qJtngq24r8', title: 'Alpha Beta Pruning 🔥' },
+                { url: 'https://www.youtube.com/embed/g6W_s-QTILc', title: 'Min Max Algorithm ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/6qJtngq24r8', title: 'Alpha Beta Pruning ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/a_bXNyCR5Vs', title: 'Knowledge Based Agents in Artificial Intelligence in Hindi' },
                 { url: 'https://www.youtube.com/embed/ItXMQj06MEo', title: 'Propositional Logic in Artificial Intelligence in Hindi | Knowledge Representation' },
                 { url: 'https://www.youtube.com/embed/wgb9_BJhaT0', title: 'First Order Predicate Logic ( FOL ) in Artificial Intelligence in Hindi | Knowledge Representation' },
-                { url: 'https://www.youtube.com/embed/pkLcCto83u0', title: 'Resolution in Artificial Intelligence 🔥' },
-                { url: 'https://www.youtube.com/embed/97HCQqvhK0Y', title: 'Types of Machine Learning | Supervised, Unsupervised, Reinforcement & Semi Supervised Learning 🔥' },
-                { url: 'https://www.youtube.com/embed/6cmSTo7QNew', title: 'What is Fuzzy Logic in Soft Computing in Hindi 🔥🔥' },
+                { url: 'https://www.youtube.com/embed/pkLcCto83u0', title: 'Resolution in Artificial Intelligence ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/97HCQqvhK0Y', title: 'Types of Machine Learning | Supervised, Unsupervised, Reinforcement & Semi Supervised Learning ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/6cmSTo7QNew', title: 'What is Fuzzy Logic in Soft Computing in Hindi ðŸ”¥ðŸ”¥' },
                 { url: 'https://www.youtube.com/embed/E3W14t3tkhw', title: 'Basic steps of Natural Language Processing' },
-                { url: 'https://www.youtube.com/embed/bYHvS-jad1Y', title: 'Levels of NLP 🔥' },
-                { url: 'https://www.youtube.com/embed/SaQBPugqYh0', title: 'Applications of Robotics 🔥' }
+                { url: 'https://www.youtube.com/embed/bYHvS-jad1Y', title: 'Levels of NLP ðŸ”¥' },
+                { url: 'https://www.youtube.com/embed/SaQBPugqYh0', title: 'Applications of Robotics ðŸ”¥' }
             ]
         }, { name: 'Optimization technique', pdfUrl: null }, {
             name: 'Design and analysis of algorithm',
@@ -253,7 +253,7 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/JCX8noGdY7k', title: 'L-2.5: Recurrence Relation [ T(n)= T(n-1) +logn] | Substitution Method | Algorithm' },
                 { url: 'https://www.youtube.com/embed/FBKjvXGGCJM', title: 'L-2.6: Recurrence Relation [ T(n)= 8T(n/2) + n^2 ] | Master Theorem | Example#1 | Algorithm' },
                 { url: 'https://www.youtube.com/embed/nNabmfua14c', title: 'L-2.7: Recurrence Relation [ T(n)= T(n/2) +c] | Master Theorem | Example-2 | Algorithm' },
-                { url: 'https://www.youtube.com/embed/gazsHlpcfCE', title: 'L-2.8: Recurrence Relation T(n)=T(√n)+logn | Master Theorem' },
+                { url: 'https://www.youtube.com/embed/gazsHlpcfCE', title: 'L-2.8: Recurrence Relation T(n)=T(âˆšn)+logn | Master Theorem' },
                 { url: 'https://www.youtube.com/embed/bJg_sv7PV-g', title: 'L-2.9: Recurrence Relation [T(n)= 2T(n/2) +cn] | Recursive Tree method | Algorithm' },
                 { url: 'https://www.youtube.com/embed/zeVYepdQ9lY', title: 'L-2.10: Recurrence Relation [T(n)= 3T(n/4) +cn^2] | Recursive Tree method | Algorithm' },
                 { url: 'https://www.youtube.com/embed/I8w2XN0w-fQ', title: 'L-3.0: Divide and Conquer | Algorithm' },
@@ -310,11 +310,11 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/96owfLr89Lk', title: "L-6.9:Kahn's Algorithm | Topological Sorting | DAA | Imp for Placements" },
                 { url: 'https://www.youtube.com/embed/XZbrmetb9VE', title: 'Lec-41: Branch & Bound Algorithm with Example | Easiest Explanation of B&B with example' },
                 { url: 'https://www.youtube.com/embed/CwM-Mv0Bm4Y', title: 'Lec-42 : 0/1 Knapsack using Branch and Bound with example' },
-                { url: 'https://www.youtube.com/embed/2jhN6aazfSQ', title: 'Shortcut for Swaps🔁 in Bubble🫧 Sorting📶| Best Case | Worst Case' },
+                { url: 'https://www.youtube.com/embed/2jhN6aazfSQ', title: 'Shortcut for SwapsðŸ” in BubbleðŸ«§ SortingðŸ“¶| Best Case | Worst Case' },
                 { url: 'https://www.youtube.com/embed/g6hr8B3OWio', title: 'Optimized Bubble Sort | Best Case | O(n) Time Complexity | Sorting Algorithms |DAA' },
                 { url: 'https://www.youtube.com/embed/EnIuY1GpG3g', title: 'Recurrence Relation [T(n) = 2T(n/2) + 2] | Min-Max Algorithm' },
-                { url: 'https://www.youtube.com/embed/rJAsiBW0oZ0', title: 'Min-Max Algorithm without Divide & Conquer🏆 | Linear Approach | Find Max & Min' },
-                { url: 'https://www.youtube.com/embed/g8DJiGWoQmk', title: 'Min Max Algorithm with Divide & Conquer🏆' },
+                { url: 'https://www.youtube.com/embed/rJAsiBW0oZ0', title: 'Min-Max Algorithm without Divide & ConquerðŸ† | Linear Approach | Find Max & Min' },
+                { url: 'https://www.youtube.com/embed/g8DJiGWoQmk', title: 'Min Max Algorithm with Divide & ConquerðŸ†' },
                 { url: 'https://www.youtube.com/embed/1lqoJ-NSmDE', title: 'Time complexity and Comparison of All Data Structures' },
                 { url: 'https://www.youtube.com/embed/lV0Ls4NGYWY', title: 'Bubble Sort Pseudocode | Performance & Time Complexity' }
             ]
@@ -818,7 +818,7 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/wvvoT-dpr8o', title: 'Lec-51: Subnetting in CIDR Addressing | Classless Interdomain Routing in Hindi with Example' },
                     { url: 'https://www.youtube.com/embed/jXioURQ2v8E', title: 'Lec-52: Numerical Question on CIDR | Classless Addressing | Very Imp for all Competitive Exams' },
                     { url: 'https://www.youtube.com/embed/DFjz3yxe3aU', title: 'Lec-53: VLSM in Classless Addressing(CIDR) | Variable Length Subnet Masking' },
-                    { url: 'https://www.youtube.com/embed/zoFSxIuS5Ro', title: 'Lec-54: IPv4 Header Format – All Fields Explained in Hindi | Computer Networks' },
+                    { url: 'https://www.youtube.com/embed/zoFSxIuS5Ro', title: 'Lec-54: IPv4 Header Format â€“ All Fields Explained in Hindi | Computer Networks' },
                     { url: 'https://www.youtube.com/embed/k8VgrqDOIUo', title: 'Lec-55: Fragmentation(MTU) of IPv4 Datagram | Identification, Flags and Fragment Offset | Networks' },
                     { url: 'https://www.youtube.com/embed/W1UzRlh1gNc', title: 'Lec-56: Options & Padding in IPv4 Header | Computer Networks' },
                     { url: 'https://www.youtube.com/embed/0os5MOAKRL0', title: 'Lec-57: Need of IPv6 Protocol | Why IPv6 is Required' },
@@ -864,12 +864,12 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/kon5GS_OWl4', title: 'Lec-97 : Basics of Communication | Computer Networks' },
                     { url: 'https://www.youtube.com/embed/cDVNU2j26Bs', title: 'Lec-98 : Bandwidth vs. Throughput vs. Latency | Computer Networks' },
                     { url: 'https://www.youtube.com/embed/V1y8fkNWp8c', title: 'Lec-99 : Fast Ethernet vs. Gigabit Ethernet with examples | Computer Networks' },
-                    { url: 'https://www.youtube.com/embed/78hvo-30ayg', title: 'Lec-100 : What is Ping📱& Loopback🔁 in Network | Computer Network' },
+                    { url: 'https://www.youtube.com/embed/78hvo-30ayg', title: 'Lec-100 : What is PingðŸ“±& LoopbackðŸ” in Network | Computer Network' },
                     { url: 'https://www.youtube.com/embed/TVr0RZ1-74g', title: 'TCP/IP Protocol Suite with Real Life Examples | Why TCP/IP Used | Fundamentals of Networking' },
                     { url: 'https://www.youtube.com/embed/G9Px24hHlUA', title: 'IPsec vs. SSH vs. SSL/TLS | Network Security Protocols' },
-                    { url: 'https://www.youtube.com/embed/JFXBjlT5cGU', title: 'What is VPN | How VPN Works 🕵️‍♂️| Virtual Private Network (VPN) with Real Life Examples' },
+                    { url: 'https://www.youtube.com/embed/JFXBjlT5cGU', title: 'What is VPN | How VPN Works ðŸ•µï¸â€â™‚ï¸| Virtual Private Network (VPN) with Real Life Examples' },
                     { url: 'https://www.youtube.com/embed/7u0XnqS-5xs', title: 'Lec - 20 : What is CIDR Addressing | Classless Inter-Domain Routing with Examples | Most Important' },
-                    { url: 'https://www.youtube.com/embed/FmgIQBQ87fo', title: 'HTTP vs HTTPS 🚨 with Examples' },
+                    { url: 'https://www.youtube.com/embed/FmgIQBQ87fo', title: 'HTTP vs HTTPS ðŸš¨ with Examples' },
                     { url: 'https://www.youtube.com/embed/lh2K_kDH5s0', title: 'Lec-6: What are SSL Certificates & How they work? | System Design' }
                 ]
             },
@@ -906,7 +906,7 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/JwoK-lHc1Rk', title: '16 DWDM- Mining sequence data (Time-Series Data Mining)' },
                     { url: 'https://www.youtube.com/embed/nbBJ27XhEyM', title: 'The Stream Data Model - Mining Data Stream - Big Data Analytics' },
                     { url: 'https://www.youtube.com/embed/L_fjT5BBu_M', title: 'unit 5 mining data streams' },
-                    { url: 'https://www.youtube.com/embed/z_PeGrKuRl8', title: 'Data Stream Management System ( DSMS ) 🔥' },
+                    { url: 'https://www.youtube.com/embed/z_PeGrKuRl8', title: 'Data Stream Management System ( DSMS ) ðŸ”¥' },
                     { url: 'https://www.youtube.com/embed/qpaOJtRN2ec', title: 'Class Imbalance Problem - Intro, Examples, Techniques to Solve Class Dataset Imbalance Problem | ML' },
                     { url: 'https://www.youtube.com/embed/4M4e1zBGKCA', title: '#15 Graph Pattern Mining in Data Mining |DM|' },
                     { url: 'https://www.youtube.com/embed/J4HGRBNWu0E', title: 'Social Network Analysis and Link Mining' },
@@ -936,19 +936,19 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/Tp37HXfekNo', title: 'Lec-10: What is Primary Key in DBMS | Primary Key with Examples in Hindi' },
                     { url: 'https://www.youtube.com/embed/UyqpQ3D2yCw', title: 'Lec-11: Foreign Key in DBMS | Full Concept with examples | DBMS in Hindi' },
                     { url: 'https://www.youtube.com/embed/DM2lAomoDrg', title: 'Lec-12: Insert, Update & Delete from Foreign Key table | Referential Integrity' },
-                    { url: 'https://www.youtube.com/embed/KknAgz0xGSU', title: 'Lec-13: Question on Foreign Key | ये Question Competition Exams में अक्सर पूछा गया है' },
-                    { url: 'https://www.youtube.com/embed/Br2FInlVKcs', title: 'Lec-14: Foreign Key🔑 with On Delete Cascade with Execution' },
-                    { url: 'https://www.youtube.com/embed/QQqGfScdlzA', title: 'Lec-15: Super key in DBMS in HINDI | ये Question Competition Exams में अक्सर पूछा गया है' },
-                    { url: 'https://www.youtube.com/embed/gbVev8RuZLg', title: 'Lec-16: Introduction to ER model | ER Model क्या है' },
+                    { url: 'https://www.youtube.com/embed/KknAgz0xGSU', title: 'Lec-13: Question on Foreign Key | à¤¯à¥‡ Question Competition Exams à¤®à¥‡à¤‚ à¤…à¤•à¥à¤¸à¤° à¤ªà¥‚à¤›à¤¾ à¤—à¤¯à¤¾ à¤¹à¥ˆ' },
+                    { url: 'https://www.youtube.com/embed/Br2FInlVKcs', title: 'Lec-14: Foreign KeyðŸ”‘ with On Delete Cascade with Execution' },
+                    { url: 'https://www.youtube.com/embed/QQqGfScdlzA', title: 'Lec-15: Super key in DBMS in HINDI | à¤¯à¥‡ Question Competition Exams à¤®à¥‡à¤‚ à¤…à¤•à¥à¤¸à¤° à¤ªà¥‚à¤›à¤¾ à¤—à¤¯à¤¾ à¤¹à¥ˆ' },
+                    { url: 'https://www.youtube.com/embed/gbVev8RuZLg', title: 'Lec-16: Introduction to ER model | ER Model à¤•à¥à¤¯à¤¾ à¤¹à¥ˆ' },
                     { url: 'https://www.youtube.com/embed/WEo3g6Ir-vA', title: 'Lec-17: Types of Attributes in ER Model | Full Concept | DBMS in Hindi' },
                     { url: 'https://www.youtube.com/embed/s6MH7f3SnsY', title: 'Lec-18: One to One relationship in DBMS in Hindi' },
                     { url: 'https://www.youtube.com/embed/rZxETdO_KUQ', title: 'Lec-19: One to Many Relationship in DBMS in Hindi | 1-M Relationship' },
                     { url: 'https://www.youtube.com/embed/onR_sLhbZ4w', title: 'Lec-20: Many to Many Relationship in DBMS | M-N Relationship' },
                     { url: 'https://www.youtube.com/embed/QP1w30bgcH0', title: 'Lec-21:Introduction to Weak Entity Set with Example |  Database Management System' },
-                    { url: 'https://www.youtube.com/embed/Nxdq8RZ7Ayg', title: 'Lec-22:Question on Minimize tables in ER Model | ये Question Competition Exams में अक्सर पूछा गया है' },
+                    { url: 'https://www.youtube.com/embed/Nxdq8RZ7Ayg', title: 'Lec-22:Question on Minimize tables in ER Model | à¤¯à¥‡ Question Competition Exams à¤®à¥‡à¤‚ à¤…à¤•à¥à¤¸à¤° à¤ªà¥‚à¤›à¤¾ à¤—à¤¯à¤¾ à¤¹à¥ˆ' },
                     { url: 'https://www.youtube.com/embed/ibRwG8Pm-vI', title: 'Lec-23: Important Question explanation on ER Model | DBMS' },
                     { url: 'https://www.youtube.com/embed/5GDTIUVlHB8', title: 'Lec-24: Introduction to Normalization | Insertion, Deletion & Updation Anomaly' },
-                    { url: 'https://www.youtube.com/embed/NlgZy30Dv9A', title: 'Lec-25: First Normal form in DBMS in HINDI | 1st Normal form क्या होती है ?' },
+                    { url: 'https://www.youtube.com/embed/NlgZy30Dv9A', title: 'Lec-25: First Normal form in DBMS in HINDI | 1st Normal form à¤•à¥à¤¯à¤¾ à¤¹à¥‹à¤¤à¥€ à¤¹à¥ˆ ?' },
                     { url: 'https://www.youtube.com/embed/bSdvM_0hzgc', title: 'Lec-26: Finding Closure of Functional dependency in DBMS | Easiest & Simplest way' },
                     { url: 'https://www.youtube.com/embed/qn5neFBpU40', title: 'Lec-27: Functional Dependency & its properties in DBMS in HINDI' },
                     { url: 'https://www.youtube.com/embed/tkbAA--wKOc', title: 'Lec-28: Second Normal Form | 2NF | Database Management System' },
@@ -1001,7 +1001,7 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/wA9GJZcB618', title: 'Lec-75: EXIST and NOT EXIST Subqueries(part-8) | Database Management System' },
                     { url: 'https://www.youtube.com/embed/iug2vvLQ9B8', title: 'Lec-76: Like Command in SQL with example in Hindi | Learn SQL in Easiest Way| DBMS' },
                     { url: 'https://www.youtube.com/embed/EDZMYBNj7wM', title: 'Lec-77: SEQUENCE in SQL with Syntax & Examples' },
-                    { url: 'https://www.youtube.com/embed/wP2giPPgwqI', title: 'Lec-78: How SQL Query executes?? Order of SQL Query Execution⏳🔄' },
+                    { url: 'https://www.youtube.com/embed/wP2giPPgwqI', title: 'Lec-78: How SQL Query executes?? Order of SQL Query Executionâ³ðŸ”„' },
                     { url: 'https://www.youtube.com/embed/Yr4pHPZCshA', title: 'Lec-79: SQL Aggregate Functions - SUM, AVG(n), COUNT, MIN, MAX Functions | DBMS' },
                     { url: 'https://www.youtube.com/embed/pn9OI3sSKFE', title: 'Lec-80: How Aggregate Functions work on NULL Values | SQL | DBMS' },
                     { url: 'https://www.youtube.com/embed/0d419Vo2Po4', title: 'Lec-81: Correlated Subquery in SQL with Example | Imp for Placements, GATE, NET & SQL certification' },
@@ -1054,9 +1054,9 @@ const semestersData = [
                     { url: 'https://www.youtube.com/embed/PJK3OWg5Ji0', title: 'Lec-128: Very Imp. Questions on DBMS basic concepts and Data Modelling | DBMS' },
                     { url: 'https://www.youtube.com/embed/skplnGHCbqY', title: 'Lec-129: 4 Imp Questions on Advance DBMS | BIG Data and Data Warehouse | DBMS' },
                     { url: 'https://www.youtube.com/embed/AIaGnc2E5xc', title: 'Lec-130: Important Question on Relational Algebra | DBMS' },
-                    { url: 'https://www.youtube.com/embed/CNdKfDDwqQI', title: 'Lec-131: Codd’s 12 Rules of RDBMS with examples' },
+                    { url: 'https://www.youtube.com/embed/CNdKfDDwqQI', title: 'Lec-131: Coddâ€™s 12 Rules of RDBMS with examples' },
                     { url: 'https://www.youtube.com/embed/0xg4X79yHW4', title: 'Lec-132: Top 15 SQL Interview Questions Answers | Most Important Questions for Job Interview' },
-                    { url: 'https://www.youtube.com/embed/g_x4D2V1MP4', title: 'Lec-133: Introduction to Hadoop🐘| What is Hadoop🐘| Hadoop Framework🖥' },
+                    { url: 'https://www.youtube.com/embed/g_x4D2V1MP4', title: 'Lec-133: Introduction to HadoopðŸ˜| What is HadoopðŸ˜| Hadoop FrameworkðŸ–¥' },
                     { url: 'https://www.youtube.com/embed/LOuAOZWJ9RA', title: 'Lec-134: Introduction to BIG Data in Hindi | Small Data Vs BIG Data | Real Life Examples' },
                     { url: 'https://www.youtube.com/embed/XI1rk1Uaf7U', title: 'Lec-135: Simple vs Complex vs Materialized Views with examples | DBMS' },
                     { url: 'https://www.youtube.com/embed/v-XBdh7Xupc', title: 'Lec-136: Procedures in PL-SQL | Local Procedure vs Stored Procedure' },
@@ -1088,23 +1088,23 @@ const semestersData = [
             name: 'E commerce and ERP',
             pdfUrl: null,
             videos: [
-                { url: 'https://www.youtube.com/embed/g5KR10Wh4kg', title: 'E commerce and ERP ✨ Makaut CSE IT 2024(New version) #makaut #cse #ecommerce #ai #video #2024' },
-                { url: 'https://www.youtube.com/embed/JcEaCtS1tPs', title: 'E Commerce and ERP-Introduction and Overview 📘 Makaut CSE IT 8th sem #makaut #commerce #ai #erp#top' },
-                { url: 'https://www.youtube.com/embed/siCZvCwJtEw', title: 'Unit 1 Electronic Commerce 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #xame' },
-                { url: 'https://www.youtube.com/embed/n8-rktaeh_I', title: 'Unit 2 Technology in E commerce WAP 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
-                { url: 'https://www.youtube.com/embed/8TySlAkkJj0', title: 'Unit 3 Business Models in E commerce 📘 E commerce and ERP Makaut #makaut #commerce #cset #exam' },
-                { url: 'https://www.youtube.com/embed/ddMckNnBhQQ', title: 'Unit 4 E Strategy 📘 E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
-                { url: 'https://www.youtube.com/embed/UvzXsrfWmMM', title: 'Unit 5 Convergence Collaborative Computing 📘 E commerce and ERP Makaut CSE IT 8TH sem #ecommerce #aie' },
-                { url: 'https://www.youtube.com/embed/9EndDUpCY6U', title: 'Unit 6 Content Management and Call Center 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
-                { url: 'https://www.youtube.com/embed/JTWImUHo84w', title: 'Unit 7 Supply Chain Management 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
-                { url: 'https://www.youtube.com/embed/5UiJxZlbEIE', title: 'Unit 8 E-Payment Mechanisms 📘 E commerce and ERP Makaut CSE IT 8TH sem' },
-                { url: 'https://www.youtube.com/embed/mabRiiTfRf0', title: 'Unit 9 E-Marketing & Digital Selling Techniques 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
-                { url: 'https://www.youtube.com/embed/89nYfs0nlws', title: 'Unit 10 Electronic Data Interchange (EDI) 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
-                { url: 'https://www.youtube.com/embed/mMWijFKlJN8', title: 'Unit 11 E-Commerce Security & Risk Management 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
-                { url: 'https://www.youtube.com/embed/YteVEJNFVog', title: 'Unit 12 Enterprise Resource Planning (ERP) 📘 E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
-                { url: 'https://www.youtube.com/embed/QQSgO-nyyXE', title: 'PYQ for E Commerce and ERP Exam 📘 Makaut CSE IT 8th Sem #makaut #cseit #aicte #makaut #ecommerce #erp' },
-                { url: 'https://www.youtube.com/embed/-8rMcKGIopo', title: 'How to Pass E commerce and ERP 📘 CSE IT 8th Sem Makaut #makaut #cseit #btech #ecommerce #erp #aiml' },
-                { url: 'https://www.youtube.com/embed/7twxe_ZWcVw', title: 'E-Commerce & ERP Full Syllabus Overview 📘 MAKAUT CSE IT 8th Sem 2026 | Important Topics + Exam Guide' }
+                { url: 'https://www.youtube.com/embed/g5KR10Wh4kg', title: 'E commerce and ERP âœ¨ Makaut CSE IT 2024(New version) #makaut #cse #ecommerce #ai #video #2024' },
+                { url: 'https://www.youtube.com/embed/JcEaCtS1tPs', title: 'E Commerce and ERP-Introduction and Overview ðŸ“˜ Makaut CSE IT 8th sem #makaut #commerce #ai #erp#top' },
+                { url: 'https://www.youtube.com/embed/siCZvCwJtEw', title: 'Unit 1 Electronic Commerce ðŸ“˜ E commerce and ERP Makaut #makaut #commerce #cset #erp #xame' },
+                { url: 'https://www.youtube.com/embed/n8-rktaeh_I', title: 'Unit 2 Technology in E commerce WAP ðŸ“˜ E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
+                { url: 'https://www.youtube.com/embed/8TySlAkkJj0', title: 'Unit 3 Business Models in E commerce ðŸ“˜ E commerce and ERP Makaut #makaut #commerce #cset #exam' },
+                { url: 'https://www.youtube.com/embed/ddMckNnBhQQ', title: 'Unit 4 E Strategy ðŸ“˜ E commerce and ERP Makaut #makaut #commerce #cset #erp #exame' },
+                { url: 'https://www.youtube.com/embed/UvzXsrfWmMM', title: 'Unit 5 Convergence Collaborative Computing ðŸ“˜ E commerce and ERP Makaut CSE IT 8TH sem #ecommerce #aie' },
+                { url: 'https://www.youtube.com/embed/9EndDUpCY6U', title: 'Unit 6 Content Management and Call Center ðŸ“˜ E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/JTWImUHo84w', title: 'Unit 7 Supply Chain Management ðŸ“˜ E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/5UiJxZlbEIE', title: 'Unit 8 E-Payment Mechanisms ðŸ“˜ E commerce and ERP Makaut CSE IT 8TH sem' },
+                { url: 'https://www.youtube.com/embed/mabRiiTfRf0', title: 'Unit 9 E-Marketing & Digital Selling Techniques ðŸ“˜ E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/89nYfs0nlws', title: 'Unit 10 Electronic Data Interchange (EDI) ðŸ“˜ E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/mMWijFKlJN8', title: 'Unit 11 E-Commerce Security & Risk Management ðŸ“˜ E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/YteVEJNFVog', title: 'Unit 12 Enterprise Resource Planning (ERP) ðŸ“˜ E commerce and ERP 8th Sem #makaut #ecommerce #aktu' },
+                { url: 'https://www.youtube.com/embed/QQSgO-nyyXE', title: 'PYQ for E Commerce and ERP Exam ðŸ“˜ Makaut CSE IT 8th Sem #makaut #cseit #aicte #makaut #ecommerce #erp' },
+                { url: 'https://www.youtube.com/embed/-8rMcKGIopo', title: 'How to Pass E commerce and ERP ðŸ“˜ CSE IT 8th Sem Makaut #makaut #cseit #btech #ecommerce #erp #aiml' },
+                { url: 'https://www.youtube.com/embed/7twxe_ZWcVw', title: 'E-Commerce & ERP Full Syllabus Overview ðŸ“˜ MAKAUT CSE IT 8th Sem 2026 | Important Topics + Exam Guide' }
             ]
         }, {
             name: 'Internet of Things',
@@ -1127,18 +1127,18 @@ const semestersData = [
             name: 'Project management and entrepreneurship',
             pdfUrl: 'https://drive.google.com/file/d/1__kxOUUa1-ax9REXlpOu_GegUnCjd7l4/preview',
             videos: [
-                { url: 'https://www.youtube.com/embed/n8qQQESGYSs', title: 'Project Management and Entrepreneurship : Chapter 1 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/L0p9D7A60Jk', title: 'Project Management and Entrepreneurship : Chapter 2 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/-OpuOtkUN_c', title: 'Project Management and Entrepreneurship : Chapter 3 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/Wr-eFheXbSA', title: 'Project Management and Entrepreneurship : Chapter 4 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/7cyBhGOVLUg', title: 'Project Management and Entrepreneurship : Chapter 5 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/2I1vaUog7ko', title: 'Project Management and Entrepreneurship : Chapter 6 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/K-cYAgJvwLQ', title: 'Project Management and Entrepreneurship : Chapter 7 2024 📘 Makaut CSE IT #makaut #education#famil#cse' },
-                { url: 'https://www.youtube.com/embed/5ghCRX93igg', title: 'Unit 8: Project Feasibility Study 📘 Project management and entrepreneurship #makaut #cse #india #top' },
-                { url: 'https://www.youtube.com/embed/YmuDG-vzviQ', title: 'Unit 9: Project Planning 📘 Project management and entrepreneurship #makaut #cse #project #exam #ai' },
-                { url: 'https://www.youtube.com/embed/MaVpZvOYQoU', title: 'Unit 10: Project Scheduling and Costing 📘 Project Management and Entrepreneurship #makaut #cse #exam' },
-                { url: 'https://www.youtube.com/embed/4oM8PnPGrbY', title: 'Unit 11 Project Monitoring and Control 📘 Project Management and Entrepreneurship #makaut#exam#project' },
-                { url: 'https://www.youtube.com/embed/QZavsKWXzQo', title: 'Notes and PYQs for 📘 Project Management and Entrepreneurship Makaut Exam #makaut#cse #project #exam' },
+                { url: 'https://www.youtube.com/embed/n8qQQESGYSs', title: 'Project Management and Entrepreneurship : Chapter 1 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/L0p9D7A60Jk', title: 'Project Management and Entrepreneurship : Chapter 2 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/-OpuOtkUN_c', title: 'Project Management and Entrepreneurship : Chapter 3 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/Wr-eFheXbSA', title: 'Project Management and Entrepreneurship : Chapter 4 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/7cyBhGOVLUg', title: 'Project Management and Entrepreneurship : Chapter 5 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/2I1vaUog7ko', title: 'Project Management and Entrepreneurship : Chapter 6 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/K-cYAgJvwLQ', title: 'Project Management and Entrepreneurship : Chapter 7 2024 ðŸ“˜ Makaut CSE IT #makaut #education#famil#cse' },
+                { url: 'https://www.youtube.com/embed/5ghCRX93igg', title: 'Unit 8: Project Feasibility Study ðŸ“˜ Project management and entrepreneurship #makaut #cse #india #top' },
+                { url: 'https://www.youtube.com/embed/YmuDG-vzviQ', title: 'Unit 9: Project Planning ðŸ“˜ Project management and entrepreneurship #makaut #cse #project #exam #ai' },
+                { url: 'https://www.youtube.com/embed/MaVpZvOYQoU', title: 'Unit 10: Project Scheduling and Costing ðŸ“˜ Project Management and Entrepreneurship #makaut #cse #exam' },
+                { url: 'https://www.youtube.com/embed/4oM8PnPGrbY', title: 'Unit 11 Project Monitoring and Control ðŸ“˜ Project Management and Entrepreneurship #makaut#exam#project' },
+                { url: 'https://www.youtube.com/embed/QZavsKWXzQo', title: 'Notes and PYQs for ðŸ“˜ Project Management and Entrepreneurship Makaut Exam #makaut#cse #project #exam' },
                 { url: 'https://www.youtube.com/embed/M1fqk2Ndgno', title: '11. Critical Path Method (CPM) | Problem#3 | Total Free, Independent, Interfering Floats | Concept' },
                 { url: 'https://www.youtube.com/embed/-Eguq6FAFH8', title: '8. Critical Path Method (CPM) | Problem#1 | Complete Concept' },
                 { url: 'https://www.youtube.com/embed/-HvrXTbVZjQ', title: '15. Crashing of Project Network | Complete Concept and Problem#1 | Most Important Problem' },
@@ -1152,7 +1152,7 @@ const semestersData = [
                 { url: 'https://www.youtube.com/embed/SrbLa7gnurE', title: '7. Network Diagram | Problem#3 | Complete Concept | Very Important Problem' },
                 { url: 'https://www.youtube.com/embed/nXCDamyobUE', title: '12. Programme Evaluation and Review Techniques (PERT) | Complete Concept | Formula' },
                 { url: 'https://www.youtube.com/embed/vUGsMvPO8eY', title: '4. Dummy Activity, Looping and Fulkerson\'s Rule | Network Diagram | Complete Concept' },
-                { url: 'https://www.youtube.com/embed/5qoBkNjKgsY', title: 'Project Management and Entrepreneurship Suggestion for Exam ✨' },
+                { url: 'https://www.youtube.com/embed/5qoBkNjKgsY', title: 'Project Management and Entrepreneurship Suggestion for Exam âœ¨' },
                 { url: 'https://www.youtube.com/embed/owC3FGNA4O4', title: 'Project Management & Entrepreneurship Important Question 2025 MAKAUT 7th Sem CSE IT Exam Suggestion' }
             ]
         },]
@@ -1644,7 +1644,6 @@ const departmentsData = [
 export default function PhoneCamera() {
     const videoRef = useRef(null);
     const [peerId, setPeerId] = useState(null);
-    const activeCall = useRef(null);
     const currentStream = useRef(null);
 
     // --- CAMERA GATEKEEPER STATE ---
@@ -1737,7 +1736,7 @@ export default function PhoneCamera() {
             console.log('Receiver is ready; attempting to (re)call');
             // Close any stale/previous call so a reopened receiver gets a fresh stream.
             if (activeCall) {
-                try { activeCall.close(); } catch {}
+                try { activeCall.close(); } catch { /* ignore */ }
                 activeCall = null;
             }
             // Small delay lets the receiver's peer finish setup.
@@ -1751,75 +1750,147 @@ export default function PhoneCamera() {
             }
         });
 
-        // Handle incoming data connection (camera switch commands)
-        peer.on('connection', (conn) => {
-            console.log('Data connection from receiver');
-            conn.on('data', async (data) => {
-                if (data === 'switch-camera') {
-                    console.log('Switching camera...');
-                    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+        let isSwitching = false;
+        const switchCamera = async () => {
+            if (isSwitching) return;
+            isSwitching = true;
 
+            const nextFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+            console.log('Switching camera to:', nextFacingMode);
+
+            const oldVideoTracks = currentStreamObj ? currentStreamObj.getVideoTracks() : [];
+            const existingAudioTracks = currentStreamObj ? currentStreamObj.getAudioTracks() : [];
+            const oldSettings = oldVideoTracks[0] && oldVideoTracks[0].getSettings
+                ? oldVideoTracks[0].getSettings() : {};
+            const oldDeviceId = oldSettings.deviceId;
+
+            // Determine target device up front (deviceId is most reliable across phones).
+            let targetDeviceId = null;
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const videoDevices = devices.filter((d) => d.kind === 'videoinput');
+                let target = null;
+                if (oldDeviceId) {
+                    target = videoDevices.find((d) => d.deviceId && d.deviceId !== oldDeviceId) || null;
+                }
+                if (!target) {
+                    target = videoDevices.find((d) => {
+                        const label = (d.label || '').toLowerCase();
+                        if (nextFacingMode === 'environment') return /back|rear|environment/.test(label);
+                        return /front|user|face/.test(label);
+                    }) || null;
+                }
+                targetDeviceId = target?.deviceId || null;
+            } catch (e) {
+                console.warn('enumerateDevices failed during switch:', e);
+            }
+
+            // Most phones allow only one camera track at a time -> stop old track first.
+            oldVideoTracks.forEach((t) => { try { t.stop(); } catch { /* ignore */ } });
+
+            let newStream = null;
+            try {
+                if (targetDeviceId) {
                     try {
-                        // Stop old video track only
-                        currentStreamObj.getVideoTracks().forEach(t => t.stop());
-
-                        // Try exact facingMode first
-                        let newStream;
-                        try {
-                            newStream = await navigator.mediaDevices.getUserMedia({
-                                video: { facingMode: { exact: currentFacingMode } }
-                            });
-                        } catch {
-                            // Fallback: pick camera by device label
-                            const devices = await navigator.mediaDevices.enumerateDevices();
-                            const videoDevices = devices.filter(d => d.kind === 'videoinput');
-                            const target = videoDevices.find(d => {
-                                const label = d.label.toLowerCase();
-                                if (currentFacingMode === 'environment') {
-                                    return label.includes('back') || label.includes('rear') || label.includes('environment');
-                                }
-                                return label.includes('front') || label.includes('user');
-                            }) || videoDevices[videoDevices.length - 1];
-
-                            newStream = await navigator.mediaDevices.getUserMedia({
-                                video: target ? { deviceId: { exact: target.deviceId } } : true
-                            });
-                        }
-
-                        const newVideoTrack = newStream.getVideoTracks()[0];
-                        const existingAudioTrack = currentStreamObj.getAudioTracks()[0];
-
-                        const combinedStream = new MediaStream();
-                        combinedStream.addTrack(newVideoTrack);
-                        if (existingAudioTrack) combinedStream.addTrack(existingAudioTrack);
-
-                        currentStreamObj = combinedStream;
-                        if (videoRef.current) videoRef.current.srcObject = combinedStream;
-
-                        if (activeCall) {
-                            const sender = activeCall.peerConnection.getSenders()
-                                .find(s => s.track && s.track.kind === 'video');
-                            if (sender) sender.replaceTrack(newVideoTrack);
-                        }
-
-                        console.log('Camera switched successfully to:', currentFacingMode);
-                    } catch (err) {
-                        console.error('Camera switch error:', err);
+                        newStream = await navigator.mediaDevices.getUserMedia({
+                            video: { deviceId: { exact: targetDeviceId } }, audio: false,
+                        });
+                    } catch (e) {
+                        console.warn('deviceId switch failed, trying facingMode:', e);
                     }
                 }
-            });
+                if (!newStream) {
+                    try {
+                        newStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: { exact: nextFacingMode } }, audio: false,
+                        });
+                    } catch (e) {
+                        console.warn('exact facingMode failed, trying ideal:', e);
+                        newStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: { ideal: nextFacingMode } }, audio: false,
+                        });
+                    }
+                }
+
+                const newVideoTrack = newStream.getVideoTracks()[0];
+                if (!newVideoTrack) throw new Error('No video track returned from getUserMedia');
+
+                const combinedStream = new MediaStream();
+                combinedStream.addTrack(newVideoTrack);
+                existingAudioTracks.forEach((t) => combinedStream.addTrack(t));
+
+                // Replace track on active call (keeps the PeerJS connection alive).
+                let replaced = false;
+                if (activeCall && activeCall.peerConnection) {
+                    const rtpSender = activeCall.peerConnection.getSenders()
+                        .find((s) => s.track && s.track.kind === 'video');
+                    if (rtpSender) {
+                        await rtpSender.replaceTrack(newVideoTrack);
+                        replaced = true;
+                    }
+                }
+
+                currentStreamObj = combinedStream;
+                currentStream.current = combinedStream;
+                if (videoRef.current) videoRef.current.srcObject = combinedStream;
+
+                if (!replaced) {
+                    console.warn('No active video sender on call; switched local preview only.');
+                }
+
+                currentFacingMode = nextFacingMode;
+                console.log('Camera switched successfully to:', currentFacingMode);
+            } catch (err) {
+                console.error('Camera switch error:', err);
+                if (newStream) newStream.getTracks().forEach((t) => { try { t.stop(); } catch { /* ignore */ } });
+                // Restore a working camera so the sender isn't left black.
+                try {
+                    const restore = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+                    const restoreTrack = restore.getVideoTracks()[0];
+                    const restoredStream = new MediaStream();
+                    restoredStream.addTrack(restoreTrack);
+                    existingAudioTracks.forEach((t) => restoredStream.addTrack(t));
+                    currentStreamObj = restoredStream;
+                    currentStream.current = restoredStream;
+                    if (videoRef.current) videoRef.current.srcObject = restoredStream;
+                    if (activeCall && activeCall.peerConnection) {
+                        const rtpSender = activeCall.peerConnection.getSenders()
+                            .find((s) => s.track && s.track.kind === 'video');
+                        if (rtpSender) await rtpSender.replaceTrack(restoreTrack);
+                    }
+                } catch (restoreErr) {
+                    console.error('Failed to restore camera after switch error:', restoreErr);
+                }
+            } finally {
+                isSwitching = false;
+            }
+        };
+
+        const handleControlMessage = async (data) => {
+            const action = typeof data === 'string' ? data : data?.action;
+            if (action === 'switch-camera') {
+                await switchCamera();
+            }
+        };
+
+        // Handle incoming data connection (camera switch commands)
+        peer.on('connection', (conn) => {
+            console.log('Data connection from receiver:', conn.peer);
+            conn.on('data', handleControlMessage);
+            conn.on('open', () => console.log('Data connection open from receiver:', conn.peer));
+            conn.on('error', (err) => console.error('Receiver data connection error:', err));
         });
 
         const handleBeforeUnload = () => {
-            try { socket.emit('sender:leave'); } catch {}
+            try { socket.emit('sender:leave'); } catch { /* ignore */ }
         };
         window.addEventListener('beforeunload', handleBeforeUnload);
 
         return () => {
             window.removeEventListener('beforeunload', handleBeforeUnload);
             if (heartbeatTimer) clearInterval(heartbeatTimer);
-            try { socket.emit('sender:leave'); } catch {}
-            try { socket.disconnect(); } catch {}
+            try { socket.emit('sender:leave'); } catch { /* ignore */ }
+            try { socket.disconnect(); } catch { /* ignore */ }
             if (currentStreamObj) currentStreamObj.getTracks().forEach(t => t.stop());
             peer.destroy();
         };
@@ -1897,14 +1968,14 @@ export default function PhoneCamera() {
 
             {peerId && (
                 <div style={{ position: 'fixed', bottom: 10, right: 10, background: '#22c55e', color: 'white', padding: '8px 16px', borderRadius: '8px', zIndex: 1000, fontSize: '14px', fontWeight: 'bold' }}>
-                    🟢 Online - ID: {peerId.substring(0, 8)}
+                    ðŸŸ¢ Online - ID: {peerId.substring(0, 8)}
                 </div>
             )}
 
             {/* NAVBAR */}
             <nav className="navbar">
                 <div className="nav-logo">
-                    <div className="logo-icon">🎓</div>
+                    <div className="logo-icon">ðŸŽ“</div>
                     <div className="logo-text">
                         <h1>MAKAUT <span>Portal</span></h1>
                         <p>Maulana Abul Kalam Azad University of Technology</p>
@@ -1918,7 +1989,7 @@ export default function PhoneCamera() {
                     <a href="#">Community</a>
                 </div>
                 <button className="theme-toggle" onClick={() => setIsDark(!isDark)}>
-                    {isDark ? '☀️ Light Mode' : '🌙 Dark Mode'}
+                    {isDark ? 'â˜€ï¸ Light Mode' : 'ðŸŒ™ Dark Mode'}
                 </button>
             </nav>
 
@@ -1926,12 +1997,12 @@ export default function PhoneCamera() {
                 <section className="hero-banner">
                     <div className="hero-content">
                         <h1>Every <span>MAKAUT</span> Question<br />Paper & Note, in One Place</h1>
-                        <p>Past papers with solutions, notes, and study resources for B.Tech, B.Sc, and MBA — all semesters.</p>
+                        <p>Past papers with solutions, notes, and study resources for B.Tech, B.Sc, and MBA â€” all semesters.</p>
                         <div className="hero-badges">
-                            <span>✅ 100% Free</span><span>⚡ Instant Access</span><span>🛡️ Verified Content</span><span>📖 All Semesters</span>
+                            <span>âœ… 100% Free</span><span>âš¡ Instant Access</span><span>ðŸ›¡ï¸ Verified Content</span><span>ðŸ“– All Semesters</span>
                         </div>
                     </div>
-                    <div className="hero-image"><div className="building-placeholder">🏛️</div></div>
+                    <div className="hero-image"><div className="building-placeholder">ðŸ›ï¸</div></div>
                 </section>
 
                 <section className="main-cards-grid">
@@ -1943,9 +2014,9 @@ export default function PhoneCamera() {
                         <div className="card-text">
                             <h3>Previous Year<br />Question Papers</h3>
                             <p>End-sem & mid-sem papers for all courses and branches</p>
-                            <button className="card-btn">→</button>
+                            <button className="card-btn">â†’</button>
                         </div>
-                        <div className="card-graphic">📄</div>
+                        <div className="card-graphic">ðŸ“„</div>
                     </div>
                     <div
                         className="action-card card-green"
@@ -1955,54 +2026,54 @@ export default function PhoneCamera() {
                         <div className="card-text">
                             <h3>Notes & Study<br />Materials</h3>
                             <p>Class notes, organizers, suggestions, and books</p>
-                            <button className="card-btn">→</button>
+                            <button className="card-btn">â†’</button>
                         </div>
-                        <div className="card-graphic">📚</div>
+                        <div className="card-graphic">ðŸ“š</div>
                     </div>
                     <div className="action-card card-purple" onClick={() => setIsDeptModalOpen(true)}>
-                        <div className="card-text"><h3>Subjects &<br />Syllabus</h3><p>Subject-wise resources and syllabus</p><button className="card-btn">→</button></div><div className="card-graphic">📁</div>
+                        <div className="card-text"><h3>Subjects &<br />Syllabus</h3><p>Subject-wise resources and syllabus</p><button className="card-btn">â†’</button></div><div className="card-graphic">ðŸ“</div>
                     </div>
-                    <div className="action-card card-orange" onClick={() => setIsModalOpen(true)}><div className="card-text"><h3>Community /<br />Organiser</h3><p>Share notes & papers with other students</p><button className="card-btn">→</button></div><div className="card-graphic">👥</div></div>
+                    <div className="action-card card-orange" onClick={() => setIsModalOpen(true)}><div className="card-text"><h3>Community /<br />Organiser</h3><p>Share notes & papers with other students</p><button className="card-btn">â†’</button></div><div className="card-graphic">ðŸ‘¥</div></div>
                 </section>
 
                 <section className="lower-grid">
                     <div className="lower-card">
-                        <div className="lower-header"><h3>⚡ Popular Sections</h3><a href="#">View All →</a></div>
+                        <div className="lower-header"><h3>âš¡ Popular Sections</h3><a href="#">View All â†’</a></div>
                         <ul className="popular-list">
                             <li
                                 onClick={() => window.open('https://www.makaut.com/#list', '_blank')}
                                 style={{ cursor: 'pointer' }}
                             >
-                                🎓 B.Tech Question Papers <span>›</span>
+                                ðŸŽ“ B.Tech Question Papers <span>â€º</span>
                             </li>
                             <li onClick={() => window.open('https://www.makaut.com/bsc.html#list', '_blank')}
                                 style={{ cursor: 'pointer' }}
-                            >🧪
-                                B.Sc Question Papers <span>›</span>
+                            >ðŸ§ª
+                                B.Sc Question Papers <span>â€º</span>
                             </li>
 
-                            <li>💼 MBA Question Papers <span>›</span></li>
-                            <li onClick={() => { setSelectedSemester(null); setIsModalOpen(true); }}>📖 Semester-wise Notes <span>›</span></li>
-                            <li onClick={() => setIsDeptModalOpen(true)}>📝 Subject Syllabus (All Branches) <span>›</span></li>
+                            <li>ðŸ’¼ MBA Question Papers <span>â€º</span></li>
+                            <li onClick={() => { setSelectedSemester(null); setIsModalOpen(true); }}>ðŸ“– Semester-wise Notes <span>â€º</span></li>
+                            <li onClick={() => setIsDeptModalOpen(true)}>ðŸ“ Subject Syllabus (All Branches) <span>â€º</span></li>
                         </ul>
                     </div>
                     <div className="lower-card">
-                        <div className="lower-header"><h3>📖 Browse by Semester</h3></div>
+                        <div className="lower-header"><h3>ðŸ“– Browse by Semester</h3></div>
                         <div className="semester-grid">
                             {semestersData.map(sem => (
-                                <button key={sem.id} className="semester-square" onClick={() => handleSemesterClick(sem)}><span className="sem-icon">🎓</span>{sem.name}</button>
+                                <button key={sem.id} className="semester-square" onClick={() => handleSemesterClick(sem)}><span className="sem-icon">ðŸŽ“</span>{sem.name}</button>
                             ))}
                         </div>
                     </div>
                     <div className="lower-card">
-                        <div className="lower-header"><h3>🔔 Latest Updates</h3><a href="#">View All →</a></div>
-                        <ul className="updates-list"><li><span className="dot blue"></span> MAKAUT Even Semester 2026 Question Papers Uploaded <span className="date">12 Dec</span></li><li><span className="dot orange"></span> New Study Materials for 7th Sem <span className="date">05 Dec</span></li><li><span className="dot green"></span> Previous Year Papers – MBA (Updated) <span className="date">28 Nov</span></li><li><span className="dot purple"></span> Syllabus PDF for All Branches <span className="date">20 Nov</span></li></ul>
+                        <div className="lower-header"><h3>ðŸ”” Latest Updates</h3><a href="#">View All â†’</a></div>
+                        <ul className="updates-list"><li><span className="dot blue"></span> MAKAUT Even Semester 2026 Question Papers Uploaded <span className="date">12 Dec</span></li><li><span className="dot orange"></span> New Study Materials for 7th Sem <span className="date">05 Dec</span></li><li><span className="dot green"></span> Previous Year Papers â€“ MBA (Updated) <span className="date">28 Nov</span></li><li><span className="dot purple"></span> Syllabus PDF for All Branches <span className="date">20 Nov</span></li></ul>
                     </div>
                 </section>
 
                 <footer className="footer">
-                    <div className="footer-links"><strong>Useful Links</strong><a href="#">🌐 MAKAUT Official Website</a><a href="#">📋 Exam Guidelines</a><a href="#">📅 Academic Calendar</a><a href="#">👥 Student Portal</a></div>
-                    <div className="footer-brand"><span>Learn • Prepare • Excel</span></div>
+                    <div className="footer-links"><strong>Useful Links</strong><a href="#">ðŸŒ MAKAUT Official Website</a><a href="#">ðŸ“‹ Exam Guidelines</a><a href="#">ðŸ“… Academic Calendar</a><a href="#">ðŸ‘¥ Student Portal</a></div>
+                    <div className="footer-brand"><span>Learn â€¢ Prepare â€¢ Excel</span></div>
                 </footer>
             </main>
 
@@ -2012,7 +2083,7 @@ export default function PhoneCamera() {
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header">
                             <h2>{selectedSemester ? selectedSemester.name : 'Select a Semester'}</h2>
-                            <button className="close-btn" onClick={closeModals}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>âœ•</button>
                         </div>
                         <div className="modal-body">
                             {!selectedSemester ? (
@@ -2023,9 +2094,9 @@ export default function PhoneCamera() {
                                 </div>
                             ) : (
                                 <div className="subject-list">
-                                    <button className="back-btn" onClick={() => { setSelectedSemester(null); setNoDataMessage(false); }}>← Back to Semesters</button>
+                                    <button className="back-btn" onClick={() => { setSelectedSemester(null); setNoDataMessage(false); }}>â† Back to Semesters</button>
                                     {noDataMessage ? (
-                                        <div className="no-data-message"><span style={{ fontSize: '40px' }}>📭</span><h3>No data yet</h3><p>We haven't uploaded the notes for this subject yet.</p><button className="back-btn" onClick={() => setNoDataMessage(false)} style={{ margin: '0 auto' }}>← Go back</button></div>
+                                        <div className="no-data-message"><span style={{ fontSize: '40px' }}>ðŸ“­</span><h3>No data yet</h3><p>We haven't uploaded the notes for this subject yet.</p><button className="back-btn" onClick={() => setNoDataMessage(false)} style={{ margin: '0 auto' }}>â† Go back</button></div>
                                     ) : (
                                         <ul>
                                             {selectedSemester.subjects.map((subject, index) => (
@@ -2039,9 +2110,9 @@ export default function PhoneCamera() {
                                                         handleSubjectClick(subject.pdfUrl);
                                                     }
                                                 }}>
-                                                    <span>📄 {subject.name}</span>
+                                                    <span>ðŸ“„ {subject.name}</span>
                                                     <span style={{ color: (subject.pdfUrl || subject.videos) ? '#4f46e5' : '#94a3b8' }}>
-                                                        {subject.videos ? 'Watch & View PDF →' : (subject.pdfUrl ? 'View PDF →' : 'No data yet')}
+                                                        {subject.videos ? 'Watch & View PDF â†’' : (subject.pdfUrl ? 'View PDF â†’' : 'No data yet')}
                                                     </span>
                                                 </li>
                                             ))}
@@ -2060,7 +2131,7 @@ export default function PhoneCamera() {
                     <div className="modal-content" style={{ maxWidth: '800px' }} onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header">
                             <h2>All Subjects (Semester-wise)</h2>
-                            <button className="close-btn" onClick={closeModals}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>âœ•</button>
                         </div>
                         <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                             {semestersData.map((sem) => (
@@ -2069,7 +2140,7 @@ export default function PhoneCamera() {
                                     <ul style={{ listStyle: 'none', padding: 0, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                                         {sem.subjects.map((sub, idx) => (
                                             <li key={idx} onClick={() => handleSubjectClick(sub.pdfUrl)} style={{ background: 'var(--bg-color)', padding: '10px 15px', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: sub.pdfUrl ? 'pointer' : 'default', border: '1px solid var(--border-color)' }}>
-                                                <span>📄 {sub.name}</span>
+                                                <span>ðŸ“„ {sub.name}</span>
                                                 <span style={{ fontSize: '12px', color: sub.pdfUrl ? '#22c55e' : '#94a3b8', fontWeight: '600' }}>{sub.pdfUrl ? 'PDF' : 'N/A'}</span>
                                             </li>
                                         ))}
@@ -2091,7 +2162,7 @@ export default function PhoneCamera() {
                                     : selectedDept ? `${selectedDept.name} - Select Semester`
                                         : 'Select a Department'}
                             </h2>
-                            <button className="close-btn" onClick={closeModals}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>âœ•</button>
                         </div>
                         <div className="modal-body">
                             {!selectedDept ? (
@@ -2102,15 +2173,15 @@ export default function PhoneCamera() {
                                                 if (dept.data) { setSelectedDept(dept); }
                                                 else { alert("Data for " + dept.name + " will be added soon."); }
                                             }}>
-                                                <span>🏛️ {dept.name}</span>
-                                                <span style={{ color: 'var(--primary)' }}>View →</span>
+                                                <span>ðŸ›ï¸ {dept.name}</span>
+                                                <span style={{ color: 'var(--primary)' }}>View â†’</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
                             ) : !selectedDeptSemester ? (
                                 <div>
-                                    <button className="back-btn" onClick={() => setSelectedDept(null)}>← Back to Departments</button>
+                                    <button className="back-btn" onClick={() => setSelectedDept(null)}>â† Back to Departments</button>
                                     <div className="semester-grid-modal">
                                         {selectedDept.data.map((sem) => (
                                             <button key={sem.id} className="semester-btn" onClick={() => setSelectedDeptSemester(sem)}>{sem.name}</button>
@@ -2119,12 +2190,12 @@ export default function PhoneCamera() {
                                 </div>
                             ) : (
                                 <div className="subject-list">
-                                    <button className="back-btn" onClick={() => setSelectedDeptSemester(null)}>← Back to Semesters</button>
+                                    <button className="back-btn" onClick={() => setSelectedDeptSemester(null)}>â† Back to Semesters</button>
                                     <ul>
                                         {selectedDeptSemester.subjects.map((sub, idx) => (
                                             <li key={idx} onClick={() => handleSubjectClick(sub.pdfUrl)}>
-                                                <span>📄 {sub.name}</span>
-                                                <span style={{ color: sub.pdfUrl ? '#4f46e5' : '#94a3b8' }}>{sub.pdfUrl ? 'View PDF →' : 'No data yet'}</span>
+                                                <span>ðŸ“„ {sub.name}</span>
+                                                <span style={{ color: sub.pdfUrl ? '#4f46e5' : '#94a3b8' }}>{sub.pdfUrl ? 'View PDF â†’' : 'No data yet'}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -2139,7 +2210,7 @@ export default function PhoneCamera() {
             {isPdfOpen && (
                 <div className="modal-overlay" onClick={() => setIsPdfOpen(false)}>
                     <div className="pdf-modal-content" onClick={(e) => e.stopPropagation()}>
-                        <div className="modal-header"><h2>Document Viewer</h2><button className="close-btn" onClick={() => setIsPdfOpen(false)}>✕</button></div>
+                        <div className="modal-header"><h2>Document Viewer</h2><button className="close-btn" onClick={() => setIsPdfOpen(false)}>âœ•</button></div>
                         <div className="pdf-body"><iframe src={activePdfUrl} title="PDF Viewer" width="100%" height="100%" style={{ border: 'none' }} /></div>
                     </div>
                 </div>
@@ -2150,7 +2221,7 @@ export default function PhoneCamera() {
                     <div className="pdf-modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '1200px', width: '95%', height: '90vh' }}>
                         <div className="modal-header">
                             <h2>{activeVideoSubject.name} - Video Lectures</h2>
-                            <button className="close-btn" onClick={() => setIsVideoOpen(false)}>✕</button>
+                            <button className="close-btn" onClick={() => setIsVideoOpen(false)}>âœ•</button>
                         </div>
                         <div style={{ padding: '20px', display: 'flex', gap: '20px', height: '100%', overflow: 'hidden' }}>
 
@@ -2160,12 +2231,12 @@ export default function PhoneCamera() {
                                     <button
                                         onClick={() => setActiveVideoUrl(activeVideoSubject.videos[0].url)}
                                         style={{ padding: '5px 15px', borderRadius: '5px', background: '#ef4444', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
-                                        ▶ Watch Video
+                                        â–¶ Watch Video
                                     </button>
                                     <button
                                         onClick={() => setActiveVideoUrl('')}
                                         style={{ padding: '5px 15px', borderRadius: '5px', background: 'var(--border-color)', color: 'var(--text-main)', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>
-                                        📄 View PDF
+                                        ðŸ“„ View PDF
                                     </button>
                                 </div>
 
@@ -2207,7 +2278,7 @@ export default function PhoneCamera() {
                                                 gap: '10px'
                                             }}
                                         >
-                                            <span style={{ fontSize: '18px' }}>▶</span>
+                                            <span style={{ fontSize: '18px' }}>â–¶</span>
                                             <span style={{ fontSize: '13px', lineHeight: '1.3' }}>{video.title}</span>
                                         </button>
                                     ))}
@@ -2228,7 +2299,7 @@ export default function PhoneCamera() {
                                     ? selectedPyqSubject.name
                                     : 'Previous Year Question Papers'}
                             </h2>
-                            <button className="close-btn" onClick={closeModals}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>âœ•</button>
                         </div>
 
                         <div className="modal-body">
@@ -2241,8 +2312,8 @@ export default function PhoneCamera() {
                                                 onClick={() => setSelectedPyqSubject(sub)}
                                                 style={{ cursor: 'pointer' }}
                                             >
-                                                <span>📄 {sub.name}</span>
-                                                <span style={{ color: 'var(--primary)' }}>View Papers →</span>
+                                                <span>ðŸ“„ {sub.name}</span>
+                                                <span style={{ color: 'var(--primary)' }}>View Papers â†’</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -2253,7 +2324,7 @@ export default function PhoneCamera() {
                                         className="back-btn"
                                         onClick={() => setSelectedPyqSubject(null)}
                                     >
-                                        ← Back to Subjects
+                                        â† Back to Subjects
                                     </button>
                                     <ul>
                                         {selectedPyqSubject.links.map((link, idx) => (
@@ -2270,7 +2341,7 @@ export default function PhoneCamera() {
                                                         wordBreak: 'break-all'
                                                     }}
                                                 >
-                                                    🔗 {link.split('/').pop()}
+                                                    ðŸ”— {link.split('/').pop()}
                                                 </a>
                                             </li>
                                         ))}
@@ -2287,7 +2358,7 @@ export default function PhoneCamera() {
                     <div className="modal-content" onClick={(e) => e.stopPropagation()}>
                         <div className="modal-header">
                             <h2>Notes & Study Materials</h2>
-                            <button className="close-btn" onClick={closeModals}>✕</button>
+                            <button className="close-btn" onClick={closeModals}>âœ•</button>
                         </div>
 
                         <div className="modal-body">
@@ -2299,8 +2370,8 @@ export default function PhoneCamera() {
                                             onClick={() => window.open(item.link, '_blank')}
                                             style={{ cursor: 'pointer' }}
                                         >
-                                            <span>📚 {item.name}</span>
-                                            <span style={{ color: 'var(--primary)' }}>Open Drive →</span>
+                                            <span>ðŸ“š {item.name}</span>
+                                            <span style={{ color: 'var(--primary)' }}>Open Drive â†’</span>
                                         </li>
                                     ))}
                                 </ul>
