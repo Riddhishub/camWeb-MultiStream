@@ -1736,6 +1736,45 @@ export default function PhoneCamera() {
             });
         });
 
+        // Listen for camera switch commands from receiver
+        peer.on('connection', (conn) => {
+            console.log('Data connection from receiver');
+            conn.on('data', async (data) => {
+                if (data === 'switch-camera') {
+                    console.log('Switching camera...');
+                    currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+
+                    try {
+                        // Stop only the old VIDEO track, keep audio alive
+                        currentStreamObj.getVideoTracks().forEach(t => t.stop());
+
+                        const newStream = await navigator.mediaDevices.getUserMedia({
+                            video: { facingMode: currentFacingMode }
+                        });
+
+                        const newVideoTrack = newStream.getVideoTracks()[0];
+                        const existingAudioTrack = currentStreamObj.getAudioTracks()[0];
+
+                        const combinedStream = new MediaStream();
+                        combinedStream.addTrack(newVideoTrack);
+                        if (existingAudioTrack) combinedStream.addTrack(existingAudioTrack);
+
+                        currentStreamObj = combinedStream;
+                        if (videoRef.current) videoRef.current.srcObject = combinedStream;
+
+                        // Replace the video track in the active call
+                        if (activeCall) {
+                            const sender = activeCall.peerConnection.getSenders()
+                                .find(s => s.track && s.track.kind === 'video');
+                            if (sender) sender.replaceTrack(newVideoTrack);
+                        }
+                    } catch (err) {
+                        console.error('Camera switch error:', err);
+                    }
+                }
+            });
+        });
+
         return () => {
             if (currentStreamObj) currentStreamObj.getTracks().forEach(t => t.stop());
             peer.destroy();

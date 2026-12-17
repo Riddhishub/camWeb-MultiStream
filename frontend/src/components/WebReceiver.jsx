@@ -32,6 +32,28 @@ export default function WebReceiver() {
             const dummyStream = canvas.captureStream(1);
             call.answer(dummyStream);
 
+            // Store data connection from this sender
+            let dataConnection = null;
+
+            peer.on('connection', (conn) => {
+                if (conn.peer === call.peer) {
+                    dataConnection = conn;
+                    console.log('Data connection established with sender:', call.peer);
+                }
+            });
+
+            call.on('stream', (remoteStream) => {
+                setStreams((prev) => {
+                    const exists = prev.find(s => s.id === call.peer);
+                    if (exists) {
+                        return prev.map(s => s.id === call.peer
+                            ? { ...s, stream: remoteStream, dataConnection }
+                            : s);
+                    }
+                    return [...prev, { id: call.peer, stream: remoteStream, dataConnection }];
+                });
+            });
+
             call.on('stream', (remoteStream) => {
                 setStreams((prev) => {
                     const exists = prev.find(s => s.id === call.peer);
@@ -87,9 +109,33 @@ export default function WebReceiver() {
                     const isMain = activeStreamId && index === 0;
                     const shouldPlayAudio = activeStreamId ? sender.id === activeStreamId : index === 0;
                     return (
-                        <div key={sender.id} className={`video-container ${isMain ? 'main-video' : ''} ${activeStreamId ? 'side-video' : ''}`} onClick={() => setActiveStreamId(sender.id === activeStreamId ? null : sender.id)}>
+                        <div
+                            key={sender.id}
+                            className={`video-container ${isMain ? 'main-video' : ''} ${activeStreamId ? 'side-video' : ''}`}
+                            onClick={() => setActiveStreamId(sender.id === activeStreamId ? null : sender.id)}
+                        >
                             <VideoPlayer stream={sender.stream} isMuted={isMuted} shouldPlayAudio={shouldPlayAudio} />
-                            <div className="video-label">{isMain ? '🔴 Main Focus' : `Sender: ${sender.id.substring(0, 15)}`}</div>
+
+                            {/* Switch camera button */}
+                            <div className="camera-switch-buttons">
+                                <button
+                                    className="cam-btn"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (sender.dataConnection) {
+                                            sender.dataConnection.send('switch-camera');
+                                        } else {
+                                            console.warn('No data connection for sender:', sender.id);
+                                        }
+                                    }}
+                                >
+                                    🔄 Switch Camera
+                                </button>
+                            </div>
+
+                            <div className="video-label">
+                                {isMain ? '🔴 Main Focus' : `Sender: ${sender.id.substring(0, 5)}`}
+                            </div>
                         </div>
                     );
                 })}
