@@ -1,15 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import Peer from 'peerjs';
+import { io } from 'socket.io-client';
 import './Receiver.css';
+
+const SIGNALING_SERVER = 'https://camweb-multistream.onrender.com';
 
 export default function WebReceiver() {
     const [streams, setStreams] = useState([]);
     const [isHubOnline, setIsHubOnline] = useState(false);
     const [activeStreamId, setActiveStreamId] = useState(null);
     const [isMuted, setIsMuted] = useState(true);
-    const calledSendersRef = useRef(new Set());
+    const [activeSenders, setActiveSenders] = useState([]);
+    const [receiverReady, setReceiverReady] = useState(false);
 
     useEffect(() => {
+        const socket = io(SIGNALING_SERVER, {
+            transports: ['websocket', 'polling'],
+            reconnection: true,
+        });
+
         const peer = new Peer('web-receiver', {
             host: 'camweb-multistream.onrender.com',
             port: 443,
@@ -20,6 +29,22 @@ export default function WebReceiver() {
         peer.on('open', (id) => {
             console.log('Receiver Hub is online with ID:', id);
             setIsHubOnline(true);
+            // Announce receiver presence so already-active senders can (re)call us.
+            socket.emit('receiver:join');
+            setReceiverReady(true);
+        });
+
+        socket.on('connect', () => {
+            // Re-announce after socket reconnects (e.g. Render cold start / network blip).
+            if (peer.id) socket.emit('receiver:join');
+        });
+
+        socket.on('senders:list', (list) => {
+            setActiveSenders(Array.isArray(list) ? list : []);
+        });
+
+        socket.on('senders:update', (list) => {
+            setActiveSenders(Array.isArray(list) ? list : []);
         });
 
         peer.on('call', (call) => {
@@ -61,11 +86,24 @@ export default function WebReceiver() {
 
             call.on('close', () => {
                 setStreams((prev) => prev.filter(s => s.id !== call.peer));
-                if (activeStreamId === call.peer) setActiveStreamId(null);
+                setActiveStreamId((current) => (current === call.peer ? null : current));
             });
         });
 
-        return () => peer.destroy();
+        peer.on('disconnected', () => {
+            setIsHubOnline(false);
+            // Try to reconnect peer if it drops.
+            try { peer.reconnect(); } catch {}
+        });
+
+        peer.on('close', () => {
+            setIsHubOnline(false);
+        });
+
+        return () => {
+            try { socket.disconnect(); } catch {}
+            peer.destroy();
+        };
     }, []);
 
     const sortedStreams = [...streams].sort((a, b) => {
@@ -83,13 +121,30 @@ export default function WebReceiver() {
         });
     };
 
+    const formatTime = (iso) => {
+        if (!iso) return 'unknown';
+        try {
+            return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        } catch {
+            return iso;
+        }
+    };
+
+    const connectedPeerIds = new Set(streams.map((s) => s.id));
+    const pendingSenders = activeSenders.filter((s) => !connectedPeerIds.has(s.peerId));
+
     return (
         <div className="receiver-page">
             <header className="receiver-header">
-                <h1>Live Monitor Hub</h1>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div>
+                    <h1>Live Monitor Hub</h1>
+                    <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '13px' }}>
+                        Receiver is independent: open it anytime. When a sender is active, it will connect automatically.
+                    </p>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                     <button onClick={toggleMute} style={{ padding: '8px 16px', background: isMuted ? '#334155' : '#22c55e', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
-                        {isMuted ? '🔇 Unmute' : '🔊 Mute'}
+                        {isMuted ? 'Unmute' : 'Mute'}
                     </button>
                     <div className={`status-badge ${isHubOnline ? 'online' : 'offline'}`}>
                         <span className="dot"></span>
@@ -98,8 +153,57 @@ export default function WebReceiver() {
                 </div>
             </header>
 
+            <section style={{ padding: '0 20px 10px' }}>
+                <div style={{ background: '#0f172a', border: '1px solid #1e293b', borderRadius: '12px', padding: '14px 16px', color: '#e2e8f0' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', alignItems: 'center', marginBottom: '10px' }}>
+                        <strong style={{ fontSize: '14px' }}>Active senders (live presence)</strong>
+                        <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                            {activeSenders.length} active / {streams.length} connected
+                        </span>
+                    </div>
+                    {activeSenders.length === 0 ? (
+                        <div style={{ fontSize: '13px', color: '#94a3b8' }}>
+                            No sender is active right now. Keep this page open — when a sender comes online, the video will appear here automatically.
+                        </div>
+                    ) : (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                            {activeSenders.map((s) => {
+                                const connected = connectedPeerIds.has(s.peerId);
+                                return (
+                                    <div key={s.peerId} style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'center', padding: '8px 10px', background: '#111827', borderRadius: '8px', border: '1px solid #1f2937' }}>
+                                        <div style={{ minWidth: 0 }}>
+                                            <div style={{ fontSize: '13px', fontWeight: 600, color: '#f8fafc' }}>
+                                                {s.name || `Sender ${s.peerId.slice(0, 5)}`}
+                                                <span style={{ color: '#94a3b8', fontWeight: 400 }}> ({s.peerId.slice(0, 8)})</span>
+                                            </div>
+                                            <div style={{ fontSize: '12px', color: '#94a3b8' }}>
+                                                Online since {formatTime(s.onlineSince)} · last seen {formatTime(s.lastSeen)}
+                                            </div>
+                                        </div>
+                                        <span style={{ fontSize: '12px', fontWeight: 700, padding: '4px 8px', borderRadius: '999px', background: connected ? 'rgba(34,197,94,0.15)' : 'rgba(245,158,11,0.15)', color: connected ? '#4ade80' : '#fbbf24', whiteSpace: 'nowrap' }}>
+                                            {connected ? 'Connected' : 'Connecting...'}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                    {pendingSenders.length > 0 && (
+                        <div style={{ marginTop: '10px', fontSize: '12px', color: '#fbbf24' }}>
+                            A sender is active but video is not connected yet. This usually resolves automatically when the sender receives the receiver-ready signal (or refresh the sender page once).
+                        </div>
+                    )}
+                </div>
+            </section>
+
             <main className={`video-grid ${activeStreamId ? 'has-active' : ''}`}>
-                {streams.length === 0 && <p className="waiting-text">Waiting for senders...</p>}
+                {streams.length === 0 && (
+                    <p className="waiting-text">
+                        {activeSenders.length > 0
+                            ? 'Sender detected. Connecting video...'
+                            : 'No active sender. Waiting for a sender to come online...'}
+                    </p>
+                )}
                 {sortedStreams.map((sender, index) => {
                     const isMain = activeStreamId && index === 0;
                     const shouldPlayAudio = activeStreamId ? sender.id === activeStreamId : index === 0;
@@ -123,12 +227,12 @@ export default function WebReceiver() {
                                         }
                                     }}
                                 >
-                                    🔄 Switch Camera
+                                    Switch Camera
                                 </button>
                             </div>
 
                             <div className="video-label">
-                                {isMain ? '🔴 Main Focus' : `Sender: ${sender.id.substring(0, 5)}`}
+                                {isMain ? 'Main Focus' : `Sender: ${sender.id.substring(0, 8)}`}
                             </div>
                         </div>
                     );

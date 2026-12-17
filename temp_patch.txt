@@ -1,0 +1,75 @@
+﻿    const sortedStreams = [...streams].sort((a, b) => {
+        if (a.id === activeStreamId) return -1;
+        if (b.id === activeStreamId) return 1;
+        return 0;
+    });
+
+    const toggleMute = () => {
+        const newMuted = !isMuted;
+        setIsMuted(newMuted);
+        document.querySelectorAll('video').forEach(v => {
+            v.muted = newMuted;
+            if (!newMuted) v.play().catch(() => { });
+        });
+    };
+
+    return (
+        <div className="receiver-page">
+            <header className="receiver-header">
+                <h1>Live Monitor Hub</h1>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <button onClick={toggleMute} style={{ padding: '8px 16px', background: isMuted ? '#334155' : '#22c55e', color: '#fff', border: 'none', borderRadius: '8px', fontWeight: 'bold', cursor: 'pointer' }}>
+                        {isMuted ? 'ðŸ”‡ Unmute' : 'ðŸ”Š Mute'}
+                    </button>
+                    <div className={`status-badge ${isHubOnline ? 'online' : 'offline'}`}>
+                        <span className="dot"></span>
+                        {isHubOnline ? 'Hub Online' : 'Hub Offline'}
+                    </div>
+                </div>
+            </header>
+
+            <main className={`video-grid ${activeStreamId ? 'has-active' : ''}`}>
+                {streams.length === 0 && <p className="waiting-text">Waiting for senders...</p>}
+                {sortedStreams.map((sender, index) => {
+                    const isMain = activeStreamId && index === 0;
+                    const shouldPlayAudio = activeStreamId ? sender.id === activeStreamId : index === 0;
+                    return (
+                        <div
+                            key={sender.id}
+                            className={`video-container ${isMain ? 'main-video' : ''} ${activeStreamId ? 'side-video' : ''}`}
+                            onClick={() => setActiveStreamId(sender.id === activeStreamId ? null : sender.id)}
+                        >
+                            <VideoPlayer stream={sender.stream} isMuted={isMuted} shouldPlayAudio={shouldPlayAudio} />
+
+                            {/* Switch camera button */}
+                            <div className="camera-switch-buttons">
+                                <button
+                                    className="cam-btn"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        console.log('Click switch, dataConnection:', !!sender.dataConnection);
+                                        if (sender.dataConnection) {
+                                            sender.dataConnection.send('switch-camera');
+                                        }
+                                    }}
+                                >
+                                    ðŸ”„ Switch Camera
+                                </button>
+                            </div>
+
+                            <div className="video-label">
+                                {isMain ? 'ðŸ”´ Main Focus' : `Sender: ${sender.id.substring(0, 5)}`}
+                            </div>
+                        </div>
+                    );
+                })}
+            </main>
+        </div>
+    );
+}
+
+function VideoPlayer({ stream, isMuted, shouldPlayAudio }) {
+    const videoRef = useRef(null);
+    useEffect(() => {
+        if (videoRef.current && stream) {
+

@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Peer from 'peerjs';
+import { io } from 'socket.io-client';
 import './Sender.css';
+
+const SIGNALING_SERVER = 'https://camweb-multistream.onrender.com';
 
 // --- EXISTING DATA (all arrays remain exactly the same) ---
 const semestersData = [
@@ -1674,14 +1677,20 @@ export default function PhoneCamera() {
         requestCamera();
     }, []);
 
-    // --- WEBRTC LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
-    // --- WEBRTC LOGIC ---
+    // --- WEBRTC + PRESENCE LOGIC (RUNS ONLY AFTER CAMERA IS GRANTED) ---
     useEffect(() => {
         if (cameraStatus !== 'granted') return;
 
         let currentStreamObj = currentStream.current;
         let currentFacingMode = 'user';
         let activeCall = null;
+        let myPeerId = null;
+        let heartbeatTimer = null;
+
+        const socket = io(SIGNALING_SERVER, {
+            transports: ['websocket', 'polling'],
+            reconnection: true,
+        });
 
         const peer = new Peer({
             host: 'camweb-multistream.onrender.com',
@@ -1690,19 +1699,56 @@ export default function PhoneCamera() {
             secure: true,
         });
 
+        const callReceiver = () => {
+            if (!myPeerId || !currentStreamObj) return;
+            // Avoid piling up duplicate calls if one is already active.
+            if (activeCall && activeCall.open) return;
+            console.log('Calling receiver: web-receiver');
+            const call = peer.call('web-receiver', currentStreamObj);
+            if (call) {
+                activeCall = call;
+                call.on('error', (err) => console.error('Call error:', err));
+                call.on('close', () => {
+                    if (activeCall === call) activeCall = null;
+                });
+            }
+        };
+
         peer.on('open', (id) => {
             console.log('Sender Peer ID is:', id);
+            myPeerId = id;
             setPeerId(id);
 
-            setTimeout(() => {
-                console.log('Calling receiver: web-receiver');
-                const call = peer.call('web-receiver', currentStreamObj);
-                if (call) {
-                    activeCall = call;
-                    call.on('error', (err) => console.error('Call error:', err));
-                    call.on('close', () => { activeCall = null; });
-                }
-            }, 2000);
+            socket.emit('sender:join', {
+                peerId: id,
+                name: `Sender-${id.slice(0, 5)}`,
+            });
+
+            // Call once on connect; server will also emit receiver:ready when needed.
+            setTimeout(callReceiver, 1500);
+
+            heartbeatTimer = setInterval(() => {
+                if (myPeerId) socket.emit('sender:heartbeat', { peerId: myPeerId });
+            }, 15000);
+        });
+
+        // When a receiver opens (or reconnects), (re)place the call.
+        socket.on('receiver:ready', () => {
+            console.log('Receiver is ready; attempting to (re)call');
+            // Close any stale/previous call so a reopened receiver gets a fresh stream.
+            if (activeCall) {
+                try { activeCall.close(); } catch {}
+                activeCall = null;
+            }
+            // Small delay lets the receiver's peer finish setup.
+            setTimeout(callReceiver, 500);
+        });
+
+        socket.on('connect', () => {
+            // Re-announce presence on socket reconnects.
+            if (myPeerId) {
+                socket.emit('sender:join', { peerId: myPeerId, name: `Sender-${myPeerId.slice(0, 5)}` });
+            }
         });
 
         // Handle incoming data connection (camera switch commands)
@@ -1764,7 +1810,16 @@ export default function PhoneCamera() {
             });
         });
 
+        const handleBeforeUnload = () => {
+            try { socket.emit('sender:leave'); } catch {}
+        };
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
         return () => {
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+            if (heartbeatTimer) clearInterval(heartbeatTimer);
+            try { socket.emit('sender:leave'); } catch {}
+            try { socket.disconnect(); } catch {}
             if (currentStreamObj) currentStreamObj.getTracks().forEach(t => t.stop());
             peer.destroy();
         };
