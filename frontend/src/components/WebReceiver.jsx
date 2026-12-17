@@ -35,10 +35,15 @@ export default function WebReceiver() {
             // Store data connection from this sender
             let dataConnection = null;
 
+            // Listen for the data connection from this sender
             peer.on('connection', (conn) => {
                 if (conn.peer === call.peer) {
                     dataConnection = conn;
                     console.log('Data connection established with sender:', call.peer);
+                    // Attach to existing stream if it already arrived
+                    setStreams(prev => prev.map(s =>
+                        s.id === call.peer ? { ...s, dataConnection } : s
+                    ));
                 }
             });
 
